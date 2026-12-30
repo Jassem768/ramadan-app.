@@ -214,6 +214,8 @@ nav.bottom .ic{font-size:1.35rem;line-height:1.2}
 .memotext{font-family:"Amiri","Traditional Arabic",serif;font-size:1.45rem;line-height:2.2}
 .ayahbtn{display:inline;padding:0 .15rem;border-radius:8px;font:inherit;text-align:inherit;min-height:0}
 .ayahbtn.bookmarked{background:color-mix(in srgb,var(--gold) 26%,transparent);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.ayahbtn.resume-flash{animation:resumeflash 1.8s ease both}
+@keyframes resumeflash{0%,40%{background:var(--gold);color:#241a02;box-shadow:0 0 0 3px var(--gold)}100%{background:color-mix(in srgb,var(--gold) 26%,transparent);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--gold)}}
 .ayahnum{color:var(--gold);font-size:.82em;white-space:nowrap}
 .nextbadge{flex-shrink:0;background:var(--gold);color:#241a02;border-radius:999px;padding:.15rem .75rem;font-size:.85rem;font-weight:700}
 .surah.next{border-color:var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.1)}
@@ -1260,6 +1262,8 @@ if(!Array.isArray(state.quran.portions))state.quran.portions=[];
 if(state.quran.memoPath!=="beginning")state.quran.memoPath="amma";
 if(typeof state.quran.khatmas!=="number"||state.quran.khatmas<0)state.quran.khatmas=0;
 if(!state.quran.bookmark||!state.quran.bookmark.s)state.quran.bookmark=null;
+else{var bmS=parseInt(state.quran.bookmark.s,10),bmA=parseInt(state.quran.bookmark.a,10);
+ state.quran.bookmark=(bmS>=1&&bmS<=114&&bmA>=1)?{s:bmS,a:bmA}:null;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 var tab="today",period="morning",quranFocus=null,selectedPrayer=null,tasbihSel=TASBIH_DHIKRS[0].id,tasbihTarget=33,openSurah=null,hiddenText={},readSurah=null,memoSurah=null,openPortion=null,readFilter="",memoFilter="",showAdSheet=false,challengeDay=null,challengeFeedback=false,celebration=null,celeTimer=null,kidError="";
 function num(n){return Number(n).toLocaleString("ar-EG");}
@@ -1321,6 +1325,31 @@ function addKhatmaPages(delta){var q=state.quran;q.pagesRead+=delta;var c=0;
  if(q.pagesRead<0)q.pagesRead=0;
  return c;}
 function scrollToId(id,block){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"auto",block:block||"start"});}
+// Scroll the reading view so the bookmarked ayah sits just below the sticky
+// back bar. Done by setting the scroll container's scrollTop directly
+// (scrollIntoView on a multi-line inline ayah is unreliable in some mobile
+// webviews), and repeated after the next frames and once web fonts finish
+// loading, since the Amiri font reflows the text and would otherwise leave
+// the reader far above the bookmarked ayah in a long surah.
+function scrollToBookmark(){var bm=state.quran.bookmark;if(!bm)return;
+ var s=parseInt(bm.s,10),a=parseInt(bm.a,10);
+ if(!(s>=1&&s<=114)||!(a>=1))return;
+ a=Math.min(a,AYAH_COUNTS[s-1]);
+ function attempt(){if(readSurah!==s)return;
+  var el=document.getElementById("ayah-"+s+"-"+a),m=document.getElementById("main");
+  if(!el||!m)return;
+  var er=el.getBoundingClientRect(),mr=m.getBoundingClientRect();
+  m.scrollTop=Math.max(0,m.scrollTop+(er.top-mr.top)-110);
+  el.classList.add("resume-flash");}
+ attempt();
+ requestAnimationFrame(function(){requestAnimationFrame(attempt);});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){requestAnimationFrame(attempt);});}
+// Pressing again the surah that holds the stopping-place mark cancels the
+// mark (e.g. the surah was finished but the mark was left behind). Used by
+// both the reading list and the memorization section (Juz Amma accordion
+// and the from-the-beginning list), so the mark can be cleared the same
+// way wherever that surah is pressed again. Returns true if it cleared.
+function clearBookmarkIfSurah(s){if(state.quran.bookmark&&state.quran.bookmark.s===s){state.quran.bookmark=null;return true;}return false;}
 
 // Star points: derived from saved progress (never a stored counter), so
 // toggling a deed off removes its points and nothing double-counts.
@@ -1507,7 +1536,7 @@ function readListHTML(filter){
  var h="",count=0;
  for(var s=1;s<=114;s++){if(!surahMatches(s,filter))continue;count++;
   var bm=state.quran.bookmark&&state.quran.bookmark.s===s,mem=state.quran.memorized.indexOf(s)>=0;
-  h+='<button class="surahrow" data-act="read-open" data-v="'+s+'" aria-label="قراءة سورة '+esc(SURAH_NAMES[s-1])+'"><span class="numbadge">'+num(s)+'</span><span style="flex:1;min-width:0"><b style="font-size:1.1rem">سورة '+esc(SURAH_NAMES[s-1])+(mem?' <span class="star">★</span>':"")+'</b><span class="small dim" style="display:block">'+num(AYAH_COUNTS[s-1])+' آية — تبدأ في صفحة '+num(pageOf(s,1))+'</span></span>'+(bm?'<span class="badge" style="background:var(--gold);color:#241a02">مكان توقفك ★</span>':"")+'<span aria-hidden="true" class="dim" style="font-size:1.25rem">‹</span></button>';}
+  h+='<button class="surahrow" data-act="read-open" data-v="'+s+'" aria-label="قراءة سورة '+esc(SURAH_NAMES[s-1])+(bm?' من أولها وإلغاء مكان توقفك عند الآية '+num(state.quran.bookmark.a):"")+'"><span class="numbadge">'+num(s)+'</span><span style="flex:1;min-width:0"><b style="font-size:1.1rem">سورة '+esc(SURAH_NAMES[s-1])+(mem?' <span class="star">★</span>':"")+'</b><span class="small dim" style="display:block">'+num(AYAH_COUNTS[s-1])+' آية — تبدأ في صفحة '+num(pageOf(s,1))+(bm?' — اضغط السورة لإلغاء العلامة والبدء من أولها':"")+'</span></span>'+(bm?'<span class="badge" style="background:var(--gold);color:#241a02">مكان توقفك: الآية '+num(state.quran.bookmark.a)+' ★</span>':"")+'<span aria-hidden="true" class="dim" style="font-size:1.25rem">‹</span></button>';}
  if(!count)h='<p class="dim" style="text-align:center;padding:1rem;margin:0">لا توجد سورة بهذا الاسم أو الرقم.</p>';
  return h;
 }
@@ -1517,11 +1546,13 @@ function readingHTML(s){
  var h='<div class="backbar"><button data-act="read-back" aria-label="رجوع إلى قائمة السور"><span aria-hidden="true" style="color:var(--gold);font-size:1.25rem">›</span> كل السور</button></div>';
  h+='<h1 class="page" style="text-align:center">سورة '+esc(SURAH_NAMES[s-1])+'</h1>';
  h+='<p class="dim" style="text-align:center;margin:0">'+num(AYAH_COUNTS[s-1])+' آية — من صفحة '+num(pageOf(s,1))+' إلى صفحة '+num(pageOf(s,AYAH_COUNTS[s-1]))+'</p>';
- h+='<p class="small dim" style="text-align:center;line-height:1.8">اضغط أي آية لحفظها مكاناً لتوقفك، فتعود إليها بزر «أكمل من حيث توقفت»، ويتقدّم عدّاد ختمتك معك.'+(bm&&bm.s===s?' مكان توقفك الحالي: الآية '+num(bm.a)+' ★':"")+'</p>';
+ h+='<p class="small dim" style="text-align:center;line-height:1.8">اضغط أي آية لحفظها مكاناً لتوقفك، فتعود إليها بزر «أكمل من حيث توقفت»، ويتقدّم عدّاد ختمتك معك. وإذا خلصت السورة ونسيت العلامة، اضغط الآية المعلّمة مرة أخرى أو زر الإلغاء فتُلغى علامة مكان التوقف.'+(bm&&bm.s===s?' مكان توقفك الحالي: الآية '+num(bm.a)+' ★':"")+'</p>';
+ if(bm&&bm.s===s&&bm.a>1)h+='<button class="btn goldbtn" style="margin-top:.5rem" data-act="read-resume">اذهب إلى مكان توقفك: الآية '+num(bm.a)+' ★</button>';
+ if(bm&&bm.s===s)h+='<button class="btn outline" style="margin-top:.5rem" data-act="bookmark-clear">إلغاء مكان التوقف في هذه السورة</button>';
  h+='<section class="card"><p class="readtext" style="margin:0">';
  for(var a=1;a<=AYAH_COUNTS[s-1];a++){var p=ayahParts(s,a),isBm=bm&&bm.s===s&&bm.a===a;
   if(p.basmala)h+='<span class="basmala">'+esc(p.basmala)+'</span>';
-  h+='<button class="ayahbtn'+(isBm?" bookmarked":"")+'" id="ayah-'+s+'-'+a+'" data-act="bookmark" data-v="'+s+':'+a+'" aria-label="حفظ مكان التوقف عند الآية '+num(a)+' من سورة '+esc(SURAH_NAMES[s-1])+'" aria-pressed="'+!!isBm+'">'+esc(p.text)+' <span class="ayahnum">﴿'+num(a)+'﴾</span>'+(isBm?' <span class="star" aria-hidden="true">★</span>':"")+'</button> ';}
+  h+='<button class="ayahbtn'+(isBm?" bookmarked":"")+'" id="ayah-'+s+'-'+a+'" data-act="bookmark" data-v="'+s+':'+a+'" aria-label="'+(isBm?'إلغاء مكان التوقف عند الآية ':'حفظ مكان التوقف عند الآية ')+num(a)+' من سورة '+esc(SURAH_NAMES[s-1])+'" aria-pressed="'+!!isBm+'">'+esc(p.text)+' <span class="ayahnum">﴿'+num(a)+'﴾</span>'+(isBm?' <span class="star" aria-hidden="true">★</span>':"")+'</button> ';}
  h+='</p></section>';
  if(s===114)h+='<button class="btn goldbtn" style="margin-top:1rem" data-act="khatma-complete">أتممت ختمة القرآن ★</button><p class="small dim" style="text-align:center;line-height:1.8">اضغطه بعد قراءة سورة الناس ليُحسب ختمة كاملة في عدّاد ختمات الشهر، وتبدأ ختمة جديدة من الفاتحة.</p>';
  h+='<div style="display:flex;gap:.5rem;margin-top:1rem">';
@@ -1534,8 +1565,8 @@ function readingHTML(s){
 function ammaHTML(){
  var q=state.quran,done=ammaDoneCount(),next=ammaNext(),h="";
  h+='<p class="dim" style="line-height:1.8;margin:.75rem 0 0">من سورة الناس صعوداً إلى سورة النبأ: حفظت '+num(done)+' من '+num(38)+' سورة.'+(next?' التالية للحفظ: سورة '+esc(SURAH_NAMES[next-1])+' ★':' ما شاء الله، أتممت حفظ جزء عمّ كاملاً ★★★')+'</p><div style="margin:.5rem 0 .25rem">'+progress(done/38*100)+'</div>';
- for(var s=114;s>=78;s--){var mem=q.memorized.indexOf(s)>=0,open=openSurah===s,hid=!!hiddenText[s],isNext=s===next;
-  h+='<article class="surah'+(isNext?" next":"")+'"><button class="surah-head" data-act="surah-open" data-v="'+s+'" aria-expanded="'+open+'"><span class="circle'+(mem?" done":"")+'" aria-hidden="true">✓</span><span style="flex:1;min-width:0"><b style="font-size:1.1rem">سورة '+esc(SURAH_NAMES[s-1])+(mem?' <span class="star">★</span>':"")+'</b><span class="small dim" style="display:block">'+num(AYAH_COUNTS[s-1])+' آيات</span></span>'+(isNext?'<span class="nextbadge">التالي للحفظ ★</span>':"")+'<span aria-hidden="true" class="dim" style="font-size:1.25rem">'+(open?"▾":"‹")+'</span></button>';
+ for(var s=114;s>=78;s--){var mem=q.memorized.indexOf(s)>=0,open=openSurah===s,hid=!!hiddenText[s],isNext=s===next,bm=q.bookmark&&q.bookmark.s===s;
+  h+='<article class="surah'+(isNext?" next":"")+'"><button class="surah-head" data-act="surah-open" data-v="'+s+'" aria-expanded="'+open+'"><span class="circle'+(mem?" done":"")+'" aria-hidden="true">✓</span><span style="flex:1;min-width:0"><b style="font-size:1.1rem">سورة '+esc(SURAH_NAMES[s-1])+(mem?' <span class="star">★</span>':"")+'</b><span class="small dim" style="display:block">'+num(AYAH_COUNTS[s-1])+' آيات'+(bm?' — مكان توقفك: الآية '+num(q.bookmark.a)+' ★ اضغط السورة مرة أخرى لإلغاء العلامة':"")+'</span></span>'+(isNext?'<span class="nextbadge">التالي للحفظ ★</span>':"")+'<span aria-hidden="true" class="dim" style="font-size:1.25rem">'+(open?"▾":"‹")+'</span></button>';
   if(open){h+='<div class="surah-body"><p class="memotext'+(hid?" blur":"")+'" style="margin:0">'+rangeTextHTML(s,1,AYAH_COUNTS[s-1])+'</p><div class="chips"><button class="resetbtn" style="padding:.5rem 1rem" data-act="surah-hide" data-v="'+s+'">'+(hid?"إظهار النص":"إخفاء النص للمراجعة من الحفظ")+'</button><button data-act="surah-mem" data-v="'+s+'" aria-pressed="'+mem+'" style="border-radius:999px;padding:.5rem 1rem;font-weight:700;'+(mem?"background:var(--surface2);color:var(--dim)":"background:var(--accent);color:var(--on-accent)")+'">'+(mem?"★ حفظتها (اضغط للإلغاء)":"حفظت هذه السورة")+'</button></div></div>';}
   h+='</article>';}
  return h;
@@ -1544,8 +1575,8 @@ function ammaHTML(){
 function memoListHTML(filter){
  var h="",count=0;
  for(var s=1;s<=114;s++){if(!surahMatches(s,filter))continue;count++;
-  var ps=portionsOf(s),done=surahPortionsDone(s),full=done===ps.length;
-  h+='<button class="surahrow" data-act="memo-surah-open" data-v="'+s+'" aria-label="حفظ سورة '+esc(SURAH_NAMES[s-1])+'"><span class="numbadge">'+num(s)+'</span><span style="flex:1;min-width:0"><b style="font-size:1.1rem">سورة '+esc(SURAH_NAMES[s-1])+(full?' <span class="star">★</span>':"")+'</b><span class="small dim" style="display:block">أنجزت '+num(done)+' من '+num(ps.length)+' مقطعاً'+(s===1?" (السورة كاملة)":" (خمس آيات في المقطع)")+'</span><span style="display:block;margin-top:.35rem">'+progress(ps.length?done/ps.length*100:0,true)+'</span></span><span aria-hidden="true" class="dim" style="font-size:1.25rem">‹</span></button>';}
+  var ps=portionsOf(s),done=surahPortionsDone(s),full=done===ps.length,bm=state.quran.bookmark&&state.quran.bookmark.s===s;
+  h+='<button class="surahrow" data-act="memo-surah-open" data-v="'+s+'" aria-label="حفظ سورة '+esc(SURAH_NAMES[s-1])+(bm?' وإلغاء مكان توقفك عند الآية '+num(state.quran.bookmark.a):"")+'"><span class="numbadge">'+num(s)+'</span><span style="flex:1;min-width:0"><b style="font-size:1.1rem">سورة '+esc(SURAH_NAMES[s-1])+(full?' <span class="star">★</span>':"")+'</b><span class="small dim" style="display:block">أنجزت '+num(done)+' من '+num(ps.length)+' مقطعاً'+(s===1?" (السورة كاملة)":" (خمس آيات في المقطع)")+(bm?' — مكان توقفك: الآية '+num(state.quran.bookmark.a)+' ★ اضغط السورة مرة أخرى لإلغاء العلامة':"")+'</span><span style="display:block;margin-top:.35rem">'+progress(ps.length?done/ps.length*100:0,true)+'</span></span><span aria-hidden="true" class="dim" style="font-size:1.25rem">‹</span></button>';}
  if(!count)h='<p class="dim" style="text-align:center;padding:1rem;margin:0">لا توجد سورة بهذا الاسم أو الرقم.</p>';
  return h;
 }
@@ -1558,6 +1589,7 @@ function beginningHTML(){
  if(memoSurah){
   var s=memoSurah,ps=portionsOf(s);
   h+='<div style="display:flex;align-items:center;gap:.5rem;margin-top:1rem;flex-wrap:wrap"><button class="resetbtn" style="padding:.5rem 1rem;background:var(--surface)" data-act="memo-surah-back">› كل السور</button><h3 style="margin:0;font-size:1.25rem;flex:1">سورة '+esc(SURAH_NAMES[s-1])+'</h3><span class="dim small">أنجزت '+num(surahPortionsDone(s))+' من '+num(ps.length)+' مقطعاً</span></div>';
+  if(state.quran.bookmark&&state.quran.bookmark.s===s)h+='<p class="small dim" style="line-height:1.8;margin:.5rem 0 0">مكان توقفك في هذه السورة: الآية '+num(state.quran.bookmark.a)+' ★</p><button class="btn outline" style="margin-top:.5rem" data-act="bookmark-clear">إلغاء مكان التوقف في هذه السورة</button>';
   ps.forEach(function(p){var id=portionId(s,p),done=portionDone(s,p),open=openPortion===id,hid=!!hiddenText[id],isNext=np&&np.surah===s&&np.portion[0]===p[0];
    var title=s===1?"سورة الفاتحة كاملة":"الآيات "+num(p[0])+" إلى "+num(p[1]);
    h+='<article class="surah'+(isNext?" next":"")+'"><button class="surah-head" data-act="portion-open" data-v="'+id+'" aria-expanded="'+open+'"><span class="circle'+(done?" done":"")+'" aria-hidden="true">✓</span><span style="flex:1;min-width:0"><b style="font-size:1.1rem">'+title+(done?' <span class="star">★</span>':"")+'</b><span class="small dim" style="display:block">'+num(p[1]-p[0]+1)+' آيات</span></span>'+(isNext?'<span class="nextbadge">التالي للحفظ ★</span>':"")+'<span aria-hidden="true" class="dim" style="font-size:1.25rem">'+(open?"▾":"‹")+'</span></button>';
@@ -1584,7 +1616,7 @@ function quranHTML(){
  h+='<div style="margin-top:.75rem">'+progress(d.wirdPages/q.dailyGoalPages*100)+'</div>';
  h+='<div class="chips" style="align-items:center"><span class="dim">هدفك اليومي:</span>'+[5,10,20,30].map(function(g){return '<button class="goalchip'+(q.dailyGoalPages===g?" on":"")+'" data-act="goal" data-v="'+g+'" aria-pressed="'+(q.dailyGoalPages===g)+'">'+num(g)+' صفحات'+(g===20?" (جزء)":"")+'</button>';}).join("")+'</div></section>';
  h+='<section class="anchor" id="quran-read" style="margin-top:1.5rem"><h2 class="title">قراءة القرآن</h2>';
- if(q.bookmark)h+='<button class="btn goldbtn" data-act="read-resume">أكمل من حيث توقفت: سورة '+esc(SURAH_NAMES[q.bookmark.s-1])+' — الآية '+num(q.bookmark.a)+' (صفحة '+num(pageOf(q.bookmark.s,q.bookmark.a))+') ★</button>';
+ if(q.bookmark)h+='<button class="btn goldbtn" data-act="read-resume">أكمل من حيث توقفت: سورة '+esc(SURAH_NAMES[q.bookmark.s-1])+' — الآية '+num(q.bookmark.a)+' (صفحة '+num(pageOf(q.bookmark.s,q.bookmark.a))+') ★</button><button class="btn outline" style="margin-top:.5rem" data-act="bookmark-clear">إلغاء مكان التوقف</button><p class="small dim" style="line-height:1.8;margin:.5rem 0 0">خلصت السورة ونسيت العلامة؟ اضغط «إلغاء مكان التوقف»، أو اضغط السورة المعلّمة نفسها مرة أخرى في قائمة القراءة أو الحفظ فتُلغى العلامة وتفتح السورة من أولها.</p>';
  else h+='<p class="dim" style="line-height:1.8;margin:0">اقرأ أي سورة من التطبيق، واضغط آية لحفظ مكان توقفك والعودة إليه متى شئت.</p>';
  h+='<input class="searchbox" id="read-search" type="search" placeholder="ابحث عن سورة بالاسم أو الرقم…" value="'+esc(readFilter)+'" aria-label="البحث عن سورة للقراءة">';
  h+='<div class="checklist" id="read-list" style="margin-top:.75rem;max-height:24rem;overflow-y:auto">'+readListHTML(readFilter)+'</div></section>';
@@ -1748,14 +1780,29 @@ document.addEventListener("click",function(e){
   case "khatma-adj":state.quran.khatmas=Math.max(0,(state.quran.khatmas||0)+parseInt(v,10));save();render();break;
   case "khatma-complete":state.quran.khatmas=(state.quran.khatmas||0)+1;state.quran.pagesRead=0;state.quran.bookmark={s:1,a:1};save();render();celebrate("ما شاء الله! أتممت ختمة القرآن ★");break;
   case "memo-path":state.quran.memoPath=v;save();render();scrollToId("quran-memo");break;
-  case "read-open":case "read-nav":readSurah=parseInt(v,10);render();var rm=document.getElementById("main");if(rm)rm.scrollTop=0;break;
+  case "read-open":{readSurah=parseInt(v,10);
+    // Pressing again the surah that holds the stopping-place mark cancels
+    // the mark and opens the surah from its beginning (finished it but
+    // forgot the mark). Resuming is the «أكمل من حيث توقفت» button.
+    if(clearBookmarkIfSurah(readSurah))save();
+    render();var rm=document.getElementById("main");if(rm)rm.scrollTop=0;
+    break;}
+  case "read-nav":readSurah=parseInt(v,10);render();var rm2=document.getElementById("main");if(rm2)rm2.scrollTop=0;break;
   case "read-back":readSurah=null;render();scrollToId("quran-read");break;
-  case "read-resume":{var bm2=state.quran.bookmark;if(bm2){readSurah=bm2.s;render();scrollToId("ayah-"+bm2.s+"-"+bm2.a,"center");}break;}
+  case "read-resume":{var bm2=state.quran.bookmark;if(bm2){readSurah=bm2.s;render();scrollToBookmark();}break;}
   case "bookmark":{var bp=v.split(":"),bs=parseInt(bp[0],10),ba=parseInt(bp[1],10);
-    state.quran.bookmark={s:bs,a:ba};
-    var bpage=pageOf(bs,ba);if(bpage-1>state.quran.pagesRead)state.quran.pagesRead=bpage-1;
+    // Pressing the marked ayah again cancels the stopping-place mark;
+    // pages already counted toward the khatma stay counted.
+    if(state.quran.bookmark&&state.quran.bookmark.s===bs&&state.quran.bookmark.a===ba)state.quran.bookmark=null;
+    else{state.quran.bookmark={s:bs,a:ba};
+     var bpage=pageOf(bs,ba);if(bpage-1>state.quran.pagesRead)state.quran.pagesRead=bpage-1;}
     save();render();break;}
-  case "memo-surah-open":memoSurah=parseInt(v,10);openPortion=null;render();scrollToId("quran-memo");break;
+  case "bookmark-clear":state.quran.bookmark=null;save();render();break;
+  case "memo-surah-open":memoSurah=parseInt(v,10);openPortion=null;
+    // Same rule as reading: pressing again the surah that holds the
+    // stopping-place mark cancels it, here in the memorization list too.
+    if(clearBookmarkIfSurah(memoSurah))save();
+    render();scrollToId("quran-memo");break;
   case "memo-surah-back":memoSurah=null;openPortion=null;render();scrollToId("quran-memo");break;
   case "memo-jump":{var jp=v.split(":");memoSurah=parseInt(jp[0],10);openPortion=v;render();scrollToId("quran-memo");break;}
   case "portion-open":openPortion=openPortion===v?null:v;render();break;
@@ -1765,7 +1812,11 @@ document.addEventListener("click",function(e){
     else{var pi=state.quran.portions.indexOf(v);if(pi>=0)state.quran.portions.splice(pi,1);else{state.quran.portions.push(v);added=true;}}
     save();render();if(added)celebrate("ما شاء الله! حفظت مقطعاً جديداً ★");break;}
   case "goal":state.quran.dailyGoalPages=parseInt(v,10);save();render();break;
-  case "surah-open":{var so=parseInt(v,10);openSurah=openSurah===so?null:so;render();break;}
+  case "surah-open":{var so=parseInt(v,10);
+    // Juz Amma memorization: pressing again the surah that holds the
+    // stopping-place mark cancels it, same as in reading.
+    if(clearBookmarkIfSurah(so))save();
+    openSurah=openSurah===so?null:so;render();break;}
   case "surah-hide":hiddenText[v]=!hiddenText[v];render();break;
   case "surah-mem":{var sn=parseInt(v,10),idx=state.quran.memorized.indexOf(sn);if(idx>=0)state.quran.memorized.splice(idx,1);else state.quran.memorized.push(sn);save();render();if(idx<0)celebrate("ما شاء الله! حفظت سورة جديدة ★");break;}
   case "kid-star":case "kid-unstar":case "kid-remove":{
