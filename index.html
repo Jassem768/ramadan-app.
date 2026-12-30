@@ -134,6 +134,7 @@ nav.bottom .ic{font-size:1.35rem;line-height:1.2}
 .tasbih-circle{width:256px;height:256px;border-radius:999px;background:linear-gradient(to bottom,var(--night),var(--night2));color:#f7f1e3;box-shadow:0 10px 25px rgba(0,0,0,.25);border:4px solid color-mix(in srgb,var(--gold) 60%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:1.5rem}
 .tasbih-circle:active{transform:scale(.98)}
 .tasbih-circle .lbl{font-family:"Amiri",serif;font-size:1.4rem;font-weight:700;text-align:center;line-height:1.6}
+.tasbih-circle .lbl.long{font-size:1.12rem;line-height:1.7}
 .tasbih-circle .n{font-size:3.5rem;font-weight:800;line-height:1}
 .center{display:flex;flex-direction:column;align-items:center;margin-top:1.5rem}
 .stepper{display:flex;gap:.5rem;flex-wrap:wrap}
@@ -459,6 +460,9 @@ const TASBIH_DHIKRS = [
   { id: "allahu-akbar", label: "اللَّهُ أَكْبَر" },
   { id: "istighfar", label: "أَسْتَغْفِرُ اللَّه" },
   { id: "salawat", label: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد" },
+  { id: "la-ilaha-illa-allah", label: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ" },
+  { id: "hawqala", label: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ" },
+  { id: "subhanallah-azim", label: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ" },
 ];
 
 
@@ -2040,7 +2044,7 @@ const ADULT_CHALLENGES = [
 "use strict";
 var KEY="ramadan-app-share-v1";
 function emptyDay(){return{adhkarMorning:{},adhkarEvening:{},tasbih:{},wirdPages:0,activityDone:false,activityChoice:null,memorizationDone:false,prayers:{},postPrayerAdhkar:{},challengeSolved:false,challengeChoice:null,challengeWrongChoices:[]};}
-function defaultState(){return{ramadanDay:1,theme:"adult",adFreePreview:false,days:{},quran:{pagesRead:0,dailyGoalPages:20,memorized:[],memoPath:"amma",portions:[],bookmark:null,khatmas:0},tasbihTotal:{},kids:[],calendar:{offset:0,tasks:[],notified:[]},qibla:{name:"بيرغن، النرويج",lat:60.39299,lon:5.32333},khalwa:{sessions:0,minutes:0,purpose:"recitation",durationMinutes:15,callsRing:true,smsPass:true,alarmRings:true},library:{nawawiRead:[],storiesDone:[],adultSolved:[]},family:{members:[],reminders:{wird:true,friend:false,khatma:true,time:"evening"}},invite:{code:null,rewardUntil:0,welcomeUsed:false}};}
+function defaultState(){return{ramadanDay:1,theme:"adult",adFreePreview:false,days:{},quran:{pagesRead:0,dailyGoalPages:20,memorized:[],memoPath:"amma",portions:[],bookmark:null,khatmas:0},tasbihTotal:{},customTasbihs:[],kids:[],calendar:{offset:0,tasks:[],notified:[]},qibla:{name:"بيرغن، النرويج",lat:60.39299,lon:5.32333},khalwa:{sessions:0,minutes:0,purpose:"recitation",durationMinutes:15,callsRing:true,smsPass:true,alarmRings:true},library:{nawawiRead:[],storiesDone:[],adultSolved:[]},family:{members:[],reminders:{wird:true,friend:false,khatma:true,time:"evening"}},invite:{code:null,rewardUntil:0,welcomeUsed:false}};}
 var state=defaultState();
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);state=Object.assign(defaultState(),p);state.quran=Object.assign(defaultState().quran,p.quran||{});}}catch(e){}
 // Normalize Quran state; migrate old short-surah ids to surah numbers.
@@ -2066,8 +2070,12 @@ if(!Array.isArray(state.family.members))state.family.members=[];
 state.family.reminders=Object.assign(defaultState().family.reminders,state.family.reminders||{});
 state.family.members.forEach(function(m){if(!Array.isArray(m.juz))m.juz=[];if(!Array.isArray(m.doneJuz))m.doneJuz=[];});
 state.invite=Object.assign(defaultState().invite,state.invite||{});
+if(!state.tasbihTotal||typeof state.tasbihTotal!=="object")state.tasbihTotal={};
+if(!Array.isArray(state.customTasbihs))state.customTasbihs=[];
+var seenTasbihIds={};TASBIH_DHIKRS.forEach(function(x){seenTasbihIds[x.id]=true;});
+state.customTasbihs=state.customTasbihs.filter(function(x){return x&&typeof x.id==="string"&&typeof x.label==="string"&&x.label.trim()&&!seenTasbihIds[x.id]&&(seenTasbihIds[x.id]=true);}).map(function(x){return{id:x.id,label:x.label.trim().replace(/\s+/g," ").slice(0,80)};}).slice(0,20);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-var tab="today",period="morning",quranFocus=null,selectedPrayer=null,tasbihSel=TASBIH_DHIKRS[0].id,tasbihTarget=33,openSurah=null,hiddenText={},readSurah=null,memoSurah=null,openPortion=null,readFilter="",memoFilter="",showAdSheet=false,challengeDay=null,challengeFeedback=false,celebration=null,celeTimer=null,kidError="";
+var tab="today",period="morning",quranFocus=null,selectedPrayer=null,tasbihSel=TASBIH_DHIKRS[0].id,tasbihTarget=33,openSurah=null,hiddenText={},readSurah=null,memoSurah=null,openPortion=null,readFilter="",memoFilter="",showAdSheet=false,challengeDay=null,challengeFeedback=false,celebration=null,celeTimer=null,kidError="",tasbihError="",tasbihNotice="";
 var calCursor=null,calSel=null,calError="",qiblaHeading=null,qiblaMsg="",compassOn=false;
 var khalwaPhase="idle",khalwaRemaining=0,khalwaTotal=0,khalwaRecorded=false,khalwaTimer=null;
 var libSection="nawawi",openStory=null,storyWrong=[],adultLevel="medium",adultIndex=0,adultWrong=[];
@@ -2345,15 +2353,28 @@ function adhkarHTML(){
  return h;
 }
 
+function allTasbihs(){return TASBIH_DHIKRS.concat(state.customTasbihs||[]);}
 function tasbihHTML(){
- var d=day(),dhikr=TASBIH_DHIKRS.filter(function(x){return x.id===tasbihSel;})[0]||TASBIH_DHIKRS[0];
+ var d=day(),all=allTasbihs();
+ if(!all.some(function(x){return x.id===tasbihSel;}))tasbihSel=TASBIH_DHIKRS[0].id;
+ var dhikr=all.filter(function(x){return x.id===tasbihSel;})[0];
  var today=d.tasbih[tasbihSel]||0,total=state.tasbihTotal[tasbihSel]||0,inRound=today%tasbihTarget,rounds=Math.floor(today/tasbihTarget);
  var h=backBar()+'<h1 class="page">المسبحة</h1><p class="dim" style="margin:0">اختر الذكر ثم اضغط الدائرة مع كل تسبيحة.</p>';
- h+='<div class="chips" role="group" aria-label="اختيار الذكر">'+TASBIH_DHIKRS.map(function(x){return '<button class="chip quran'+(tasbihSel===x.id?" on":"")+'" data-act="tasbih-sel" data-v="'+x.id+'" aria-pressed="'+(tasbihSel===x.id)+'">'+esc(x.label)+'</button>';}).join("")+'</div>';
- h+='<div class="center"><button class="tasbih-circle" data-act="tasbih-tap" aria-label="تسبيح: '+esc(dhikr.label)+'">'+(kidsTheme()?'<span class="mascot" aria-hidden="true"><span style="color:#f59e0b">☾</span></span>':"")+'<span class="lbl">'+esc(dhikr.label)+'</span><span class="n">'+num(inRound)+'</span><span style="color:#cfe3d6">من '+num(tasbihTarget)+'</span></button>';
+ h+='<div class="chips" role="group" aria-label="اختيار الذكر">'+all.map(function(x){return '<button class="chip quran'+(tasbihSel===x.id?" on":"")+'" data-act="tasbih-sel" data-v="'+esc(x.id)+'" aria-pressed="'+(tasbihSel===x.id)+'">'+esc(x.label)+'</button>';}).join("")+'</div>';
+ h+='<div class="center"><button class="tasbih-circle" data-act="tasbih-tap" aria-label="تسبيح: '+esc(dhikr.label)+'">'+(kidsTheme()?'<span class="mascot" aria-hidden="true" style="font-size:'+(dhikr.label.length>24?"1.6rem":"2.4rem")+'"><span style="color:#f59e0b">☾</span></span>':"")+'<span class="lbl'+(dhikr.label.length>24?" long":"")+'">'+esc(dhikr.label)+'</span><span class="n">'+num(inRound)+'</span><span style="color:#cfe3d6">من '+num(tasbihTarget)+'</span></button>';
  h+='<div class="chips" style="align-items:center" role="group" aria-label="هدف الجولة"><span class="dim">الهدف:</span>'+[33,100,500].map(function(t){return '<button class="goalchip'+(tasbihTarget===t?" on":"")+'" data-act="tasbih-target" data-v="'+t+'" aria-pressed="'+(tasbihTarget===t)+'">'+num(t)+'</button>';}).join("")+'</div>';
  h+='<div class="stats" style="width:100%"><div class="stat" style="background:var(--surface);border:1px solid var(--border)"><b>'+num(today)+'</b><span>اليوم</span></div><div class="stat" style="background:var(--surface);border:1px solid var(--border)"><b>'+num(rounds)+'</b><span>جولات مكتملة</span></div><div class="stat" style="background:var(--surface);border:1px solid var(--border)"><b>'+num(total)+'</b><span>المجموع الكلي</span></div></div>';
  h+='<button class="resetbtn" style="margin-top:1.25rem;background:var(--surface);padding:.5rem 1.25rem" data-act="tasbih-reset">تصفير عدّ اليوم لهذا الذكر</button></div>';
+ h+='<section class="card" aria-label="إضافة تسبيحة مخصصة"><h2 class="title">تسبيحتك الخاصة</h2><p class="dim small" style="line-height:1.8;margin:0">اكتب ذكراً تريد تسبيحه بنفسك، فيظهر مع التسبيحات أعلاه ويُحفظ عدّ يومه ومجموعه مثلها تماماً.</p>';
+ h+='<form id="custom-tasbih-form" style="margin-top:.75rem"><label for="custom-tasbih-label" style="font-weight:700;display:block;margin-bottom:.25rem">إضافة تسبيحة مخصصة</label><div class="kidform"><input id="custom-tasbih-label" maxlength="80" placeholder="مثال: يا حيّ يا قيّوم برحمتك أستغيث" autocomplete="off" aria-label="نص التسبيحة المخصصة"><button type="submit" style="flex-shrink:0;border-radius:999px;background:var(--accent);color:var(--on-accent);padding:.6rem 1.25rem;font-weight:700">إضافة</button></div>'+(tasbihError?'<p role="alert" style="color:#c0392b;font-weight:600" class="small">'+esc(tasbihError)+'</p>':"")+(tasbihNotice?'<p role="status" style="color:var(--gold);font-weight:700" class="small">'+esc(tasbihNotice)+'</p>':"")+'</form>';
+ if(state.customTasbihs.length){
+  h+='<h3 style="margin:1.25rem 0 .25rem;font-size:1.05rem">تسبيحاتك المخصصة</h3><div class="checklist">';
+  state.customTasbihs.forEach(function(x){
+   h+='<div class="taskrow"><button class="rowmain" data-act="tasbih-sel" data-v="'+esc(x.id)+'" aria-pressed="'+(tasbihSel===x.id)+'" aria-label="اختيار التسبيحة: '+esc(x.label)+'"><span class="t quran">'+esc(x.label)+(tasbihSel===x.id?' <span class="star" aria-hidden="true">★</span>':"")+'</span><span class="s">اليوم: '+num(d.tasbih[x.id]||0)+' — المجموع الكلي: '+num(state.tasbihTotal[x.id]||0)+'</span></button><button class="delbtn" data-act="tasbih-custom-del" data-v="'+esc(x.id)+'" aria-label="حذف التسبيحة المخصصة: '+esc(x.label)+'">حذف</button></div>';
+  });
+  h+='</div><p class="note">حذف التسبيحة يزيلها من القائمة فقط، وعدّ ما سبّحته يبقى محسوباً في يومك.</p>';
+ }
+ h+='</section>';
  return h;
 }
 
@@ -3079,6 +3100,19 @@ function render(){
  if(form)form.addEventListener("submit",function(e){e.preventDefault();var inp=document.getElementById("kid-name"),name=inp.value.trim();
   if(!name){kidError="اكتب اسم الطفل أولاً";render();return;}
   kidError="";state.kids.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,8),name:name,stars:0});save();render();});
+ var ctForm=document.getElementById("custom-tasbih-form");
+ if(ctForm)ctForm.addEventListener("submit",function(e){e.preventDefault();
+  var label=document.getElementById("custom-tasbih-label").value.trim().replace(/\s+/g," ");
+  tasbihNotice="";
+  if(!label){tasbihError="اكتب التسبيحة أولاً";render();return;}
+  var existing=allTasbihs().filter(function(x){return normAr(x.label)===normAr(label);})[0];
+  if(existing){tasbihError="";tasbihSel=existing.id;tasbihNotice="هذا الذكر موجود أصلاً في المسبحة، فاخترناه لك أعلاه.";render();return;}
+  if(state.customTasbihs.length>=20){tasbihError="وصلت إلى الحد الأقصى: عشرون تسبيحة مخصصة. احذف واحدة لتضيف غيرها.";render();return;}
+  tasbihError="";
+  var item={id:"custom-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),label:label.slice(0,80)};
+  state.customTasbihs.push(item);tasbihSel=item.id;
+  tasbihNotice="أُضيفت «"+item.label+"» واختيرت في المسبحة أعلاه ★";
+  save();render();celebrate("أضفت تسبيحة جديدة ★");});
 }
 function go(t){tab=t;render();var m=document.getElementById("main");if(m)m.scrollTop=0;}
 function goQuran(focus){tab="quran";quranFocus=focus;readSurah=null;render();var m=document.getElementById("main");if(m)m.scrollTop=0;scrollToId(focus==="memo"?"quran-memo":focus==="read"?"quran-read":"quran-wird");}
@@ -3134,12 +3168,15 @@ document.addEventListener("click",function(e){
     var it=adhkarFor(period).filter(function(x){return x.id===v;})[0],cur2=m[v]||0;m[v]=Math.min(it.count,cur2+1);save();render();
     if(cur2+1>=it.count&&cur2<it.count)celebrate(periodDone(d,period)===adhkarFor(period).length?"ما شاء الله! أتممت أذكار "+(period==="morning"?"الصباح":"المساء")+" ★":"رائع يا بطل! أكملت هذا الذكر ★");
     break;}
-  case "tasbih-sel":tasbihSel=v;render();break;
+  case "tasbih-sel":tasbihSel=v;tasbihError="";tasbihNotice="";render();break;
   case "tasbih-target":tasbihTarget=parseInt(v,10);render();break;
   case "tasbih-tap":{var next=(d.tasbih[tasbihSel]||0)+1;d.tasbih[tasbihSel]=next;state.tasbihTotal[tasbihSel]=(state.tasbihTotal[tasbihSel]||0)+1;save();render();
     if(next%tasbihTarget===0){if(navigator.vibrate)navigator.vibrate(60);celebrate("ما شاء الله! أكملت "+num(tasbihTarget)+" تسبيحة ★");}
     break;}
   case "tasbih-reset":d.tasbih[tasbihSel]=0;save();render();break;
+  case "tasbih-custom-del":state.customTasbihs=state.customTasbihs.filter(function(x){return x.id!==v;});
+    if(tasbihSel===v)tasbihSel=TASBIH_DHIKRS[0].id;
+    tasbihError="";tasbihNotice="";save();render();break;
   case "wird":{var delta=parseInt(v,10),nw=Math.max(0,d.wirdPages+delta),applied=nw-d.wirdPages,was=d.wirdPages;d.wirdPages=nw;var kdone=addKhatmaPages(applied);save();render();
     if(kdone)celebrate("ما شاء الله! أتممت ختمة القرآن ★");
     else if(delta>0&&was<state.quran.dailyGoalPages&&nw>=state.quran.dailyGoalPages)celebrate("رائع يا بطل! أكملت ورد القرآن اليوم ★");
