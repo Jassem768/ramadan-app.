@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>تطبيق رمضان — نسخة للمراجعة</title>
-<meta name="description" content="رفيقك اليومي في رمضان: الصلوات الخمس، الأذكار مع الراوي والسند، المسبحة، قراءة القرآن وحفظه من جزء عمّ أو من أول المصحف، عدّاد الختمات، أعمال الخير، تحدي اليوم ونقاط النجوم.">
+<title>زادنا في رمضان</title>
+<meta name="application-name" content="زادنا في رمضان">
+<meta name="description" content="زادنا في رمضان — رفيقك اليومي في الشهر الفضيل: الصلوات الخمس، الأذكار مع الراوي والسند، المسبحة، قراءة القرآن وحفظه، خلوة هادئة للتلاوة والحفظ، مكتبة العائلة بالأربعين النووية وقصص الأطفال وتحديات البالغين، دعوة صديق بأسبوع بدون إعلانات للطرفين وختمة جماعية، التقويم الهجري والميلادي مع المهام والتنبيهات، اتجاه القبلة، أعمال الخير، تحدي اليوم ونقاط النجوم.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="زادنا في رمضان">
+<meta property="og:description" content="رفيقك اليومي في الشهر الفضيل: صلاتك وأذكارك وقرآنك ونجومك في مكان واحد.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -219,6 +223,95 @@ nav.bottom .ic{font-size:1.35rem;line-height:1.2}
 .ayahnum{color:var(--gold);font-size:.82em;white-space:nowrap}
 .nextbadge{flex-shrink:0;background:var(--gold);color:#241a02;border-radius:999px;padding:.15rem .75rem;font-size:.85rem;font-weight:700}
 .surah.next{border-color:var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.hero-date{position:relative;margin:.6rem 0 0;color:#e7c65a;font-weight:700;font-size:.95rem}
+#app[data-theme=kids] .hero-date{color:#ffe9a8}
+.entrygrid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.25rem}
+@media(max-width:480px){.entrygrid{grid-template-columns:1fr}}
+.entrybtn{display:flex;align-items:center;gap:.75rem;border-radius:var(--radius);border:2px solid color-mix(in srgb,var(--gold) 55%,transparent);background:var(--surface);padding:1rem;text-align:start;box-shadow:0 1px 3px rgba(0,0,0,.08);width:100%}
+.entrybtn:active{opacity:.85}
+.entry-ic{width:52px;height:52px;flex-shrink:0;border-radius:999px;background:linear-gradient(to bottom,var(--night),var(--night2));color:#e7c65a;display:flex;align-items:center;justify-content:center}
+.entrybtn b{font-size:1.15rem;display:block}
+.entrybtn .sub{font-size:.88rem;color:var(--dim);line-height:1.6;display:block}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:1rem}
+.cal-head button{width:42px;height:42px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--gold);font-size:1.3rem;font-weight:700}
+.cal-title{text-align:center;flex:1;min-width:0}
+.cal-title b{font-size:1.3rem;display:block}
+.cal-title span{color:var(--dim);font-size:.95rem}
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem;margin-top:1rem;text-align:center;font-weight:700;color:var(--dim);font-size:.9rem}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem;margin-top:.35rem}
+.cal-cell{position:relative;border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:.45rem .1rem .55rem;display:flex;flex-direction:column;align-items:center;gap:0;min-height:62px}
+.cal-cell .g{font-size:1.1rem;font-weight:800;line-height:1.25}
+.cal-cell .h{font-size:.78rem;color:var(--gold);font-weight:700;line-height:1.3}
+.cal-cell.out{opacity:.38}
+.cal-cell.today{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cal-cell.sel{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.cal-cell.sel .h{color:inherit;opacity:.9}
+.cal-dots{display:flex;gap:3px;margin-top:2px;min-height:7px}
+.cal-dots i{width:7px;height:7px;border-radius:999px;background:var(--accent)}
+.cal-cell.sel .cal-dots i{background:var(--on-accent)}
+.cal-dots i.occ{background:var(--gold)}
+.taskrow{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-bottom:1px solid var(--border)}
+.taskrow:last-child{border-bottom:none}
+.taskrow .t{font-weight:700;font-size:1.05rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.taskrow .s{display:block;font-size:.88rem;color:var(--dim);line-height:1.6;margin-top:.1rem}
+.delbtn{flex-shrink:0;border:1px solid var(--border);border-radius:999px;padding:.35rem .8rem;color:#c0392b;font-weight:700;font-size:.88rem}
+.field{margin-top:.85rem}
+.field label{display:block;font-weight:700;margin-bottom:.3rem}
+.field input,.field select{width:100%;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;padding:.65rem .9rem;font-size:1.05rem;outline:none;font-family:inherit}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:480px){.formrow{grid-template-columns:1fr}}
+.offsetrow{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.75rem}
+.offsetrow button{border:1px solid var(--border);background:var(--surface);border-radius:999px;width:40px;height:40px;font-size:1.2rem;font-weight:700;color:var(--gold)}
+.compass-wrap{display:flex;flex-direction:column;align-items:center;margin-top:1.25rem}
+.compass{position:relative;width:min(300px,82vw);aspect-ratio:1;border-radius:999px;background:radial-gradient(circle at 50% 38%,var(--surface),var(--surface2));border:3px solid color-mix(in srgb,var(--gold) 65%,transparent);box-shadow:0 10px 25px rgba(0,0,0,.18)}
+.compass .card-dir{position:absolute;font-weight:800;color:var(--dim);font-size:1rem;transform:translate(-50%,-50%)}
+.compass .card-dir.n{color:#c0392b}
+.compass .tick{position:absolute;left:50%;top:50%;width:2px;height:10px;background:var(--border);transform-origin:0 0}
+#qibla-needle{position:absolute;inset:0;transition:transform .25s ease-out}
+#qibla-needle .arrow{position:absolute;left:50%;top:6%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--gold)}
+#qibla-needle .kaaba{width:44px;height:44px;border-radius:10px;background:#1a1a1a;color:#e7c65a;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;border-top:7px solid #c9a227;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.compass .hub{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:999px;background:var(--gold);border:3px solid var(--surface);transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.qibla-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1.25rem;text-align:center}
+@media(max-width:480px){.qibla-stats{grid-template-columns:1fr 1fr}}
+.aligned{margin-top:1rem;background:var(--gold);color:#241a02;border-radius:var(--radius);padding:.8rem 1rem;text-align:center;font-weight:800;font-size:1.1rem}
+#toast{position:fixed;inset-inline:1rem;top:1rem;z-index:80;max-width:30rem;margin:0 auto;background:var(--night);color:#f7f1e3;border:2px solid var(--gold);border-radius:18px;padding:1rem 1.25rem;box-shadow:0 12px 30px rgba(0,0,0,.35);font-weight:700;line-height:1.7;cursor:pointer}
+
+.entrygrid3{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:.75rem}
+@media(min-width:640px){.entrygrid3{grid-template-columns:repeat(3,1fr)}}
+.entrygrid3 .entrybtn{height:100%}
+nav.bottom .in{grid-template-columns:repeat(6,1fr)}
+nav.bottom button{font-size:.82rem}
+nav.bottom button.khalwa-tab .ic{width:46px;height:46px;margin-top:-20px;border-radius:999px;background:linear-gradient(to bottom,var(--night),var(--night2));color:#e7c65a;border:3px solid var(--surface);box-shadow:0 4px 12px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+nav.bottom button.khalwa-tab.on{color:var(--gold)}
+.purpose-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.purpose{border:2px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.8rem .25rem;font-weight:700;font-size:1rem}
+.purpose.on{border-color:var(--gold);background:var(--surface2)}
+.toggle-row{display:flex;align-items:center;gap:.75rem;width:100%;text-align:start;padding:.75rem 1rem;border-bottom:1px solid var(--border)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-row .t{display:block;font-size:1.1rem;font-weight:600}
+.toggle-row .s{display:block;font-size:.9rem;color:var(--dim);line-height:1.6}
+.switch{position:relative;width:56px;height:32px;flex-shrink:0;border-radius:999px;background:var(--border);transition:background .2s}
+.switch i{position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.switch.on{background:var(--accent)}
+.switch.on i{transform:translateX(-24px)}
+.libtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px;margin-top:1rem}
+.libtabs button{border-radius:999px;padding:.55rem .15rem;font-weight:700;font-size:.88rem;color:var(--dim);line-height:1.4}
+.libtabs button.on{background:var(--accent);color:var(--on-accent)}
+.nawawi-item{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.35rem 1rem;margin-top:.75rem}
+.nawawi-item summary{display:flex;align-items:center;gap:.6rem;cursor:pointer;font-weight:600;font-size:1.05rem;padding:.45rem 0;min-height:44px;list-style:none}
+.nawawi-item summary::-webkit-details-marker{display:none}
+.nawawi-item .card{margin-bottom:1rem}
+.story-grid{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:1rem}
+@media(min-width:640px){.story-grid{grid-template-columns:1fr 1fr}}
+.story-card{text-align:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;width:100%;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+#app[data-theme=kids] .story-card{border-width:2px;box-shadow:0 5px 0 rgba(37,49,94,.12)}
+.qpick{width:42px;height:42px;border-radius:999px;border:2px solid var(--border);background:var(--surface);color:var(--dim);font-weight:700;padding:0}
+.qpick.solved{border-color:color-mix(in srgb,var(--gold) 60%,transparent);color:var(--gold)}
+.qpick.on{border-color:var(--gold);background:var(--surface2);color:var(--text)}
+.invite-code{border:2px dashed color-mix(in srgb,var(--gold) 60%,transparent);background:var(--surface2);border-radius:12px;padding:.75rem 1rem;text-align:center;font-size:1.8rem;font-weight:800;letter-spacing:.2em;margin:.25rem 0 0;unicode-bidi:plaintext}
+.member-card{border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-top:1rem}
+.juzchip{font-size:.95rem;padding:.45rem .9rem}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1245,13 +1338,709 @@ const DAILY_CHALLENGES = [
   },
 ];
 
+
+// Family library content (phase two), copied verbatim from the main
+// program so narrators/sources stay exactly as reviewed there.
+// Family library content (phase two of the family roadmap):
+// - «الأربعون النووية»: the full 42-hadith collection of Imam an-Nawawi
+//   (d. 676H, public-domain heritage text), each with its narrator and who
+//   recorded it, checked against the digital matn published at
+//   https://www.eslamhub.com/2026/12/arbaeen-nawawi.html (itself taken from
+//   the Shamela edition of «الأربعون النووية مع زيادات ابن رجب», Dar
+//   al-Minhaj 1430H, collated with IslamHouse) — see DATA-PLAN.md.
+//   The «تدبر عملي» line under each hadith is our own short practical
+//   reflection for the family, NOT a quoted scholarly commentary; a
+//   reviewed شرح is added later from a licensed, attributed source.
+// - «قصص الأنبياء والصحابة»: ten short stories for children, retold simply
+//   from the Quran (and, for the two companions, from the Quran / well-
+//   known sira reports) with the source named on every card. No invented
+//   dialogue or details; the lesson and question are ours.
+// - Adult challenges: two escalating levels (متوسط / متقدم), every answer
+//   explained with its source. No controversial questions.
+
+
+const NAWAWI = [
+  {
+    n: 1,
+    title: "الأعمال بالنيات",
+    narrator: "عمر بن الخطاب رضي الله عنه",
+    source: "رواه البخاري (١) ومسلم (١٩٠٧)",
+    text: "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله، ومن كانت هجرته لدنيا يصيبها أو امرأة ينكحها فهجرته إلى ما هاجر إليه",
+    reflection: "قبل أي عمل اليوم، اسأل نفسك: لمن أفعل هذا؟ وجدّد نيتك لله.",
+  },
+  {
+    n: 2,
+    title: "مراتب الدين: الإسلام والإيمان والإحسان",
+    narrator: "عمر بن الخطاب رضي الله عنه",
+    source: "رواه مسلم (٨)",
+    text: "بينما نحن جلوس عند رسول الله ﷺ ذات يوم، إذ طلع علينا رجل شديد بياض الثياب، شديد سواد الشعر، لا يُرى عليه أثر السفر، ولا يعرفه منا أحد، حتى جلس إلى النبي ﷺ فأسند ركبتيه إلى ركبتيه، ووضع كفيه على فخذيه، وقال: يا محمد، أخبرني عن الإسلام. فقال رسول الله ﷺ: الإسلام أن تشهد أن لا إله إلا الله وأن محمداً رسول الله، وتقيم الصلاة، وتؤتي الزكاة، وتصوم رمضان، وتحج البيت إن استطعت إليه سبيلاً. قال: صدقت. فعجبنا له يسأله ويصدقه. قال: فأخبرني عن الإيمان. قال: أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر، وتؤمن بالقدر خيره وشره. قال: صدقت. قال: فأخبرني عن الإحسان. قال: أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك. قال: فأخبرني عن الساعة. قال: ما المسؤول عنها بأعلم من السائل. قال: فأخبرني عن أماراتها. قال: أن تلد الأمة ربتها، وأن ترى الحفاة العراة العالة رعاء الشاء يتطاولون في البنيان. ثم انطلق، فلبثت ملياً، ثم قال: يا عمر، أتدري من السائل؟ قلت: الله ورسوله أعلم. قال: فإنه جبريل أتاكم يعلمكم دينكم",
+    reflection: "الإحسان أن تعمل وأنت تستحضر أن الله يراك، في البيت والعمل والخلوة.",
+  },
+  {
+    n: 3,
+    title: "أركان الإسلام",
+    narrator: "عبد الله بن عمر رضي الله عنهما",
+    source: "رواه البخاري (٨) ومسلم (١٦)",
+    text: "بُني الإسلام على خمس: شهادة أن لا إله إلا الله وأن محمداً عبده ورسوله، وإقام الصلاة، وإيتاء الزكاة، وحج البيت، وصوم رمضان",
+    reflection: "حافظ على الأساس أولاً: الصلوات الخمس في وقتها عمود يومك.",
+  },
+  {
+    n: 4,
+    title: "مراحل خلق الإنسان وتقدير رزقه وأجله",
+    narrator: "عبد الله بن مسعود رضي الله عنه",
+    source: "رواه البخاري (٣٢٠٨) ومسلم (٢٦٤٣)",
+    text: "إن أحدكم يُجمع خلقه في بطن أمه أربعين يوماً، ثم يكون علقة مثل ذلك، ثم يكون مضغة مثل ذلك، ثم يرسل الله إليه الملك فينفخ فيه الروح ويؤمر بأربع كلمات: بكتب رزقه وأجله وعمله وشقي أو سعيد. فوالله الذي لا إله غيره، إن أحدكم ليعمل بعمل أهل الجنة حتى ما يكون بينه وبينها إلا ذراع، فيسبق عليه الكتاب فيعمل بعمل أهل النار فيدخلها، وإن أحدكم ليعمل بعمل أهل النار حتى ما يكون بينه وبينها إلا ذراع، فيسبق عليه الكتاب فيعمل بعمل أهل الجنة فيدخلها",
+    reflection: "لا تغترّ بعملك ولا تيأس من رحمة الله، واسأله الثبات حتى النهاية.",
+  },
+  {
+    n: 5,
+    title: "إنكار البدع المذمومة",
+    narrator: "عائشة رضي الله عنها",
+    source: "رواه البخاري (٢٦٩٧) ومسلم (١٧١٨)",
+    text: "من أحدث في أمرنا هذا ما ليس منه فهو ردّ. وفي رواية لمسلم: من عمل عملاً ليس عليه أمرنا فهو ردّ",
+    reflection: "قبل أن تتبع أي عبادة منتشرة، تحقق أنها ثابتة عن النبي ﷺ.",
+  },
+  {
+    n: 6,
+    title: "الابتعاد عن الشبهات",
+    narrator: "النعمان بن بشير رضي الله عنهما",
+    source: "رواه البخاري (٥٢) ومسلم (١٥٩٩)",
+    text: "إن الحلال بيّن وإن الحرام بيّن، وبينهما مشتبهات لا يعلمهن كثير من الناس، فمن اتقى الشبهات استبرأ لدينه وعرضه، ومن وقع في الشبهات وقع في الحرام، كالراعي يرعى حول الحمى يوشك أن يرتع فيه، ألا وإن لكل ملك حمى، ألا وإن حمى الله محارمه، ألا وإن في الجسد مضغة إذا صلحت صلح الجسد كله، وإذا فسدت فسد الجسد كله، ألا وهي القلب",
+    reflection: "إذا ترددت في أمر مشتبه، فتركه أسلم لقلبك ودينك.",
+  },
+  {
+    n: 7,
+    title: "النصيحة عماد الدين",
+    narrator: "تميم الداري رضي الله عنه",
+    source: "رواه مسلم (٥٥)",
+    text: "الدين النصيحة. قلنا: لمن؟ قال: لله ولكتابه ولرسوله ولأئمة المسلمين وعامتهم",
+    reflection: "انصح بلطف وسرّية، واقبل النصيحة ممن يحب لك الخير.",
+  },
+  {
+    n: 8,
+    title: "حرمة دم المسلم وماله",
+    narrator: "عبد الله بن عمر رضي الله عنهما",
+    source: "رواه البخاري (٢٥) ومسلم (٢٢)",
+    text: "أُمرت أن أقاتل الناس حتى يشهدوا أن لا إله إلا الله وأن محمداً رسول الله، ويقيموا الصلاة ويؤتوا الزكاة، فإذا فعلوا ذلك عصموا مني دماءهم وأموالهم إلا بحق الإسلام، وحسابهم على الله تعالى",
+    reflection: "دم المسلم وماله وعرضه حرام، وحساب القلوب على الله وحده.",
+  },
+  {
+    n: 9,
+    title: "النهي عن كثرة السؤال والتنطع",
+    narrator: "أبو هريرة رضي الله عنه",
+    source: "رواه البخاري (٧٢٨٨) ومسلم (١٣٣٧)",
+    text: "ما نهيتكم عنه فاجتنبوه، وما أمرتكم به فأتوا منه ما استطعتم، فإنما أهلك الذين من قبلكم كثرة مسائلهم واختلافهم على أنبيائهم",
+    reflection: "اعمل بما تعلم من الواضحات، ولا تجعل الجدل يوقفك عن الطاعة.",
+  },
+  {
+    n: 10,
+    title: "الحلال سبب لإجابة الدعاء",
+    narrator: "أبو هريرة رضي الله عنه",
+    source: "رواه مسلم (١٠١٥)",
+    text: "إن الله تعالى طيب لا يقبل إلا طيباً، وإن الله تعالى أمر المؤمنين بما أمر به المرسلين، فقال تعالى: ﴿يا أيها الرسل كلوا من الطيبات واعملوا صالحاً﴾ [المؤمنون: ٥١]، وقال تعالى: ﴿يا أيها الذين آمنوا كلوا من طيبات ما رزقناكم﴾ [البقرة: ١٧٢]. ثم ذكر الرجل يطيل السفر أشعث أغبر يمد يديه إلى السماء: يا رب يا رب، ومطعمه حرام ومشربه حرام وملبسه حرام وغُذي بالحرام، فأنّى يُستجاب لذلك؟",
+    reflection: "تحرَّ الحلال في كسبك وطعامك، فهو من أعظم أسباب إجابة الدعاء.",
+  },
+  {
+    n: 11,
+    title: "دع ما يريبك",
+    narrator: "الحسن بن علي رضي الله عنهما",
+    source: "رواه الترمذي (٢٥١٨) والنسائي (٥٧١١)، وقال الترمذي: حديث حسن صحيح",
+    text: "دع ما يريبك إلى ما لا يريبك",
+    reflection: "ما أشكل عليك وأقلق قلبك، فدعه إلى ما تطمئن إليه نفسك.",
+  },
+  {
+    n: 12,
+    title: "ترك ما لا يعنيك",
+    narrator: "أبو هريرة رضي الله عنه",
+    source: "رواه الترمذي (٢٣١٧) وغيره، وهو حديث حسن",
+    text: "من حسن إسلام المرء تركه ما لا يعنيه",
+    reflection: "احفظ وقتك ولسانك عما لا ينفعك في دينك ولا دنياك.",
+  },
+  {
+    n: 13,
+    title: "حب الخير لأخيك",
+    narrator: "أنس بن مالك رضي الله عنه",
+    source: "رواه البخاري (١٣) ومسلم (٤٥)",
+    text: "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه",
+    reflection: "ادعُ لأخيك بظهر الغيب بما تحبه لنفسك، وافرح لفرحه.",
+  },
+  {
+    n: 14,
+    title: "حرمة دم المسلم",
+    narrator: "عبد الله بن مسعود رضي الله عنه",
+    source: "رواه البخاري (٦٨٧٨) ومسلم (١٦٧٦)",
+    text: "لا يحل دم امرئ مسلم إلا بإحدى ثلاث: الثيب الزاني، والنفس بالنفس، والتارك لدينه المفارق للجماعة",
+    reflection: "عظّم حرمة الدماء، فهي من أعظم ما يُسأل عنه العبد يوم القيامة.",
+  },
+  {
+    n: 15,
+    title: "قل خيراً أو اصمت",
+    narrator: "أبو هريرة رضي الله عنه",
+    source: "رواه البخاري (٦٠١٨) ومسلم (٤٧)",
+    text: "من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت، ومن كان يؤمن بالله واليوم الآخر فليكرم جاره، ومن كان يؤمن بالله واليوم الآخر فليكرم ضيفه",
+    reflection: "قبل أن تتكلم أو تكتب: هل هذا خير؟ فإن لم يكن، فالصمت أسلم.",
+  },
+  {
+    n: 16,
+    title: "لا تغضب",
+    narrator: "أبو هريرة رضي الله عنه",
+    source: "رواه البخاري (٦١١٦)",
+    text: "أن رجلاً قال للنبي ﷺ: أوصني. قال: لا تغضب. فردد مراراً، قال: لا تغضب",
+    reflection: "عند الغضب: اسكت، وغيّر مكانك، وتوضأ، وأجّل الرد حتى تهدأ.",
+  },
+  {
+    n: 17,
+    title: "الإحسان في كل شيء",
+    narrator: "شداد بن أوس رضي الله عنه",
+    source: "رواه مسلم (١٩٥٥)",
+    text: "إن الله كتب الإحسان على كل شيء، فإذا قتلتم فأحسنوا القتلة، وإذا ذبحتم فأحسنوا الذبحة، وليُحدّ أحدكم شفرته، وليُرح ذبيحته",
+    reflection: "أتقن عملك وارفق بمن حولك، حتى بالحيوان، فالإحسان في كل شيء.",
+  },
+  {
+    n: 18,
+    title: "حسن الخلق",
+    narrator: "أبو ذر جندب بن جنادة ومعاذ بن جبل رضي الله عنهما",
+    source: "رواه الترمذي (١٩٨٧)، وقال: حديث حسن",
+    text: "اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن",
+    reflection: "إذا أخطأت فبادر بحسنة، وعامل الناس بخلق تحب أن يعاملوك به.",
+  },
+  {
+    n: 19,
+    title: "احفظ الله يحفظك",
+    narrator: "عبد الله بن عباس رضي الله عنهما",
+    source: "رواه الترمذي (٢٥١٦)، وقال: حديث حسن صحيح",
+    text: "كنت خلف النبي ﷺ فقال لي: يا غلام، إني أعلمك كلمات: احفظ الله يحفظك، احفظ الله تجده تجاهك، إذا سألت فاسأل الله، وإذا استعنت فاستعن بالله، واعلم أن الأمة لو اجتمعت على أن ينفعوك بشيء لم ينفعوك إلا بشيء قد كتبه الله لك، وإن اجتمعوا على أن يضروك بشيء لم يضروك إلا بشيء قد كتبه الله عليك، رُفعت الأقلام وجفّت الصحف. وفي رواية غير الترمذي: احفظ الله تجده أمامك، تعرّف إلى الله في الرخاء يعرفك في الشدة، واعلم أن ما أخطأك لم يكن ليصيبك، وما أصابك لم يكن ليخطئك، واعلم أن النصر مع الصبر، وأن الفرج مع الكرب، وأن مع العسر يسراً",
+    reflection: "احفظ حدود الله في الرخاء، تجده معك في الشدة، واصبر فالفرج قريب.",
+  },
+  {
+    n: 20,
+    title: "الحياء من الإيمان",
+    narrator: "أبو مسعود عقبة بن عمرو الأنصاري البدري رضي الله عنه",
+    source: "رواه البخاري (٣٤٨٣)",
+    text: "إن مما أدرك الناس من كلام النبوة الأولى: إذا لم تستحِ فاصنع ما شئت",
+    reflection: "الحياء من الله ومن الناس يمنعك من القبيح في السر والعلن.",
+  },
+  {
+    n: 21,
+    title: "قل آمنت بالله ثم استقم",
+    narrator: "سفيان بن عبد الله الثقفي رضي الله عنه",
+    source: "رواه مسلم (٣٨)",
+    text: "قلت: يا رسول الله، قل لي في الإسلام قولاً لا أسأل عنه أحداً غيرك. قال: قل آمنت بالله، ثم استقم",
+    reflection: "قليل دائم خير من كثير منقطع: ثبّت ورداً صغيراً لا تتركه.",
+  },
+  {
+    n: 22,
+    title: "فعل المأمورات وترك المنهيات",
+    narrator: "جابر بن عبد الله الأنصاري رضي الله عنهما",
+    source: "رواه مسلم (١٥)",
+    text: "أن رجلاً سأل رسول الله ﷺ فقال: أرأيت إذا صليت المكتوبات، وصمت رمضان، وأحللت الحلال، وحرّمت الحرام، ولم أزد على ذلك شيئاً، أأدخل الجنة؟ قال: نعم",
+    reflection: "الفرائض أولاً وترك الحرام، ثم تزود بالنوافل ما استطعت.",
+  },
+  {
+    n: 23,
+    title: "الطهور شطر الإيمان",
+    narrator: "أبو مالك الحارث بن عاصم الأشعري رضي الله عنه",
+    source: "رواه مسلم (٢٢٣)",
+    text: "الطهور شطر الإيمان، والحمد لله تملأ الميزان، وسبحان الله والحمد لله تملآن أو تملأ ما بين السماوات والأرض، والصلاة نور، والصدقة برهان، والصبر ضياء، والقرآن حجة لك أو عليك، كل الناس يغدو فبائع نفسه فمعتقها أو موبقها",
+    reflection: "كل يوم تبيع نفسك بعملك: فاختر ما يعتقها لا ما يوبقها.",
+  },
+  {
+    n: 24,
+    title: "يا عبادي إني حرّمت الظلم على نفسي",
+    narrator: "أبو ذر رضي الله عنه، عن النبي ﷺ فيما يرويه عن ربه عز وجل",
+    source: "رواه مسلم (٢٥٧٧)",
+    text: "يا عبادي، إني حرّمت الظلم على نفسي وجعلته بينكم محرماً فلا تظالموا. يا عبادي، كلكم ضال إلا من هديته فاستهدوني أهدكم. يا عبادي، كلكم جائع إلا من أطعمته فاستطعموني أطعمكم. يا عبادي، كلكم عارٍ إلا من كسوته فاستكسوني أكسكم. يا عبادي، إنكم تخطئون بالليل والنهار وأنا أغفر الذنوب جميعاً فاستغفروني أغفر لكم. يا عبادي، إنكم لن تبلغوا ضرّي فتضروني، ولن تبلغوا نفعي فتنفعوني. يا عبادي، لو أن أولكم وآخركم وإنسكم وجنكم كانوا على أتقى قلب رجل واحد منكم ما زاد ذلك في ملكي شيئاً. يا عبادي، لو أن أولكم وآخركم وإنسكم وجنكم كانوا على أفجر قلب رجل واحد ما نقص ذلك من ملكي شيئاً. يا عبادي، لو أن أولكم وآخركم وإنسكم وجنكم قاموا في صعيد واحد فسألوني فأعطيت كل إنسان منهم مسألته ما نقص ذلك مما عندي إلا كما ينقص المخيط إذا دخل البحر. يا عبادي، إنما هي أعمالكم أحصيها لكم ثم أوفيكم إياها، فمن وجد خيراً فليحمد الله، ومن وجد غير ذلك فلا يلومن إلا نفسه",
+    reflection: "لا تظلم أحداً، واسأل الله هداك ورزقك ومغفرته، فخزائنه لا تنفد.",
+  },
+  {
+    n: 25,
+    title: "أبواب الصدقة كثيرة",
+    narrator: "أبو ذر رضي الله عنه",
+    source: "رواه مسلم (١٠٠٦)",
+    text: "أن ناساً من أصحاب رسول الله ﷺ قالوا للنبي ﷺ: يا رسول الله، ذهب أهل الدثور بالأجور، يصلون كما نصلي، ويصومون كما نصوم، ويتصدقون بفضول أموالهم. قال: أوليس قد جعل الله لكم ما تصدقون؟ إن بكل تسبيحة صدقة، وكل تكبيرة صدقة، وكل تحميدة صدقة، وكل تهليلة صدقة، وأمر بالمعروف صدقة، ونهي عن منكر صدقة، وفي بُضع أحدكم صدقة. قالوا: يا رسول الله، أيأتي أحدنا شهوته ويكون له فيها أجر؟ قال: أرأيتم لو وضعها في حرام أكان عليه وزر؟ فكذلك إذا وضعها في الحلال كان له أجر",
+    reflection: "إن لم تملك مالاً تتصدق به، فالذكر والكلمة الطيبة صدقتك كل يوم.",
+  },
+  {
+    n: 26,
+    title: "كل سلامى عليه صدقة",
+    narrator: "أبو هريرة رضي الله عنه",
+    source: "رواه البخاري (٢٧٠٧) ومسلم (١٠٠٩)",
+    text: "كل سُلامى من الناس عليه صدقة كل يوم تطلع فيه الشمس: تعدل بين الاثنين صدقة، وتعين الرجل في دابته فتحمله عليها أو ترفع له عليها متاعه صدقة، والكلمة الطيبة صدقة، وبكل خطوة تمشيها إلى الصلاة صدقة، وتميط الأذى عن الطريق صدقة",
+    reflection: "تصدق اليوم بكلمة طيبة، أو إعانة أحد، أو إماطة أذى عن الطريق.",
+  },
+  {
+    n: 27,
+    title: "البر حسن الخلق",
+    narrator: "النواس بن سمعان الأنصاري رضي الله عنه، ووابصة بن معبد رضي الله عنه",
+    source: "رواه مسلم (٢٥٥٣)، وحديث وابصة رواه أحمد والدارمي بإسناد حسن",
+    text: "سألت رسول الله ﷺ عن البر والإثم، فقال: البر حسن الخلق، والإثم ما حاك في صدرك وكرهت أن يطلع عليه الناس. وعن وابصة بن معبد قال: أتيت رسول الله ﷺ فقال: جئت تسأل عن البر والإثم؟ قلت: نعم. قال: استفتِ قلبك، البر ما اطمأنت إليه النفس واطمأن إليه القلب، والإثم ما حاك في النفس وتردد في الصدر وإن أفتاك الناس وأفتوك",
+    reflection: "إذا حاك الأمر في صدرك وكرهت أن يراه الناس، فدعه واطمئن.",
+  },
+  {
+    n: 28,
+    title: "عليكم بسنتي",
+    narrator: "العرباض بن سارية رضي الله عنه",
+    source: "رواه أبو داود (٤٦٠٧) والترمذي (٢٦٧٦)، وقال الترمذي: حديث حسن صحيح",
+    text: "وعظنا رسول الله ﷺ موعظة وجلت منها القلوب وذرفت منها العيون، فقلنا: يا رسول الله، كأنها موعظة مودّع فأوصنا. قال: أوصيكم بتقوى الله، والسمع والطاعة وإن تأمّر عليكم عبد، فإنه من يعش منكم فسيرى اختلافاً كثيراً، فعليكم بسنتي وسنة الخلفاء الراشدين، عضّوا عليها بالنواجذ، وإياكم ومحدثات الأمور، فإن كل بدعة ضلالة",
+    reflection: "عند كثرة الآراء والاختلاف، ارجع إلى سنة النبي ﷺ وهدي خلفائه.",
+  },
+  {
+    n: 29,
+    title: "طريق النجاة وحفظ اللسان",
+    narrator: "معاذ بن جبل رضي الله عنه",
+    source: "رواه الترمذي (٢٦١٦)، وقال: حديث حسن صحيح",
+    text: "قلت: يا رسول الله، أخبرني بعمل يدخلني الجنة ويباعدني من النار. قال: لقد سألت عن عظيم، وإنه ليسير على من يسّره الله تعالى عليه: تعبد الله لا تشرك به شيئاً، وتقيم الصلاة، وتؤتي الزكاة، وتصوم رمضان، وتحج البيت. ثم قال: ألا أدلك على أبواب الخير؟ الصوم جُنّة، والصدقة تطفئ الخطيئة كما يطفئ الماء النار، وصلاة الرجل من جوف الليل. ثم تلا: ﴿تتجافى جنوبهم عن المضاجع﴾ حتى بلغ: ﴿يعملون﴾ [السجدة: ١٦-١٧]. ثم قال: ألا أخبرك برأس الأمر وعموده وذروة سنامه؟ قلت: بلى يا رسول الله. قال: رأس الأمر الإسلام، وعموده الصلاة، وذروة سنامه الجهاد. ثم قال: ألا أخبرك بملاك ذلك كله؟ قلت: بلى يا رسول الله. فأخذ بلسانه قال: كفّ عليك هذا. قلت: يا نبي الله، وإنا لمؤاخذون بما نتكلم به؟ فقال: ثكلتك أمك يا معاذ، وهل يكبّ الناس في النار على وجوههم أو على مناخرهم إلا حصائد ألسنتهم؟",
+    reflection: "احفظ لسانك، فهو ملاك الأمر كله، واغتنم أبواب الخير المفتوحة.",
+  },
+  {
+    n: 30,
+    title: "حدود الله لا تعتدوها",
+    narrator: "أبو ثعلبة الخشني جرثوم بن ناشر رضي الله عنه",
+    source: "حديث حسن، رواه الدارقطني وغيره",
+    text: "إن الله عز وجل فرض فرائض فلا تضيعوها، وحدّ حدوداً فلا تعتدوها، وحرّم أشياء فلا تنتهكوها، وسكت عن أشياء رحمة لكم غير نسيان فلا تبحثوا عنها",
+    reflection: "أدِّ الفرائض، وابتعد عن الحرام، ولا تتكلف ما سكت الله عنه.",
+  },
+  {
+    n: 31,
+    title: "ازهد في الدنيا",
+    narrator: "سهل بن سعد الساعدي رضي الله عنه",
+    source: "حديث حسن، رواه ابن ماجه (٤١٠٢) وغيره بأسانيد حسنة",
+    text: "جاء رجل إلى النبي ﷺ فقال: يا رسول الله، دلني على عمل إذا عملته أحبني الله وأحبني الناس. فقال: ازهد في الدنيا يحبك الله، وازهد فيما عند الناس يحبك الناس",
+    reflection: "خفف تعلق قلبك بالدنيا وبما في أيدي الناس، تعش عزيزاً محبوباً.",
+  },
+  {
+    n: 32,
+    title: "لا ضرر ولا ضرار",
+    narrator: "أبو سعيد الخدري رضي الله عنه",
+    source: "حديث حسن، رواه ابن ماجه (٢٣٤٠) والدارقطني وغيرهما مسنداً، ورواه مالك في الموطأ مرسلاً، وله طرق يقوي بعضها بعضاً",
+    text: "لا ضرر ولا ضرار",
+    reflection: "لا تؤذِ غيرك ولا تقابل الأذى بالأذى، وابحث عن حل لا ضرر فيه.",
+  },
+  {
+    n: 33,
+    title: "البينة على المدعي",
+    narrator: "عبد الله بن عباس رضي الله عنهما",
+    source: "حديث حسن، رواه البيهقي وغيره هكذا، وبعضه في الصحيحين",
+    text: "لو يُعطى الناس بدعواهم لادّعى رجال أموال قوم ودماءهم، لكن البينة على المدعي واليمين على من أنكر",
+    reflection: "لا تتهم ولا تحكم بلا بينة، فالعدل يحفظ الحقوق والدماء.",
+  },
+  {
+    n: 34,
+    title: "تغيير المنكر",
+    narrator: "أبو سعيد الخدري رضي الله عنه",
+    source: "رواه مسلم (٤٩)",
+    text: "من رأى منكم منكراً فليغيره بيده، فإن لم يستطع فبلسانه، فإن لم يستطع فبقلبه، وذلك أضعف الإيمان",
+    reflection: "غيّر المنكر بما تقدر عليه من الحكمة والرفق، ولا ترضَ به بقلبك.",
+  },
+  {
+    n: 35,
+    title: "كونوا عباد الله إخواناً",
+    narrator: "أبو هريرة رضي الله عنه",
+    source: "رواه مسلم (٢٥٦٤)",
+    text: "لا تحاسدوا، ولا تناجشوا، ولا تباغضوا، ولا تدابروا، ولا يبع بعضكم على بيع بعض، وكونوا عباد الله إخواناً. المسلم أخو المسلم: لا يظلمه، ولا يخذله، ولا يكذبه، ولا يحقره. التقوى هاهنا — ويشير إلى صدره ثلاث مرات — بحسب امرئ من الشر أن يحقر أخاه المسلم، كل المسلم على المسلم حرام: دمه وماله وعرضه",
+    reflection: "طهّر قلبك من الحسد والبغضاء، وكن لأخيك عوناً لا خاذلاً.",
+  },
+  {
+    n: 36,
+    title: "قضاء الحوائج وطلب العلم",
+    narrator: "أبو هريرة رضي الله عنه",
+    source: "رواه مسلم (٢٦٩٩) بهذا اللفظ",
+    text: "من نفّس عن مؤمن كربة من كرب الدنيا نفّس الله عنه كربة من كرب يوم القيامة، ومن يسّر على معسر يسّر الله عليه في الدنيا والآخرة، ومن ستر مسلماً ستره الله في الدنيا والآخرة، والله في عون العبد ما كان العبد في عون أخيه، ومن سلك طريقاً يلتمس فيه علماً سهّل الله له به طريقاً إلى الجنة، وما اجتمع قوم في بيت من بيوت الله يتلون كتاب الله ويتدارسونه بينهم إلا نزلت عليهم السكينة وغشيتهم الرحمة وحفّتهم الملائكة وذكرهم الله فيمن عنده، ومن بطّأ به عمله لم يسرع به نسبه",
+    reflection: "فرّج كربة، ويسّر على معسر، واسلك طريق علم ينفعك وينفع أهلك.",
+  },
+  {
+    n: 37,
+    title: "فضل الله في كتابة الحسنات والسيئات",
+    narrator: "عبد الله بن عباس رضي الله عنهما، عن رسول الله ﷺ فيما يرويه عن ربه تبارك وتعالى",
+    source: "رواه البخاري (٦٤٩١) ومسلم (١٣١) في صحيحيهما بهذه الحروف",
+    text: "إن الله كتب الحسنات والسيئات ثم بيّن ذلك، فمن همّ بحسنة فلم يعملها كتبها الله عنده حسنة كاملة، وإن همّ بها فعملها كتبها الله عز وجل عنده عشر حسنات إلى سبعمائة ضعف إلى أضعاف كثيرة، وإن همّ بسيئة فلم يعملها كتبها الله عنده حسنة كاملة، وإن همّ بها فعملها كتبها الله سيئة واحدة",
+    reflection: "انوِ الخير واعمله، واترك السيئة لله تُكتب لك حسنة.",
+  },
+  {
+    n: 38,
+    title: "محبة الله لأوليائه",
+    narrator: "أبو هريرة رضي الله عنه",
+    source: "رواه البخاري (٦٥٠٢)",
+    text: "إن الله تعالى قال: من عادى لي ولياً فقد آذنته بالحرب، وما تقرّب إليّ عبدي بشيء أحب إليّ مما افترضت عليه، ولا يزال عبدي يتقرب إليّ بالنوافل حتى أحبه، فإذا أحببته كنت سمعه الذي يسمع به، وبصره الذي يبصر به، ويده التي يبطش بها، ورجله التي يمشي بها، وإن سألني لأعطينه، ولئن استعاذني لأعيذنه",
+    reflection: "الفرائض أحب ما تتقرب به إلى الله، ثم النوافل باب محبته.",
+  },
+  {
+    n: 39,
+    title: "رفع الحرج عن الأمة",
+    narrator: "عبد الله بن عباس رضي الله عنهما",
+    source: "حديث حسن، رواه ابن ماجه (٢٠٤٥) والبيهقي وغيرهما",
+    text: "إن الله تجاوز لي عن أمتي الخطأ والنسيان وما استُكرهوا عليه",
+    reflection: "لا تيأس من خطأ أو نسيان، واستغفر الله وواصل الطريق.",
+  },
+  {
+    n: 40,
+    title: "كن في الدنيا كأنك غريب",
+    narrator: "عبد الله بن عمر رضي الله عنهما",
+    source: "رواه البخاري (٦٤١٦)",
+    text: "أخذ رسول الله ﷺ بمنكبي فقال: كن في الدنيا كأنك غريب أو عابر سبيل. وكان ابن عمر يقول: إذا أمسيت فلا تنتظر الصباح، وإذا أصبحت فلا تنتظر المساء، وخذ من صحتك لمرضك، ومن حياتك لموتك",
+    reflection: "اغتنم صحتك ووقتك اليوم، فلا تؤجل عمل الخير إلى غد.",
+  },
+  {
+    n: 41,
+    title: "اتباع النبي ﷺ",
+    narrator: "عبد الله بن عمرو بن العاص رضي الله عنهما",
+    source: "حديث صحيح، رويناه في كتاب الحجة بإسناد صحيح",
+    text: "لا يؤمن أحدكم حتى يكون هواه تبعاً لما جئت به",
+    reflection: "قدّم هدي النبي ﷺ على هوى النفس، خاصة فيما تحبه وتشتهيه.",
+  },
+  {
+    n: 42,
+    title: "سعة مغفرة الله",
+    narrator: "أنس بن مالك رضي الله عنه",
+    source: "رواه الترمذي (٣٥٤٠)، وقال: حديث حسن",
+    text: "قال الله تعالى: يا ابن آدم، إنك ما دعوتني ورجوتني غفرت لك على ما كان منك ولا أبالي. يا ابن آدم، لو بلغت ذنوبك عنان السماء ثم استغفرتني غفرت لك. يا ابن آدم، إنك لو أتيتني بقراب الأرض خطايا ثم لقيتني لا تشرك بي شيئاً لأتيتك بقرابها مغفرة",
+    reflection: "مهما عظمت ذنوبك، فباب التوبة والاستغفار مفتوح، فارجع الآن.",
+  },
+];
+
+// ---------------------------------------------------------- Kids stories ---
+
+
+const KIDS_STORIES = [
+  {
+    id: "adam",
+    title: "آدم عليه السلام والجنة",
+    hero: "نبي الله آدم عليه السلام",
+    age: "من ٦ سنوات",
+    story:
+      "خلق الله آدم عليه السلام من طين، وعلّمه أسماء الأشياء، وأمر الملائكة أن يسجدوا له تكريماً فسجدوا، إلا إبليس تكبّر ورفض. سكن آدم وزوجته الجنة، ونهاهما الله عن شجرة واحدة، فوسوس لهما الشيطان حتى أكلا منها. عندها ندما وتابا إلى الله وطلبا مغفرته، فغفر الله لهما، ونزلا إلى الأرض ليعبدا الله ويعمّراها.",
+    lesson: "إذا أخطأنا لا نهرب من الله، بل نتوب إليه بسرعة، فهو يغفر لمن تاب.",
+    source: "سورة البقرة، الآيات ٣٠–٣٩؛ وسورة الأعراف، الآيات ١١–٢٥",
+    question: "ماذا فعل آدم عليه السلام بعد أن أخطأ؟",
+    options: ["هرب ولم يتب", "تاب إلى الله وطلب مغفرته", "غضب من الملائكة"],
+    answer: 1,
+  },
+  {
+    id: "nuh",
+    title: "نوح عليه السلام والسفينة",
+    hero: "نبي الله نوح عليه السلام",
+    age: "من ٦ سنوات",
+    story:
+      "دعا نوح عليه السلام قومه إلى عبادة الله وحده زمناً طويلاً جداً، ليلاً ونهاراً، فلم يؤمن معه إلا قليل، وكانوا يسخرون منه. أمره الله أن يصنع سفينة كبيرة، فصنعها وهو يثق بوعد الله. ثم جاء الطوفان، فنجا نوح ومن آمن معه في السفينة، وأهلك الله الكافرين.",
+    lesson: "نصبر على الدعوة إلى الخير ولا نيأس، فالله ينصر من يثق به ويطيعه.",
+    source: "سورة هود، الآيات ٢٥–٤٩؛ وسورة نوح كاملة",
+    question: "لماذا صنع نوح عليه السلام السفينة؟",
+    options: ["لأنه أمره الله بذلك", "ليسافر للتجارة", "لعباً وتسلية"],
+    answer: 0,
+  },
+  {
+    id: "ibrahim",
+    title: "إبراهيم عليه السلام والنار",
+    hero: "نبي الله إبراهيم عليه السلام",
+    age: "من ٧ سنوات",
+    story:
+      "كان قوم إبراهيم عليه السلام يعبدون أصناماً لا تسمع ولا تنفع. دعاهم إبراهيم إلى عبادة الله وحده، وكسّر أصنامهم ليُريهم أنها لا تقدر على شيء. فغضبوا وألقوه في نار عظيمة، فقال الله للنار: ﴿يا نار كوني برداً وسلاماً على إبراهيم﴾، فخرج منها سالماً لم تؤذه.",
+    lesson: "من يتوكل على الله ويقول الحق بشجاعة، يحفظه الله وينصره.",
+    source: "سورة الأنبياء، الآيات ٥١–٧٠",
+    question: "ماذا قال الله للنار عندما أُلقي فيها إبراهيم عليه السلام؟",
+    options: ["ازدادي اشتعالاً", "كوني برداً وسلاماً على إبراهيم", "ابتعدي عنه قليلاً"],
+    answer: 1,
+  },
+  {
+    id: "yusuf",
+    title: "يوسف عليه السلام وإخوته",
+    hero: "نبي الله يوسف عليه السلام",
+    age: "من ٨ سنوات",
+    story:
+      "رأى يوسف عليه السلام وهو صغير رؤيا عجيبة: أحد عشر كوكباً والشمس والقمر يسجدون له. حسده إخوته فألقوه في بئر، ثم أخذه مسافرون وباعوه في مصر. كبر يوسف وصبر على الظلم والسجن، وعلّمه الله تفسير الأحلام، حتى صار مسؤولاً عن خزائن مصر وأنقذ الناس من الجوع، ثم عفا عن إخوته عندما جاءوه نادمين.",
+    lesson: "الصبر والعفو عند المقدرة من أجمل الأخلاق، والله يجازي الصابرين.",
+    source: "سورة يوسف كاملة، وسمّاها الله أحسن القصص",
+    question: "ماذا فعل يوسف عليه السلام بإخوته عندما قدر عليهم؟",
+    options: ["عاقبهم بشدة", "عفا عنهم وسامحهم", "طردهم من مصر"],
+    answer: 1,
+  },
+  {
+    id: "musa",
+    title: "موسى عليه السلام والبحر",
+    hero: "نبي الله موسى عليه السلام",
+    age: "من ٧ سنوات",
+    story:
+      "كان فرعون ظالماً يستعبد بني إسرائيل. أرسل الله موسى عليه السلام يدعوه إلى عبادة الله ويطلب إطلاق قومه، فرفض فرعون وتكبّر. خرج موسى بقومه ليلاً، فلحق بهم فرعون وجنوده حتى وصلوا إلى البحر. خاف القوم، فقال موسى بثقة: إن معي ربي سيهدين. فضرب البحر بعصاه فانشقّ طريقاً يابساً، فعبروا سالمين وغرق فرعون وجنوده.",
+    lesson: "عندما نثق بالله ونطيعه، يجعل لنا مخرجاً حتى لو بدا الطريق مغلقاً.",
+    source: "سورة الشعراء، الآيات ٥٢–٦٨؛ وسورة طه، الآيات ٧٧–٧٩",
+    question: "ماذا قال موسى عليه السلام لقومه عندما خافوا عند البحر؟",
+    options: ["اهربوا واتركوه", "إن معي ربي سيهدين", "استسلموا لفرعون"],
+    answer: 1,
+  },
+  {
+    id: "ayyub",
+    title: "أيوب عليه السلام والصبر",
+    hero: "نبي الله أيوب عليه السلام",
+    age: "من ٧ سنوات",
+    story:
+      "كان أيوب عليه السلام غنياً صحيحاً، فابتلاه الله بذهاب ماله ومرض طويل، فصبر ولم يترك عبادة الله وشكره. دعا ربه قائلاً: ﴿أني مسّني الضر وأنت أرحم الراحمين﴾، فاستجاب الله له وكشف ضره وآتاه أهله ومثلهم معهم رحمة منه، ومدحه الله فقال: ﴿إنا وجدناه صابراً نعم العبد إنه أوّاب﴾.",
+    lesson: "الصبر على البلاء مع الدعاء والشكر باب لرحمة الله وفرجه.",
+    source: "سورة الأنبياء، الآيتان ٨٣–٨٤؛ وسورة ص، الآيات ٤١–٤٤",
+    question: "بماذا مدح الله أيوب عليه السلام؟",
+    options: ["بغناه الكثير", "بصبره وأنه نعم العبد", "بقوته وشجاعته"],
+    answer: 1,
+  },
+  {
+    id: "yunus",
+    title: "يونس عليه السلام والحوت",
+    hero: "نبي الله يونس عليه السلام",
+    age: "من ٦ سنوات",
+    story:
+      "دعا يونس عليه السلام قومه فلم يستجيبوا، فخرج غاضباً قبل أن يأذن الله له، وركب سفينة. هاج البحر فأُلقي يونس في الماء، فابتلعه حوت عظيم. في ظلمة البحر وبطن الحوت دعا يونس ربه: ﴿لا إله إلا أنت سبحانك إني كنت من الظالمين﴾، فاستجاب الله له وأخرجه سالماً، ثم آمن قومه جميعاً.",
+    lesson: "دعاء يونس مفتاح الفرج: نعترف بخطئنا ونسبّح الله وندعوه في كل ضيق.",
+    source: "سورة الأنبياء، الآيتان ٨٧–٨٨؛ وسورة الصافات، الآيات ١٣٩–١٤٨",
+    question: "ما الدعاء الذي قاله يونس عليه السلام في بطن الحوت؟",
+    options: ["لا إله إلا أنت سبحانك إني كنت من الظالمين", "رب اشرح لي صدري", "الحمد لله رب العالمين"],
+    answer: 0,
+  },
+  {
+    id: "muhammad-hijra",
+    title: "محمد ﷺ والهجرة إلى المدينة",
+    hero: "سيدنا محمد ﷺ",
+    age: "من ٧ سنوات",
+    story:
+      "دعا النبي محمد ﷺ أهل مكة إلى عبادة الله وحده، فآذاه المشركون وخططوا لقتله. أمره الله بالهجرة إلى المدينة، فخرج مع صاحبه أبي بكر رضي الله عنه واختبآ في غار ثور. وصل المشركون إلى باب الغار، فخاف أبو بكر على النبي ﷺ، فطمأنه قائلاً: لا تحزن إن الله معنا. حفظهما الله حتى وصلا إلى المدينة، فاستقبلهما أهلها بالفرح والمحبة.",
+    lesson: "من كان الله معه فلا يخاف، ونحب النبي ﷺ ونتبع هديه في الصبر والثقة بالله.",
+    source: "سورة التوبة، الآية ٤٠",
+    question: "ماذا قال النبي ﷺ لأبي بكر رضي الله عنه في الغار؟",
+    options: ["لا تحزن إن الله معنا", "اهرب بسرعة", "اختبئ وحدك"],
+    answer: 0,
+  },
+  {
+    id: "abu-bakr",
+    title: "أبو بكر الصديق رضي الله عنه",
+    hero: "الصحابي أبو بكر الصديق رضي الله عنه",
+    age: "من ٨ سنوات",
+    story:
+      "كان أبو بكر رضي الله عنه أول من آمن من الرجال الأحرار، وصدّق النبي ﷺ دائماً فسمّي الصدّيق. أنفق ماله في سبيل الله، واشترى بلالاً رضي الله عنه وأعتقه من العذاب. رافق النبي ﷺ في الهجرة وكان صاحبه في الغار، وذكره الله في القرآن بقوله عن النبي ﷺ: ﴿إذ يقول لصاحبه لا تحزن إن الله معنا﴾. وبعد وفاة النبي ﷺ صار أول خليفة للمسلمين.",
+    lesson: "الصدق مع الله ورسوله، وإنفاق المال في الخير، من أعظم صفات المؤمن.",
+    source: "سورة التوبة، الآية ٤٠؛ ورواه البخاري في مناقب بلال (٣٧٥٤)",
+    question: "لماذا سُمّي أبو بكر رضي الله عنه بالصدّيق؟",
+    options: ["لأنه كان تاجراً", "لأنه صدّق النبي ﷺ دائماً", "لأنه كان شاعراً"],
+    answer: 1,
+  },
+  {
+    id: "bilal",
+    title: "بلال بن رباح رضي الله عنه",
+    hero: "الصحابي بلال بن رباح رضي الله عنه",
+    age: "من ٨ سنوات",
+    story:
+      "كان بلال رضي الله عنه عبداً في مكة، فآمن بالله ورسوله مبكراً. عذّبه المشركون ليترك دينه، وكان يصبر ويقول: أحدٌ أحد، أي الله واحد لا شريك له. اشتراه أبو بكر رضي الله عنه وأعتقه. صار بلال مؤذن النبي ﷺ، يرفع صوته الجميل بالأذان في المدينة، وبشّره النبي ﷺ بالجنة.",
+    lesson: "الثبات على الحق ولو صعب الطريق، وقول «أحد أحد» درس في التوحيد والصبر.",
+    source: "رواه أحمد في المسند (٣٨٣٢) من حديث ابن مسعود رضي الله عنه",
+    question: "ماذا كان بلال رضي الله عنه يقول وهو يُعذَّب؟",
+    options: ["أحدٌ أحد", "يا أهل مكة", "اتركوني وشأني"],
+    answer: 0,
+  },
+];
+
+// ------------------------------------------------------- Adult challenges ---
+
+
+const ADULT_CHALLENGES = [
+  // المستوى المتوسط
+  {
+    id: "m1", level: "medium", topic: "الأربعون النووية",
+    question: "كم عدد أحاديث «الأربعون النووية» للإمام النووي رحمه الله؟",
+    options: ["أربعون حديثاً تماماً", "اثنان وأربعون حديثاً", "خمسون حديثاً", "تسعة وثلاثون حديثاً"],
+    answer: 1,
+    explanation: "جمع الإمام النووي اثنين وأربعين حديثاً، وسُمّيت بالأربعين على عادة العرب في جبر الكسر، وكل حديث منها قاعدة من قواعد الدين.",
+    source: "مقدمة متن الأربعين النووية للإمام يحيى بن شرف النووي (ت ٦٧٦هـ)",
+  },
+  {
+    id: "m2", level: "medium", topic: "النية",
+    question: "من راوي حديث «إنما الأعمال بالنيات»؟",
+    options: ["أبو هريرة رضي الله عنه", "عبد الله بن عمر رضي الله عنهما", "عمر بن الخطاب رضي الله عنه", "أنس بن مالك رضي الله عنه"],
+    answer: 2,
+    explanation: "هو أول أحاديث الأربعين النووية، رواه عمر بن الخطاب رضي الله عنه، وأخرجه البخاري ومسلم.",
+    source: "رواه عمر بن الخطاب رضي الله عنه، أخرجه البخاري (١) ومسلم (١٩٠٧)",
+  },
+  {
+    id: "m3", level: "medium", topic: "الدين النصيحة",
+    question: "لمن تكون النصيحة في حديث «الدين النصيحة»؟",
+    options: ["لله فقط", "لله ولكتابه ولرسوله ولأئمة المسلمين وعامتهم", "للعلماء فقط", "للأقارب والجيران"],
+    answer: 1,
+    explanation: "قال ﷺ: «الدين النصيحة» قلنا: لمن؟ قال: «لله ولكتابه ولرسوله ولأئمة المسلمين وعامتهم».",
+    source: "رواه تميم الداري رضي الله عنه، أخرجه مسلم (٥٥)",
+  },
+  {
+    id: "m4", level: "medium", topic: "الغضب",
+    question: "ما الوصية التي كررها النبي ﷺ للرجل الذي طلب منه أن يوصيه؟",
+    options: ["لا تكذب", "لا تغضب", "لا تحسد", "لا تسرف"],
+    answer: 1,
+    explanation: "قال الرجل: أوصني، قال ﷺ: «لا تغضب» فردد مراراً، قال: «لا تغضب».",
+    source: "رواه أبو هريرة رضي الله عنه، أخرجه البخاري (٦١١٦)",
+  },
+  {
+    id: "m5", level: "medium", topic: "الطهور",
+    question: "أكمل الحديث: «الطهور شطر…»",
+    options: ["الصلاة", "الإيمان", "الدين", "العبادة"],
+    answer: 1,
+    explanation: "قال ﷺ: «الطهور شطر الإيمان، والحمد لله تملأ الميزان…».",
+    source: "رواه أبو مالك الأشعري رضي الله عنه، أخرجه مسلم (٢٢٣)",
+  },
+  {
+    id: "m6", level: "medium", topic: "أركان الإسلام",
+    question: "في حديث «بُني الإسلام على خمس» ما ترتيب صوم رمضان بين الأركان كما ورد في رواية ابن عمر؟",
+    options: ["الثاني", "الثالث", "الرابع", "الخامس"],
+    answer: 3,
+    explanation: "ورد في الحديث: الشهادة، وإقام الصلاة، وإيتاء الزكاة، وحج البيت، وصوم رمضان، فالصوم خامساً في هذه الرواية.",
+    source: "رواه عبد الله بن عمر رضي الله عنهما، أخرجه البخاري (٨) ومسلم (١٦)",
+  },
+  {
+    id: "m7", level: "medium", topic: "حسن الخلق",
+    question: "أكمل الحديث: «اتق الله حيثما كنت، وأتبع السيئة الحسنة…»",
+    options: ["تزدك أجراً", "تمحها", "تكفّرك", "تسترها"],
+    answer: 1,
+    explanation: "قال ﷺ: «اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن».",
+    source: "رواه أبو ذر ومعاذ رضي الله عنهما، أخرجه الترمذي (١٩٨٧)",
+  },
+  {
+    id: "m8", level: "medium", topic: "الاستقامة",
+    question: "ماذا أجاب النبي ﷺ سفيان بن عبد الله عندما طلب قولاً جامعاً في الإسلام؟",
+    options: ["قل آمنت بالله ثم استقم", "لا تغضب", "الدين النصيحة", "دع ما يريبك"],
+    answer: 0,
+    explanation: "قال ﷺ: «قل آمنت بالله، ثم استقم»، فجمع له الإيمان والاستقامة عليه.",
+    source: "رواه سفيان بن عبد الله الثقفي رضي الله عنه، أخرجه مسلم (٣٨)",
+  },
+  {
+    id: "m9", level: "medium", topic: "الحياء",
+    question: "أكمل الحديث: «إذا لم تستحِ…»",
+    options: ["فاصمت", "فاصنع ما شئت", "فاستغفر الله", "فابتعد عن الناس"],
+    answer: 1,
+    explanation: "قال ﷺ: «إن مما أدرك الناس من كلام النبوة الأولى: إذا لم تستحِ فاصنع ما شئت».",
+    source: "رواه أبو مسعود الأنصاري رضي الله عنه، أخرجه البخاري (٣٤٨٣)",
+  },
+  {
+    id: "m10", level: "medium", topic: "ترك ما لا يعني",
+    question: "ما علامة حسن إسلام المرء في الحديث؟",
+    options: ["كثرة صيامه", "تركه ما لا يعنيه", "طول قيامه", "كثرة كلامه في الدين"],
+    answer: 1,
+    explanation: "قال ﷺ: «من حسن إسلام المرء تركه ما لا يعنيه».",
+    source: "رواه أبو هريرة رضي الله عنه، أخرجه الترمذي (٢٣١٧)",
+  },
+  {
+    id: "m11", level: "medium", topic: "حب الخير",
+    question: "متى يكتمل إيمان العبد في حديث أنس رضي الله عنه؟",
+    options: ["إذا حج واعتمر", "إذا أحب لأخيه ما يحب لنفسه", "إذا حفظ القرآن كله", "إذا تصدق بماله كله"],
+    answer: 1,
+    explanation: "قال ﷺ: «لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه».",
+    source: "رواه أنس بن مالك رضي الله عنه، أخرجه البخاري (١٣) ومسلم (٤٥)",
+  },
+  {
+    id: "m12", level: "medium", topic: "الصدقة بالذكر",
+    question: "في حديث ذهاب أهل الدثور بالأجور، ما الذي عدّه النبي ﷺ صدقة للفقراء؟",
+    options: ["النوم مبكراً", "التسبيح والتكبير والتحميد والتهليل", "السفر للتجارة", "لبس الثياب الحسنة"],
+    answer: 1,
+    explanation: "قال ﷺ: «إن بكل تسبيحة صدقة، وكل تكبيرة صدقة، وكل تحميدة صدقة، وكل تهليلة صدقة…».",
+    source: "رواه أبو ذر رضي الله عنه، أخرجه مسلم (١٠٠٦)",
+  },
+  // المستوى المتقدم
+  {
+    id: "a1", level: "advanced", topic: "حديث قدسي",
+    question: "أي أحاديث الأربعين النووية يبدأ بقوله تعالى: «يا عبادي إني حرّمت الظلم على نفسي»؟",
+    options: ["الحديث العاشر", "الحديث الرابع والعشرون", "الحديث السابع والثلاثون", "الحديث الثاني والأربعون"],
+    answer: 1,
+    explanation: "هو الحديث الرابع والعشرون، حديث قدسي رواه أبو ذر رضي الله عنه عن النبي ﷺ فيما يرويه عن ربه.",
+    source: "رواه أبو ذر رضي الله عنه، أخرجه مسلم (٢٥٧٧)",
+  },
+  {
+    id: "a2", level: "advanced", topic: "البينة",
+    question: "أكمل الحديث: «لكن البينة على المدعي، واليمين على…»",
+    options: ["الشاهد", "من أنكر", "القاضي", "المدعى عليه دائماً ولو أقرّ"],
+    answer: 1,
+    explanation: "قال ﷺ: «لو يُعطى الناس بدعواهم لادّعى رجال أموال قوم ودماءهم، لكن البينة على المدعي واليمين على من أنكر».",
+    source: "رواه ابن عباس رضي الله عنهما، أخرجه البيهقي، وبعضه في الصحيحين",
+  },
+  {
+    id: "a3", level: "advanced", topic: "لا ضرر",
+    question: "كيف ورد حديث «لا ضرر ولا ضرار» في الموطأ؟",
+    options: ["مسنداً عن أبي سعيد", "مرسلاً عن عمرو بن يحيى عن أبيه", "موقوفاً على عمر", "لم يرد في الموطأ"],
+    answer: 1,
+    explanation: "رواه ابن ماجه والدارقطني مسنداً عن أبي سعيد الخدري، ورواه مالك في الموطأ مرسلاً فأسقط أبا سعيد، وله طرق يقوي بعضها بعضاً.",
+    source: "الأربعون النووية، الحديث الثاني والثلاثون",
+  },
+  {
+    id: "a4", level: "advanced", topic: "استفت قلبك",
+    question: "من الصحابي الذي قال له النبي ﷺ: «استفتِ قلبك»؟",
+    options: ["النواس بن سمعان", "وابصة بن معبد", "تميم الداري", "العرباض بن سارية"],
+    answer: 1,
+    explanation: "جاء وابصة بن معبد رضي الله عنه يسأل عن البر والإثم، فقال له ﷺ: «استفتِ قلبك…»، وهو في الحديث السابع والعشرين بعد حديث النواس بن سمعان.",
+    source: "رواه أحمد والدارمي بإسناد حسن، الأربعون النووية حديث ٢٧",
+  },
+  {
+    id: "a5", level: "advanced", topic: "عضّوا عليها بالنواجذ",
+    question: "من راوي حديث «فعليكم بسنتي وسنة الخلفاء الراشدين، عضّوا عليها بالنواجذ»؟",
+    options: ["معاذ بن جبل", "العرباض بن سارية", "أبو ثعلبة الخشني", "سهل بن سعد"],
+    answer: 1,
+    explanation: "هو حديث العرباض بن سارية رضي الله عنه في موعظة النبي ﷺ البليغة، وهو الحديث الثامن والعشرون.",
+    source: "رواه أبو داود (٤٦٠٧) والترمذي (٢٦٧٦)",
+  },
+  {
+    id: "a6", level: "advanced", topic: "حصائد الألسن",
+    question: "في حديث معاذ رضي الله عنه، ما «ملاك الأمر كله» الذي أشار إليه النبي ﷺ ممسكاً بلسانه؟",
+    options: ["الصلاة", "كفّ اللسان", "الصدقة", "قيام الليل"],
+    answer: 1,
+    explanation: "أخذ ﷺ بلسانه وقال: «كفّ عليك هذا»، ثم قال: «وهل يكبّ الناس في النار على وجوههم إلا حصائد ألسنتهم؟».",
+    source: "رواه معاذ بن جبل رضي الله عنه، أخرجه الترمذي (٢٦١٦)",
+  },
+  {
+    id: "a7", level: "advanced", topic: "كتابة الحسنات",
+    question: "من همّ بسيئة فلم يعملها، كيف تُكتب له في الحديث القدسي؟",
+    options: ["لا تُكتب شيئاً", "سيئة واحدة", "حسنة كاملة", "نصف سيئة"],
+    answer: 2,
+    explanation: "قال الله تعالى فيما رواه النبي ﷺ: «وإن همّ بسيئة فلم يعملها كتبها الله عنده حسنة كاملة».",
+    source: "رواه ابن عباس رضي الله عنهما، أخرجه البخاري (٦٤٩١) ومسلم (١٣١)",
+  },
+  {
+    id: "a8", level: "advanced", topic: "الولاية",
+    question: "ما أحب ما يتقرب به العبد إلى الله في حديث «من عادى لي ولياً»؟",
+    options: ["النوافل الكثيرة", "ما افترضه الله عليه", "الصدقة السرية", "قيام الليل"],
+    answer: 1,
+    explanation: "قال الله تعالى: «وما تقرّب إليّ عبدي بشيء أحب إليّ مما افترضت عليه، ولا يزال عبدي يتقرب إليّ بالنوافل حتى أحبه».",
+    source: "رواه أبو هريرة رضي الله عنه، أخرجه البخاري (٦٥٠٢)",
+  },
+  {
+    id: "a9", level: "advanced", topic: "الشبهات والقلب",
+    question: "ما المضغة التي إذا صلحت صلح الجسد كله في حديث النعمان بن بشير؟",
+    options: ["الكبد", "القلب", "العقل", "اللسان"],
+    answer: 1,
+    explanation: "قال ﷺ: «ألا وإن في الجسد مضغة إذا صلحت صلح الجسد كله، وإذا فسدت فسد الجسد كله، ألا وهي القلب».",
+    source: "رواه النعمان بن بشير رضي الله عنهما، أخرجه البخاري (٥٢) ومسلم (١٥٩٩)",
+  },
+  {
+    id: "a10", level: "advanced", topic: "رفع الحرج",
+    question: "ما الثلاثة التي تجاوز الله عنها للأمة في الحديث التاسع والثلاثين؟",
+    options: ["الخطأ والنسيان وما استُكرهوا عليه", "الجهل والضعف والمرض", "السفر والنوم والغضب", "الفقر والخوف والحزن"],
+    answer: 0,
+    explanation: "قال ﷺ: «إن الله تجاوز لي عن أمتي الخطأ والنسيان وما استُكرهوا عليه».",
+    source: "رواه ابن عباس رضي الله عنهما، أخرجه ابن ماجه (٢٠٤٥) والبيهقي",
+  },
+  {
+    id: "a11", level: "advanced", topic: "اغتنام الوقت",
+    question: "من الصحابي الذي أخذ النبي ﷺ بمنكبه وقال: «كن في الدنيا كأنك غريب أو عابر سبيل»؟",
+    options: ["ابن عباس", "ابن عمر", "ابن مسعود", "ابن عمرو"],
+    answer: 1,
+    explanation: "هو عبد الله بن عمر رضي الله عنهما، وكان يقول بعدها: إذا أمسيت فلا تنتظر الصباح…",
+    source: "رواه ابن عمر رضي الله عنهما، أخرجه البخاري (٦٤١٦)",
+  },
+  {
+    id: "a12", level: "advanced", topic: "سعة المغفرة",
+    question: "ما شرط المغفرة العظيمة في آخر أحاديث الأربعين: «لأتيتك بقرابها مغفرة»؟",
+    options: ["أن يتصدق بماله", "أن يلقى الله لا يشرك به شيئاً", "أن يحج كل عام", "أن يصوم الدهر"],
+    answer: 1,
+    explanation: "قال الله تعالى: «يا ابن آدم، إنك لو أتيتني بقراب الأرض خطايا ثم لقيتني لا تشرك بي شيئاً لأتيتك بقرابها مغفرة».",
+    source: "رواه أنس بن مالك رضي الله عنه، أخرجه الترمذي (٣٥٤٠)",
+  },
+];
+
 </script>
 <script>
 (function(){
 "use strict";
 var KEY="ramadan-app-share-v1";
 function emptyDay(){return{adhkarMorning:{},adhkarEvening:{},tasbih:{},wirdPages:0,activityDone:false,activityChoice:null,memorizationDone:false,prayers:{},postPrayerAdhkar:{},challengeSolved:false,challengeChoice:null,challengeWrongChoices:[]};}
-function defaultState(){return{ramadanDay:1,theme:"adult",adFreePreview:false,days:{},quran:{pagesRead:0,dailyGoalPages:20,memorized:[],memoPath:"amma",portions:[],bookmark:null,khatmas:0},tasbihTotal:{},kids:[]};}
+function defaultState(){return{ramadanDay:1,theme:"adult",adFreePreview:false,days:{},quran:{pagesRead:0,dailyGoalPages:20,memorized:[],memoPath:"amma",portions:[],bookmark:null,khatmas:0},tasbihTotal:{},kids:[],calendar:{offset:0,tasks:[],notified:[]},qibla:{name:"بيرغن، النرويج",lat:60.39299,lon:5.32333},khalwa:{sessions:0,minutes:0,purpose:"recitation",durationMinutes:15,callsRing:true,smsPass:true,alarmRings:true},library:{nawawiRead:[],storiesDone:[],adultSolved:[]},family:{members:[],reminders:{wird:true,friend:false,khatma:true,time:"evening"}},invite:{code:null,rewardUntil:0,welcomeUsed:false}};}
 var state=defaultState();
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);state=Object.assign(defaultState(),p);state.quran=Object.assign(defaultState().quran,p.quran||{});}}catch(e){}
 // Normalize Quran state; migrate old short-surah ids to surah numbers.
@@ -1264,8 +2053,25 @@ if(typeof state.quran.khatmas!=="number"||state.quran.khatmas<0)state.quran.khat
 if(!state.quran.bookmark||!state.quran.bookmark.s)state.quran.bookmark=null;
 else{var bmS=parseInt(state.quran.bookmark.s,10),bmA=parseInt(state.quran.bookmark.a,10);
  state.quran.bookmark=(bmS>=1&&bmS<=114&&bmA>=1)?{s:bmS,a:bmA}:null;}
+if(!state.calendar||typeof state.calendar!=="object")state.calendar={offset:0,tasks:[],notified:[]};
+if(!Array.isArray(state.calendar.tasks))state.calendar.tasks=[];
+if(!Array.isArray(state.calendar.notified))state.calendar.notified=[];
+state.calendar.offset=Math.max(-2,Math.min(2,parseInt(state.calendar.offset,10)||0));
+if(!state.qibla||typeof state.qibla.lat!=="number"||typeof state.qibla.lon!=="number")state.qibla={name:"بيرغن، النرويج",lat:60.39299,lon:5.32333};
+state.khalwa=Object.assign(defaultState().khalwa,state.khalwa||{});
+state.library=Object.assign(defaultState().library,state.library||{});
+["nawawiRead","storiesDone","adultSolved"].forEach(function(k){if(!Array.isArray(state.library[k]))state.library[k]=[];});
+state.family=Object.assign(defaultState().family,state.family||{});
+if(!Array.isArray(state.family.members))state.family.members=[];
+state.family.reminders=Object.assign(defaultState().family.reminders,state.family.reminders||{});
+state.family.members.forEach(function(m){if(!Array.isArray(m.juz))m.juz=[];if(!Array.isArray(m.doneJuz))m.doneJuz=[];});
+state.invite=Object.assign(defaultState().invite,state.invite||{});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 var tab="today",period="morning",quranFocus=null,selectedPrayer=null,tasbihSel=TASBIH_DHIKRS[0].id,tasbihTarget=33,openSurah=null,hiddenText={},readSurah=null,memoSurah=null,openPortion=null,readFilter="",memoFilter="",showAdSheet=false,challengeDay=null,challengeFeedback=false,celebration=null,celeTimer=null,kidError="";
+var calCursor=null,calSel=null,calError="",qiblaHeading=null,qiblaMsg="",compassOn=false;
+var khalwaPhase="idle",khalwaRemaining=0,khalwaTotal=0,khalwaRecorded=false,khalwaTimer=null;
+var libSection="nawawi",openStory=null,storyWrong=[],adultLevel="medium",adultIndex=0,adultWrong=[];
+var inviteMsg="",redeemError="",redeemDone="",memberError="",familyMsg="";
 function num(n){return Number(n).toLocaleString("ar-EG");}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function day(){var k=String(state.ramadanDay);if(!state.days[k])state.days[k]=Object.assign(emptyDay(),state.days[k]||{});var d=state.days[k];var e=emptyDay();for(var key in e)if(d[key]===undefined)d[key]=e[key];return d;}
@@ -1353,10 +2159,10 @@ function clearBookmarkIfSurah(s){if(state.quran.bookmark&&state.quran.bookmark.s
 
 // Star points: derived from saved progress (never a stored counter), so
 // toggling a deed off removes its points and nothing double-counts.
-var POINTS={prayer:10,dhikrItem:2,wirdGoal:20,tasbih100:10,memorizationDay:15,memorizedSurah:25,memorizedPortion:10,goodDeed:20,challengeFirstTry:30,challengeRetry:20};
+var POINTS={prayer:10,dhikrItem:2,wirdGoal:20,tasbih100:10,memorizationDay:15,memorizedSurah:25,memorizedPortion:10,goodDeed:20,challengeFirstTry:30,challengeRetry:20,nawawiRead:5,storyDone:15,adultMedium:20,adultAdvanced:40,khalwaSession:10,groupJuz:10};
 function challengePoints(d){if(!d.challengeSolved)return 0;return (d.challengeWrongChoices&&d.challengeWrongChoices.length)?POINTS.challengeRetry:POINTS.challengeFirstTry;}
 function pointsBreakdown(){
- var goal=state.quran.dailyGoalPages,out={total:0,prayers:0,adhkar:0,wird:0,tasbih:0,memorization:0,goodDeeds:0,challenges:0,challengesSolved:0};
+ var goal=state.quran.dailyGoalPages,out={total:0,prayers:0,adhkar:0,wird:0,tasbih:0,memorization:0,goodDeeds:0,challenges:0,challengesSolved:0,library:0,khalwa:0,groupKhatma:0};
  for(var i=1;i<=30;i++){var d=state.days[String(i)];if(!d)continue;
   out.prayers+=prayersDone(d)*POINTS.prayer;
   out.adhkar+=(periodDone(d,"morning")+periodDone(d,"evening"))*POINTS.dhikrItem;
@@ -1368,7 +2174,13 @@ function pointsBreakdown(){
   out.challenges+=challengePoints(d);
   if(d.challengeSolved)out.challengesSolved+=1;}
  out.memorization+=(state.quran.memorized||[]).length*POINTS.memorizedSurah+(state.quran.portions||[]).length*POINTS.memorizedPortion;
- out.total=out.prayers+out.adhkar+out.wird+out.tasbih+out.memorization+out.goodDeeds+out.challenges;
+ out.library=state.library.nawawiRead.length*POINTS.nawawiRead+state.library.storiesDone.length*POINTS.storyDone;
+ state.library.adultSolved.forEach(function(id){var q=ADULT_CHALLENGES.filter(function(c){return c.id===id;})[0];
+  if(q)out.library+=q.level==="advanced"?POINTS.adultAdvanced:POINTS.adultMedium;});
+ out.khalwa=state.khalwa.sessions*POINTS.khalwaSession;
+ var doneJuzSet={};state.family.members.forEach(function(m){m.doneJuz.forEach(function(j){doneJuzSet[j]=1;});});
+ out.groupKhatma=Object.keys(doneJuzSet).length*POINTS.groupJuz;
+ out.total=out.prayers+out.adhkar+out.wird+out.tasbih+out.memorization+out.goodDeeds+out.challenges+out.library+out.khalwa+out.groupKhatma;
  return out;}
 var LEVELS=[{min:0,title:"بداية مباركة"},{min:150,title:"نجم صاعد"},{min:500,title:"محبّ الذكر والقرآن"},{min:1200,title:"بطل الأعمال الصالحة"},{min:2500,title:"نجم رمضان"},{min:4000,title:"سفير الخير"},{min:5500,title:"بطل رمضان الذهبي"}];
 function levelFor(total){var cur=LEVELS[0],next=null;
@@ -1384,7 +2196,10 @@ function pointsCardHTML(){
   ["التسبيح",p.tasbih,num(POINTS.tasbih100)+" نقاط عند "+num(100)+" تسبيحة في اليوم"],
   ["الحفظ",p.memorization,num(POINTS.memorizationDay)+" نقطة لليوم، و"+num(POINTS.memorizedSurah)+" عن كل سورة محفوظة، و"+num(POINTS.memorizedPortion)+" عن كل مقطع خمس آيات"],
   ["أعمال الخير",p.goodDeeds,num(POINTS.goodDeed)+" نقطة عن كل يوم"],
-  ["تحدي اليوم",p.challenges,num(POINTS.challengeFirstTry)+" نقطة من أول محاولة، و"+num(POINTS.challengeRetry)+" بعد محاولة أخرى"]];
+  ["تحدي اليوم",p.challenges,num(POINTS.challengeFirstTry)+" نقطة من أول محاولة، و"+num(POINTS.challengeRetry)+" بعد محاولة أخرى"],
+  ["مكتبة العائلة",p.library,num(POINTS.nawawiRead)+" نقاط عن كل حديث من الأربعين، و"+num(POINTS.storyDone)+" عن كل قصة، و"+num(POINTS.adultMedium)+"–"+num(POINTS.adultAdvanced)+" عن تحديات البالغين"],
+  ["جلسات الخلوة",p.khalwa,num(POINTS.khalwaSession)+" نقاط عن كل جلسة خلوة مكتملة"],
+  ["الختمة الجماعية",p.groupKhatma,num(POINTS.groupJuz)+" نقاط عن كل جزء يكتمل في ختمة العائلة"]];
  var h='<section class="card gold" aria-label="نقاط النجوم والمستوى"><div class="points-head"><span class="points-star" aria-hidden="true"><span>★</span></span><div style="flex:1;min-width:0">';
  h+='<p class="small" style="color:var(--gold);font-weight:700;margin:0">نقاط النجوم ★</p>';
  h+='<p class="points-total" style="margin:0">'+num(p.total)+' <span class="dim" style="font-size:1.1rem;font-weight:600">نقطة</span></p>';
@@ -1415,8 +2230,9 @@ function todayHTML(){
  var r=34,c=2*Math.PI*r;
  var h='<header class="hero"><div class="hero-row"><div>';
  if(kidsTheme())h+='<span class="mascot" aria-hidden="true"><span style="color:#ffd166">☾</span><span style="color:#ff8fab;font-size:.55em;vertical-align:top">★</span></span>';
- h+='<h1>'+(kidsTheme()?"رمضان مبارك يا بطل!":"رمضان مبارك")+'</h1><p>'+(kidsTheme()?"هيا نجمع النجوم وننجز أعمالنا بفرح ★":"رفيقك اليومي في الشهر الفضيل")+'</p>';
- h+='<div class="daynav"><button data-act="day-prev" aria-label="اليوم السابق" '+(state.ramadanDay<=1?"disabled":"")+'>›</button><b>يوم '+num(state.ramadanDay)+' من رمضان</b><button data-act="day-next" aria-label="اليوم التالي" '+(state.ramadanDay>=30?"disabled":"")+'>‹</button></div></div>';
+ h+='<h1>زادنا في رمضان</h1><p>'+(kidsTheme()?"رمضان مبارك يا بطل! هيا نجمع النجوم وننجز أعمالنا بفرح ★":"رمضان مبارك — رفيقك اليومي في الشهر الفضيل")+'</p>';
+ h+='<div class="daynav"><button data-act="day-prev" aria-label="اليوم السابق" '+(state.ramadanDay<=1?"disabled":"")+'>›</button><b>يوم '+num(state.ramadanDay)+' من رمضان</b><button data-act="day-next" aria-label="اليوم التالي" '+(state.ramadanDay>=30?"disabled":"")+'>‹</button></div>';
+ h+='<p class="hero-date">☾ '+esc(fullDateLabel(new Date()))+'</p></div>';
  h+='<div class="ringwrap"><div class="ring"><svg width="96" height="96" viewBox="0 0 84 84"><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="#e7c65a" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c-c*pct/100)+'"/></svg><div class="c"><span aria-hidden="true">☾</span><span>'+num(pct)+'٪</span></div></div><span>أعمال اليوم '+num(done)+' من '+num(deeds.length)+'</span></div></div></header>';
  // theme switcher
  h+='<section class="card" aria-label="اختيار مظهر التطبيق"><h2 class="title">★ مظهر التطبيق</h2><p class="dim" style="margin:0">اختر الثيم الذي يناسب عمرك، وسيبقى اختيارك محفوظاً في هذا المتصفح.</p><div class="theme-grid">';
@@ -1426,6 +2242,16 @@ function todayHTML(){
  h+=pointsCardHTML();
  h+=challengeCardHTML(d);
  h+='<button class="monthbtn" data-act="go" data-v="month" aria-label="أعمال الشهر"><span style="font-size:2rem" aria-hidden="true">▦</span><span style="flex:1"><b>أعمال الشهر</b><span>أيام رمضان الثلاثون واقتراح كل يوم وتقدمك فيها</span></span><span aria-hidden="true" style="font-size:1.5rem">‹</span></button>';
+ h+='<div class="entrygrid">';
+ h+='<button class="entrybtn" data-act="go" data-v="calendar" aria-label="التقويم الهجري والميلادي مع المهام والتنبيهات"><span class="entry-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M15.5 13.2a3.4 3.4 0 1 0 2.3 4.6 4.2 4.2 0 0 1-2.3-4.6z" fill="currentColor" stroke="none"/></svg></span><span style="flex:1;min-width:0"><b>التقويم</b><span class="sub">الهجري والميلادي معاً، مع مهام وتنبيهات على أي يوم</span></span><span aria-hidden="true" style="font-size:1.5rem;color:var(--gold)">‹</span></button>';
+ h+='<button class="entrybtn" data-act="go" data-v="qibla" aria-label="اتجاه القبلة"><span class="entry-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor" stroke="none"/></svg></span><span style="flex:1;min-width:0"><b>اتجاه القبلة</b><span class="sub">بوصلة نحو الكعبة من موقعك أو مدينتك</span></span><span aria-hidden="true" style="font-size:1.5rem;color:var(--gold)">‹</span></button>';
+ h+='</div>';
+ h+='<div class="entrygrid3">';
+ h+='<button class="entrybtn" data-act="go" data-v="khalwa" aria-label="خلوة: وقت هادئ للتلاوة والحفظ والتسبيح بلا إشعارات التواصل الاجتماعي"><span class="entry-ic" aria-hidden="true" style="font-size:1.6rem">☾</span><span style="flex:1;min-width:0"><b>خلوة</b><span class="sub">تلاوة وحفظ وتسبيح بهدوء، والمكالمات ورسائل SMS تمرّ</span></span><span aria-hidden="true" style="font-size:1.5rem;color:var(--gold)">‹</span></button>';
+ h+='<button class="entrybtn" data-act="go" data-v="library" aria-label="مكتبة العائلة: الأربعون النووية وقصص الأنبياء والصحابة وتحديات البالغين"><span class="entry-ic" aria-hidden="true" style="font-size:1.4rem">❦</span><span style="flex:1;min-width:0"><b>مكتبة العائلة</b><span class="sub">الأربعون النووية للبالغين، وقصص الأنبياء والصحابة للأطفال، وتحديات متصاعدة</span></span><span aria-hidden="true" style="font-size:1.5rem;color:var(--gold)">‹</span></button>';
+ h+='<button class="entrybtn" data-act="go" data-v="family" aria-label="العائلة والأصدقاء: دعوة صديق بأسبوع بدون إعلانات للطرفين، وختمة جماعية موزعة الأجزاء"><span class="entry-ic" aria-hidden="true" style="font-size:1.4rem">★</span><span style="flex:1;min-width:0"><b>العائلة والأصدقاء</b><span class="sub">ادعُ صديقاً واكسبا أسبوعاً بدون إعلانات، ووزّعوا ختمة كاملة بينكم جزءاً جزءاً</span></span><span aria-hidden="true" style="font-size:1.5rem;color:var(--gold)">‹</span></button>';
+ h+='</div>';
+ if(rewardActive())h+='<p class="donebanner" role="status">★ أسبوعك بدون إعلانات من دعوة صديق يعمل الآن، حتى '+esc(rewardUntilLabel())+'</p>';
  // daily deed
  h+='<section class="card gold" aria-label="عمل خير اليوم"><p class="small" style="color:var(--gold);font-weight:700;margin:0">اقتراح اليوم لعمل خير</p><h2 style="font-size:1.5rem;margin:.25rem 0">'+esc(act.title)+'</h2><p class="dim" style="font-size:1.1rem;line-height:1.8;margin:0">'+esc(act.detail)+'</p>'+hadithMore(act.hadith,act.title);
  if(d.activityDone){h+='<p class="donebanner">أنجزت اليوم: '+esc(chosenTitle(d,state.ramadanDay))+' ★ بارك الله فيك</p><button class="btn outline" style="margin-top:.75rem" data-act="go" data-v="deeds">عرض أعمال الخير أو تغيير اختيارك</button>';}
@@ -1678,6 +2504,502 @@ function challengeHTML(){
  return h;
 }
 
+// ---- Calendar: Hijri (Umm al-Qura) + Gregorian, tasks & reminders ----
+var GREG_MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var HIJRI_MONTHS=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+var WEEKDAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+var OCCASIONS={"1-1":"رأس السنة الهجرية","1-10":"يوم عاشوراء","9-1":"أول أيام رمضان","10-1":"عيد الفطر المبارك","12-9":"يوم عرفة","12-10":"عيد الأضحى المبارك","12-11":"أيام التشريق","12-12":"أيام التشريق","12-13":"أيام التشريق"};
+var hijriFmt=null;
+try{hijriFmt=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"});}
+catch(e){try{hijriFmt=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"numeric",year:"numeric"});}catch(e2){}}
+function pad2(n){return(n<10?"0":"")+n;}
+function isoOf(d){return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());}
+function parseISO(s){var p=String(s).split("-");return new Date(parseInt(p[0],10),parseInt(p[1],10)-1,parseInt(p[2],10));}
+function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
+function hijriOf(date){
+ var shifted=addDays(date,state.calendar.offset||0);
+ if(!hijriFmt)return{d:shifted.getDate(),m:shifted.getMonth()+1,y:shifted.getFullYear()};
+ var parts=hijriFmt.formatToParts(shifted),out={d:1,m:1,y:1448};
+ parts.forEach(function(p){if(p.type==="day")out.d=parseInt(p.value,10);else if(p.type==="month")out.m=parseInt(p.value,10);else if(p.type==="year")out.y=parseInt(p.value,10);});
+ return out;}
+function yearNum(y){return String(y).replace(/[0-9]/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[c];});}
+function hijriLabel(date){var h=hijriOf(date);return num(h.d)+" "+HIJRI_MONTHS[h.m-1]+" "+yearNum(h.y)+"هـ";}
+function gregLabel(date){return num(date.getDate())+" "+GREG_MONTHS[date.getMonth()]+" "+yearNum(date.getFullYear())+"م";}
+function fullDateLabel(date){return WEEKDAYS[date.getDay()]+" "+hijriLabel(date)+" • "+gregLabel(date);}
+function occasionOf(date){var h=hijriOf(date);return OCCASIONS[h.m+"-"+h.d]||null;}
+function repeatLabel(r){return r==="weekly"?"تتكرر كل أسبوع":r==="monthly"?"تتكرر كل شهر ميلادي":r==="greg-yearly"?"تتكرر كل سنة ميلادية":r==="hijri-yearly"?"تتكرر كل سنة هجرية":"مرة واحدة";}
+function remindLabel(m){return m===0?"تنبيه في الوقت نفسه":m===15?"تنبيه قبل ١٥ دقيقة":m===60?"تنبيه قبل ساعة":m===1440?"تنبيه قبل يوم":"بدون تنبيه";}
+function taskMatches(task,iso){
+ if(iso<task.date)return false;
+ var d=parseISO(iso),start=parseISO(task.date);
+ if(task.repeat==="weekly")return Math.round((d-start)/86400000)%7===0;
+ if(task.repeat==="monthly")return d.getDate()===start.getDate();
+ if(task.repeat==="greg-yearly")return d.getDate()===start.getDate()&&d.getMonth()===start.getMonth();
+ if(task.repeat==="hijri-yearly"){var a=hijriOf(d),b=hijriOf(start);return a.d===b.d&&a.m===b.m;}
+ return iso===task.date;}
+function tasksOn(iso){return state.calendar.tasks.filter(function(t){return taskMatches(t,iso);});}
+function taskDoneOn(task,iso){return(task.done||[]).indexOf(iso)>=0;}
+function taskDateTime(task,iso){var d=parseISO(iso),p=(task.time||"09:00").split(":");d.setHours(parseInt(p[0],10)||0,parseInt(p[1],10)||0,0,0);return d;}
+function upcomingTasks(limit){
+ var out=[],today=new Date();
+ for(var i=0;i<120&&out.length<limit;i++){var d=addDays(today,i),iso=isoOf(d);
+  tasksOn(iso).forEach(function(t){if(!taskDoneOn(t,iso))out.push({task:t,iso:iso,dt:taskDateTime(t,iso)});});}
+ out.sort(function(a,b){return a.dt-b.dt;});
+ return out.slice(0,limit);}
+function showToast(msg){
+ var old=document.getElementById("toast");if(old)old.remove();
+ var el=document.createElement("div");el.id="toast";el.setAttribute("role","alert");el.textContent=msg;
+ el.addEventListener("click",function(){el.remove();});
+ document.body.appendChild(el);
+ setTimeout(function(){if(el.parentNode)el.remove();},9000);}
+function checkReminders(){
+ var now=new Date(),fired=false;
+ [0,1].forEach(function(off){
+  var iso=isoOf(addDays(now,off));
+  tasksOn(iso).forEach(function(t){
+   if(t.remind==null||t.remind<0||taskDoneOn(t,iso))return;
+   var dt=taskDateTime(t,iso),due=new Date(dt.getTime()-t.remind*60000);
+   var key=t.id+"|"+iso+"|"+t.remind;
+   if(now>=due&&now<=new Date(dt.getTime()+30*60000)&&state.calendar.notified.indexOf(key)<0){
+    state.calendar.notified.push(key);fired=true;
+    var msg="🔔 "+t.title+" — "+fullDateLabel(parseISO(iso))+(t.time?"، الساعة "+t.time:"");
+    showToast(msg);
+    try{if("Notification" in window&&Notification.permission==="granted")new Notification("زادنا في رمضان — تنبيه",{body:t.title+(t.time?" • "+t.time:"")});}catch(e){}
+   }});});
+ if(fired){if(state.calendar.notified.length>300)state.calendar.notified=state.calendar.notified.slice(-300);save();}}
+function taskRowHTML(t,iso){
+ var done=taskDoneOn(t,iso);
+ var h='<div class="taskrow"><button class="circle'+(done?" done":"")+'" data-act="task-done" data-v="'+esc(t.id)+"|"+iso+'" aria-label="'+(done?"إلغاء إنجاز ":"تعليم إنجاز ")+esc(t.title)+'" aria-pressed="'+done+'">✓</button>';
+ h+='<span style="flex:1;min-width:0"><span class="t">'+esc(t.title)+(done?' <span class="star" aria-hidden="true">★</span>':"")+'</span>';
+ h+='<span class="s">'+(t.time?"الساعة "+esc(t.time):"طوال اليوم")+" • "+repeatLabel(t.repeat)+" • "+remindLabel(t.remind)+'</span></span>';
+ h+='<button class="delbtn" data-act="task-del" data-v="'+esc(t.id)+'" aria-label="حذف مهمة '+esc(t.title)+'">حذف</button></div>';
+ return h;}
+function calendarHTML(){
+ var today=new Date(),todayISO=isoOf(today);
+ if(!calSel)calSel=todayISO;
+ if(!calCursor){var sd=parseISO(calSel);calCursor={y:sd.getFullYear(),m:sd.getMonth()};}
+ var first=new Date(calCursor.y,calCursor.m,1);
+ var daysInMonth=new Date(calCursor.y,calCursor.m+1,0).getDate();
+ var last=new Date(calCursor.y,calCursor.m,daysInMonth);
+ var startOffset=(first.getDay()+6)%7; // weeks start on Monday
+ var cells=Math.ceil((startOffset+daysInMonth)/7)*7;
+ var h1=hijriOf(first),h2=hijriOf(last);
+ var hijriSpan=HIJRI_MONTHS[h1.m-1]+" "+yearNum(h1.y)+"هـ"+((h2.m!==h1.m||h2.y!==h1.y)?" – "+HIJRI_MONTHS[h2.m-1]+" "+yearNum(h2.y)+"هـ":"");
+ var h=backBar();
+ h+='<h1 class="page">☾ التقويم الهجري والميلادي</h1>';
+ h+='<p class="dim" style="margin:0;line-height:1.8">اليوم: <b style="color:var(--gold)">'+esc(fullDateLabel(today))+'</b> — اضغط أي يوم لعرضه وإضافة مهمة أو تنبيه عليه.</p>';
+ h+='<div class="cal-head"><button data-act="cal-prev" aria-label="الشهر السابق">›</button><div class="cal-title"><b>'+GREG_MONTHS[calCursor.m]+" "+yearNum(calCursor.y)+'م</b><span>'+esc(hijriSpan)+'</span></div><button data-act="cal-next" aria-label="الشهر التالي">‹</button></div>';
+ h+='<div style="text-align:center;margin-top:.5rem"><button class="resetbtn" data-act="cal-today">العودة إلى اليوم</button></div>';
+ h+='<div class="cal-week" aria-hidden="true"><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span><span>الأحد</span></div>';
+ h+='<div class="cal-grid" role="grid" aria-label="أيام '+GREG_MONTHS[calCursor.m]+'">';
+ for(var i=0;i<cells;i++){
+  var d=addDays(first,i-startOffset),iso=isoOf(d),hj=hijriOf(d),occ=occasionOf(d),nt=tasksOn(iso).length;
+  var cls="cal-cell"+(d.getMonth()!==calCursor.m?" out":"")+(iso===todayISO?" today":"")+(iso===calSel?" sel":"");
+  h+='<button class="'+cls+'" data-act="cal-select" data-v="'+iso+'" aria-label="'+esc(fullDateLabel(d))+(occ?"، "+esc(occ):"")+(nt?"، "+num(nt)+" مهمة":"")+'" '+(iso===calSel?'aria-current="date"':"")+'>';
+  h+='<span class="g">'+num(d.getDate())+'</span><span class="h">'+num(hj.d)+(hj.d===1?" "+HIJRI_MONTHS[hj.m-1]:"")+'</span>';
+  h+='<span class="cal-dots">'+(occ?'<i class="occ"></i>':"")+(nt?'<i></i>':"")+'</span></button>';}
+ h+='</div>';
+ h+='<p class="small dim" style="line-height:1.8">الرقم الكبير هو اليوم الميلادي، وتحته اليوم الهجري، ويظهر اسم الشهر الهجري عند أوله. النقطة الذهبية مناسبة إسلامية، والنقطة الخضراء مهمة أو تنبيه في ذلك اليوم.</p>';
+ var selDate=parseISO(calSel),selOcc=occasionOf(selDate),selTasks=tasksOn(calSel);
+ h+='<section class="card gold anchor" id="cal-selected" aria-label="مهام اليوم المحدد"><h2 class="title">'+esc(fullDateLabel(selDate))+'</h2>';
+ if(selOcc)h+='<p class="donebanner" style="margin-top:0">☾ '+esc(selOcc)+'</p>';
+ if(selTasks.length)h+='<div class="checklist">'+selTasks.map(function(t){return taskRowHTML(t,calSel);}).join("")+'</div>';
+ else h+='<p class="dim" style="margin:0;line-height:1.8">لا مهام في هذا اليوم بعد. أضف مهمة أو تنبيهاً من النموذج التالي.</p>';
+ h+='<form id="task-form"><div class="field"><label for="task-title">مهمة أو تنبيه جديد</label><input id="task-title" maxlength="120" placeholder="مثال: موعد، ذكرى، ختمة، زيارة…" autocomplete="off"></div>';
+ h+='<div class="formrow"><div class="field"><label for="task-date">التاريخ الميلادي</label><input id="task-date" type="date" value="'+calSel+'"></div>';
+ h+='<div class="field"><label for="task-time">الوقت (اختياري)</label><input id="task-time" type="time"></div></div>';
+ h+='<div class="formrow"><div class="field"><label for="task-repeat">التكرار</label><select id="task-repeat"><option value="none">مرة واحدة</option><option value="weekly">كل أسبوع</option><option value="monthly">كل شهر ميلادي</option><option value="greg-yearly">كل سنة ميلادية</option><option value="hijri-yearly">كل سنة هجرية (كالذكريات والمناسبات)</option></select></div>';
+ h+='<div class="field"><label for="task-remind">التنبيه</label><select id="task-remind"><option value="-1">بدون تنبيه</option><option value="0">في الوقت نفسه</option><option value="15">قبل ١٥ دقيقة</option><option value="60" selected>قبل ساعة</option><option value="1440">قبل يوم</option></select></div></div>';
+ if(calError)h+='<p role="alert" style="color:#c0392b;font-weight:700">'+esc(calError)+'</p>';
+ h+='<button class="btn" type="submit" style="margin-top:1rem">إضافة المهمة ★</button></form></section>';
+ var up=upcomingTasks(8);
+ h+='<section class="card" aria-label="المهام القادمة"><h2 class="title">المهام والتنبيهات القادمة</h2>';
+ if(up.length){h+='<div class="checklist">'+up.map(function(u){
+   return '<div class="checkrow"><button class="rowmain" data-act="cal-jump" data-v="'+u.iso+'"><span class="t">'+esc(u.task.title)+'</span><span class="s">'+esc(fullDateLabel(parseISO(u.iso)))+(u.task.time?"، الساعة "+esc(u.task.time):"")+" • "+remindLabel(u.task.remind)+'</span></button><span aria-hidden="true" class="dim" style="font-size:1.25rem">‹</span></div>';}).join("")+'</div>';}
+ else h+='<p class="dim" style="margin:0;line-height:1.8">لا مهام قادمة بعد.</p>';
+ h+='</section>';
+ var off=state.calendar.offset;
+ var notifState=("Notification" in window)?Notification.permission:"unsupported";
+ h+='<section class="card" aria-label="إعدادات التقويم والتنبيهات"><h2 class="title">إعدادات التقويم والتنبيهات</h2>';
+ h+='<p class="dim" style="margin:0;line-height:1.9">التاريخ الهجري محسوب بتقويم أم القرى، وقد يختلف يوماً واحداً عن إثبات الهلال في بلدك. عدّله هنا وسيتعدل في التقويم كله:</p>';
+ h+='<div class="offsetrow"><button data-act="cal-offset" data-v="-1" aria-label="إنقاص التاريخ الهجري يوماً">−</button><b>'+(off===0?"بدون تعديل":(off>0?"+"+num(off):"−"+num(-off))+" يوم")+'</b><button data-act="cal-offset" data-v="1" aria-label="زيادة التاريخ الهجري يوماً">+</button></div>';
+ h+='<p class="dim" style="line-height:1.9;margin:.9rem 0 .5rem">التنبيهات تظهر داخل التطبيق، وتظهر كإشعار من المتصفح أيضاً إن سمحت بذلك، ما دام التطبيق مفتوحاً في هذا المتصفح.</p>';
+ if(notifState==="granted")h+='<p class="donebanner" style="margin-top:0">إشعارات المتصفح مفعّلة ✓</p>';
+ else if(notifState==="denied")h+='<p class="dim" style="line-height:1.9;margin:0">إشعارات المتصفح محظورة من إعدادات المتصفح لهذا الموقع، وستظهر التنبيهات داخل التطبيق فقط.</p>';
+ else if(notifState==="unsupported")h+='<p class="dim" style="line-height:1.9;margin:0">هذا المتصفح لا يدعم الإشعارات، وستظهر التنبيهات داخل التطبيق فقط.</p>';
+ else h+='<button class="btn outline" data-act="notif-perm">السماح بإشعارات المتصفح</button>';
+ h+='<p class="small dim" style="text-align:center;line-height:1.7">تُحفظ مهامك وتنبيهاتك تلقائياً في هذا المتصفح ✓</p></section>';
+ return h;}
+
+// ---- Qibla: great-circle bearing to the Kaaba + live compass ----
+var KAABA={lat:21.422487,lon:39.826206};
+var CITIES=[
+ ["بيرغن، النرويج",60.39299,5.32333],["بكيارفيك، النرويج",60.003,5.203],["أوسلو، النرويج",59.9139,10.7522],
+ ["روتردام، هولندا",51.9244,4.4777],["كوبنهاغن، الدنمارك",55.6761,12.5683],["ستوكهولم، السويد",59.3293,18.0686],
+ ["برلين، ألمانيا",52.52,13.405],["باريس، فرنسا",48.8566,2.3522],["لندن، بريطانيا",51.5074,-0.1278],
+ ["مدريد، إسبانيا",40.4168,-3.7038],["إسطنبول، تركيا",41.0082,28.9784],["أربيل، العراق",36.1901,44.0094],
+ ["دمشق، سوريا",33.5138,36.2765],["عمّان، الأردن",31.9454,35.9284],["القاهرة، مصر",30.0444,31.2357],
+ ["جدة، السعودية",21.4858,39.1925],["الرياض، السعودية",24.7136,46.6753],["دبي، الإمارات",25.2048,55.2708],
+ ["نيويورك، أمريكا",40.7128,-74.006],["كوالالمبور، ماليزيا",3.139,101.6869],["جاكرتا، إندونيسيا",-6.2088,106.8456]];
+function toRad(x){return x*Math.PI/180;}
+function qiblaBearing(lat,lon){
+ var dLon=toRad(KAABA.lon-lon),la1=toRad(lat),la2=toRad(KAABA.lat);
+ var y=Math.sin(dLon)*Math.cos(la2);
+ var x=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dLon);
+ return(Math.atan2(y,x)*180/Math.PI+360)%360;}
+function qiblaDistance(lat,lon){
+ var dLat=toRad(KAABA.lat-lat),dLon=toRad(KAABA.lon-lon);
+ var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(toRad(lat))*Math.cos(toRad(KAABA.lat))*Math.sin(dLon/2)*Math.sin(dLon/2);
+ return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
+function cardinalName(b){return["الشمال","الشمال الشرقي","الشرق","الجنوب الشرقي","الجنوب","الجنوب الغربي","الغرب","الشمال الغربي"][Math.round(b/45)%8];}
+function qiblaDiff(){if(qiblaHeading==null)return null;var b=qiblaBearing(state.qibla.lat,state.qibla.lon);return((b-qiblaHeading+540)%360)-180;}
+function updateCompassDOM(){
+ var b=qiblaBearing(state.qibla.lat,state.qibla.lon);
+ var needle=document.getElementById("qibla-needle");
+ if(needle)needle.style.transform="rotate("+((qiblaHeading==null?b:b-qiblaHeading))+"deg)";
+ var hd=document.getElementById("qibla-heading");
+ if(hd)hd.textContent=qiblaHeading==null?"البوصلة غير مفعّلة بعد":"اتجاه هاتفك الآن: "+num(Math.round(qiblaHeading))+"° من الشمال";
+ var diff=qiblaDiff(),al=document.getElementById("qibla-aligned"),df=document.getElementById("qibla-diff");
+ if(al)al.style.display=(diff!=null&&Math.abs(diff)<=5)?"block":"none";
+ if(df)df.textContent=diff==null?"فعّل البوصلة ثم أدر الهاتف حتى تشير الكعبة إلى الأعلى تماماً":
+  Math.abs(diff)<=5?"أنت متجه إلى القبلة الآن، تقبّل الله صلاتك ★":
+  "أدر الهاتف "+(diff>0?"يميناً":"يساراً")+" بمقدار "+num(Math.round(Math.abs(diff)))+"° لتصل إلى القبلة";}
+var compassListening=false;
+function attachCompass(){
+ if(compassListening)return;compassListening=true;
+ function onOrient(e){
+  var heading=null;
+  if(e.webkitCompassHeading!=null)heading=e.webkitCompassHeading;
+  else if(e.alpha!=null)heading=(360-e.alpha)%360;
+  if(heading==null)return;
+  var scr=(window.screen&&screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:0;
+  qiblaHeading=(heading+scr)%360;
+  if(tab==="qibla")updateCompassDOM();}
+ window.addEventListener("deviceorientationabsolute",onOrient);
+ window.addEventListener("deviceorientation",onOrient);}
+function enableCompass(){
+ if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+  DeviceOrientationEvent.requestPermission().then(function(res){
+   if(res==="granted"){compassOn=true;qiblaMsg="";attachCompass();render();}
+   else{qiblaMsg="لم يُسمح باستخدام البوصلة. يمكنك الاعتماد على زاوية القبلة من الشمال المعروضة أعلاه.";render();}
+  }).catch(function(){qiblaMsg="تعذّر تفعيل البوصلة على هذا الجهاز.";render();});
+ }else if("DeviceOrientationEvent" in window){
+  compassOn=true;qiblaMsg="";attachCompass();render();
+  setTimeout(function(){if(qiblaHeading==null&&tab==="qibla"){qiblaMsg="لم تصل قراءة من بوصلة الجهاز بعد. جرّب تحريك الهاتف على شكل رقم ٨ لمعايرة البوصلة، أو اعتمد على الزاوية من الشمال.";render();}},2500);
+ }else{qiblaMsg="هذا الجهاز أو المتصفح لا يدعم البوصلة. اعتمد على زاوية القبلة من الشمال المعروضة أعلاه.";render();}}
+function locateMe(){
+ if(!navigator.geolocation){qiblaMsg="تحديد الموقع غير متاح في هذا المتصفح. اختر مدينتك من القائمة.";render();return;}
+ qiblaMsg="جارٍ تحديد موقعك…";render();
+ navigator.geolocation.getCurrentPosition(function(pos){
+  state.qibla={name:"موقعي الحالي",lat:pos.coords.latitude,lon:pos.coords.longitude};
+  qiblaMsg="تم تحديد موقعك بنجاح ✓";save();render();
+ },function(){qiblaMsg="تعذّر تحديد الموقع (ربما لم يُسمح به). اختر مدينتك من القائمة أو أدخل إحداثياتك.";render();},
+ {enableHighAccuracy:false,timeout:10000,maximumAge:600000});}
+function qiblaHTML(){
+ var q=state.qibla,b=qiblaBearing(q.lat,q.lon),dist=qiblaDistance(q.lat,q.lon);
+ var h=backBar();
+ h+='<h1 class="page">🧭 اتجاه القبلة</h1>';
+ h+='<p class="dim" style="margin:0;line-height:1.9">اتجاه الكعبة المشرفة من <b style="color:var(--gold)">'+esc(q.name)+'</b> — السهم الذهبي يشير إلى القبلة، وعلامة الكعبة في طرفه.</p>';
+ h+='<div class="compass-wrap"><div class="compass" role="img" aria-label="بوصلة القبلة: الزاوية '+num(Math.round(b))+' درجة من الشمال باتجاه '+cardinalName(b)+'">';
+ h+='<span class="card-dir n" style="left:50%;top:9%">شمال</span><span class="card-dir" style="left:90%;top:50%">شرق</span><span class="card-dir" style="left:50%;top:91%">جنوب</span><span class="card-dir" style="left:10%;top:50%">غرب</span>';
+ h+='<div id="qibla-needle" style="transform:rotate('+((qiblaHeading==null?b:b-qiblaHeading))+'deg)"><span class="arrow"><span class="kaaba" aria-hidden="true">الكعبة</span><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="currentColor"><path d="M12 2l5 12h-3.2v8h-3.6v-8H7z"/></svg></span></div>';
+ h+='<span class="hub" aria-hidden="true"></span></div>';
+ h+='<p id="qibla-diff" style="font-weight:700;text-align:center;line-height:1.8;margin:.9rem 0 0"></p>';
+ h+='<div id="qibla-aligned" class="aligned" style="display:none">★ أنت متجه إلى القبلة الآن ★</div></div>';
+ h+='<div class="qibla-stats"><div class="stat"><b>'+num(Math.round(b))+'°</b><span>زاوية القبلة من الشمال</span></div>';
+ h+='<div class="stat"><b>'+cardinalName(b)+'</b><span>الاتجاه العام</span></div>';
+ h+='<div class="stat"><b>'+num(Math.round(dist))+' كم</b><span>المسافة إلى مكة تقريباً</span></div></div>';
+ h+='<p class="small dim" id="qibla-heading" style="text-align:center;margin:.75rem 0 0"></p>';
+ h+='<div class="formrow" style="margin-top:1rem"><button class="btn" data-act="qibla-compass">'+(compassOn?"البوصلة مفعّلة ✓":"تفعيل بوصلة الهاتف")+'</button>';
+ h+='<button class="btn outline" data-act="qibla-geo">تحديد موقعي الحالي</button></div>';
+ if(qiblaMsg)h+='<p class="donebanner" role="status">'+esc(qiblaMsg)+'</p>';
+ h+='<section class="card" aria-label="اختيار المدينة أو الإحداثيات"><h2 class="title">مدينتك أو إحداثياتك</h2>';
+ h+='<div class="field"><label for="qibla-city">اختر مدينة</label><select id="qibla-city">';
+ var matched=false;
+ CITIES.forEach(function(c){var on=c[0]===q.name;if(on)matched=true;h+='<option value="'+esc(c[0])+'"'+(on?" selected":"")+'>'+esc(c[0])+'</option>';});
+ if(!matched)h+='<option value="" selected>'+esc(q.name)+' (الحالي)</option>';
+ h+='</select></div>';
+ h+='<div class="formrow"><div class="field"><label for="qibla-lat">خط العرض</label><input id="qibla-lat" inputmode="decimal" dir="ltr" value="'+q.lat.toFixed(5)+'"></div>';
+ h+='<div class="field"><label for="qibla-lon">خط الطول</label><input id="qibla-lon" inputmode="decimal" dir="ltr" value="'+q.lon.toFixed(5)+'"></div></div>';
+ h+='<button class="btn outline" style="margin-top:1rem" data-act="qibla-manual">حساب القبلة من هذه الإحداثيات</button>';
+ h+='<p class="note">الزاوية محسوبة بأقصر طريق على سطح الأرض (الدائرة العظمى) من موقعك إلى الكعبة المشرفة. لقراءة بوصلة دقيقة ابتعد عن المعادن والأجهزة الكهربائية، وحرّك الهاتف على شكل رقم ٨ لمعايرتها، وأمسكه مستوياً.</p></section>';
+ return h;}
+
+
+// ---- First three roadmap phases, ported to the share copy ----
+// 1) Stable core + «خلوة» focus sessions (no ads on Quran/Khalwa, ever).
+// 2) Family library: Forty Nawawi, kids stories, adult challenges, watch.
+// 3) Safe community: friend invitation (both earn an ad-free week in the
+//    final account version), group khatma, gentle reminders. Smart
+//    memorization, tajweed and a source-grounded AI for rulings stay a
+//    later, funded phase — possibly inside the paid plan.
+var KHALWA_PURPOSES=[
+ {id:"recitation",title:"تلاوة الورد",sub:"اقرأ وردك من المصحف أو تطبيقك المفضل بهدوء",minutes:15},
+ {id:"memorization",title:"حفظ ومراجعة",sub:"احفظ مقطعاً جديداً أو راجع ما حفظته",minutes:25},
+ {id:"tasbih",title:"تسبيح وذكر",sub:"سبّح واذكر الله بقلب حاضر",minutes:10}];
+function khalwaPurpose(){return KHALWA_PURPOSES.filter(function(p){return p.id===state.khalwa.purpose;})[0]||KHALWA_PURPOSES[0];}
+function rewardActive(){return !!(state.invite&&state.invite.rewardUntil&&state.invite.rewardUntil>Date.now());}
+function rewardUntilLabel(){var d=new Date(state.invite.rewardUntil);
+ return WEEKDAYS[d.getDay()]+" "+num(d.getDate())+" "+GREG_MONTHS[d.getMonth()]+" "+num(d.getFullYear());}
+function toggleRowHTML(label,sub,checked,act,v){
+ return '<button class="toggle-row" data-act="'+act+'" data-v="'+v+'" role="switch" aria-checked="'+checked+'" aria-label="'+esc(label)+': '+(checked?"مفعّل":"غير مفعّل")+'">'
+ +'<span style="flex:1;min-width:0"><span class="t">'+esc(label)+'</span><span class="s">'+esc(sub)+'</span></span>'
+ +'<span class="switch'+(checked?" on":"")+'" aria-hidden="true"><i></i></span></button>';}
+
+function khalwaHTML(){
+ var k=state.khalwa,p=khalwaPurpose();
+ var h=backBar()+'<h1 class="page">☾ خلوة</h1>'
+ +'<p class="dim" style="line-height:1.8;margin:0">وقت هادئ مع كتاب الله وذكره، تُكتم فيه إشعارات التواصل الاجتماعي حتى لا تقطع عليك تلاوتك وحفظك وتسبيحك. أما المكالمات والمنبه ورسائل SMS العادية فتمرّ كالمعتاد، فكثير منها مهم ورسمي.</p>';
+ if(k.sessions>0)h+='<p style="font-weight:700;color:var(--gold)">★ أكملت '+num(k.sessions)+' جلسة خلوة، مجموعها '+num(k.minutes)+' دقيقة</p>';
+ if(khalwaPhase==="idle"){
+  h+='<h2 class="title" style="margin-top:1.25rem">خلوتك لأجل…</h2><div class="purpose-grid">';
+  KHALWA_PURPOSES.forEach(function(x){h+='<button class="purpose'+(k.purpose===x.id?" on":"")+'" data-act="khalwa-purpose" data-v="'+x.id+'" aria-pressed="'+(k.purpose===x.id)+'">'+esc(x.title)+'</button>';});
+  h+='</div><p class="dim">'+esc(p.sub)+'</p>';
+  h+='<h2 class="title" style="margin-top:1.25rem">المدة</h2><div class="chips" style="margin-top:0">';
+  [5,10,15,25,40].forEach(function(m){h+='<button class="chip'+(k.durationMinutes===m?" on":"")+'" data-act="khalwa-duration" data-v="'+m+'" aria-pressed="'+(k.durationMinutes===m)+'" aria-label="مدة الخلوة '+num(m)+' دقيقة">'+num(m)+' دقيقة</button>';});
+  h+='<span class="offsetrow" style="margin-top:0"><button data-act="khalwa-adj" data-v="-5" aria-label="إنقاص مدة الخلوة خمس دقائق">−</button><b style="min-width:5rem;text-align:center">'+num(k.durationMinutes)+' دقيقة</b><button data-act="khalwa-adj" data-v="5" aria-label="زيادة مدة الخلوة خمس دقائق">+</button></span></div>';
+  h+='<h2 class="title" style="margin-top:1.25rem">ما يمرّ أثناء الخلوة</h2><div class="checklist">';
+  h+='<div class="toggle-row" style="cursor:default"><span style="flex:1;min-width:0"><span class="t">إشعارات التواصل الاجتماعي</span><span class="s">واتساب وتيليجرام وإنستجرام وغيرها: صامتة حتى تنتهي الجلسة</span></span><span class="badge">تُكتم</span></div>';
+  h+=toggleRowHTML("المكالمات الهاتفية","ترنّ كالمعتاد حتى لا يفوتك اتصال مهم",k.callsRing,"khalwa-toggle","callsRing");
+  h+=toggleRowHTML("رسائل SMS العادية","تمرّ افتراضياً، فكثير من الناس يتواصلون بها وبعضها رسمي ومهم",k.smsPass,"khalwa-toggle","smsPass");
+  h+=toggleRowHTML("المنبه","يرنّ في وقته، كمنبه الدواء أو الاستيقاظ",k.alarmRings,"khalwa-toggle","alarmRings");
+  h+='</div><p class="note">في تطبيق أندرويد تُكتم إشعارات التواصل فعلياً أثناء الجلسة وتبقى الخلوة تعمل حتى لو قرأت في تطبيق قرآن آخر. هنا في نسخة الويب جرّب المؤقّت والإعدادات.</p>';
+  h+='<button class="btn" style="margin-top:1.5rem;padding:1rem;font-size:1.2rem" data-act="khalwa-start">ابدأ الخلوة · '+num(k.durationMinutes)+' دقيقة</button>';
+  h+='<div class="formrow" style="margin-top:.75rem"><button class="btn outline" data-act="go-quran" data-v="wird">افتح ورد القرآن</button><button class="btn outline" data-act="go" data-v="tasbih">افتح المسبحة</button></div>';
+ }else if(khalwaPhase==="running"||khalwaPhase==="paused"){
+  var mm=Math.floor(khalwaRemaining/60),ss=khalwaRemaining%60;
+  var pct=khalwaTotal>0?Math.round((khalwaTotal-khalwaRemaining)/khalwaTotal*100):0;
+  h+='<section aria-label="جلسة خلوة جارية" style="margin-top:2rem;text-align:center">'
+  +'<p style="font-size:4rem;margin:0;color:var(--gold)" aria-hidden="true">☾</p>'
+  +'<p style="font-size:1.3rem;font-weight:700;margin:.5rem 0 0">'+esc(p.title)+'</p><p class="dim" style="margin:.25rem 0 0">'+esc(p.sub)+'</p>'
+  +'<p id="khalwa-clock" role="timer" aria-label="المتبقي '+num(mm)+' دقيقة و'+num(ss)+' ثانية" style="font-size:4rem;font-weight:800;margin:1rem 0 0;line-height:1.1">'+num(mm)+':'+ss.toLocaleString("ar-EG",{minimumIntegerDigits:2})+'</p>'
+  +'<div style="max-width:22rem;margin:1rem auto 0" id="khalwa-progress">'+progress(pct)+'</div>'
+  +'<p class="small dim" style="line-height:1.8">إشعارات التواصل صامتة الآن'+(k.callsRing?" · المكالمات ترنّ":"")+(k.smsPass?" · رسائل SMS تمرّ":"")+(k.alarmRings?" · المنبه يرنّ":"")+'</p>'
+  +'<div style="display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem">'
+  +(khalwaPhase==="running"
+    ?'<button class="btn" style="width:auto;padding:.8rem 2rem" data-act="khalwa-pause">إيقاف مؤقت</button>'
+    :'<button class="btn" style="width:auto;padding:.8rem 2rem" data-act="khalwa-resume">متابعة الخلوة</button>')
+  +'<button class="btn outline" style="width:auto;padding:.8rem 1.5rem" data-act="khalwa-end">إنهاء الجلسة</button></div></section>';
+ }else{ // done
+  h+='<section aria-label="انتهت جلسة الخلوة" class="card gold" style="text-align:center;padding:1.5rem">'
+  +'<p style="font-size:3.5rem;margin:0;color:var(--gold)" aria-hidden="true"><span class="star-pop">★</span></p>'
+  +'<h2 style="font-size:1.6rem;margin:.5rem 0 0">انتهت خلوتك، تقبل الله منك</h2>'
+  +'<p class="dim" style="line-height:1.8">هل أنجزت '+(p.id==="tasbih"?"تسبيحك":p.id==="memorization"?"حفظك":"وردك")+' في هذه الجلسة؟</p>';
+  if(khalwaRecorded){
+   h+='<p class="donebanner">سُجّلت جلستك وكسبت '+num(POINTS.khalwaSession)+' نقاط نجوم ★</p>'
+   +'<button class="btn" style="margin-top:1rem" data-act="khalwa-again">خلوة جديدة</button>';
+  }else{
+   h+='<button class="btn" style="margin-top:.5rem" data-act="khalwa-record">نعم، أنجزته ★</button>'
+   +'<button class="btn outline" style="margin-top:.5rem" data-act="khalwa-again">ليس بعد، سأكمل لاحقاً</button>';
+  }
+  h+='</section>';
+ }
+ return h;
+}
+function khalwaTick(){
+ if(khalwaPhase!=="running")return;
+ khalwaRemaining=Math.max(0,khalwaRemaining-1);
+ if(khalwaRemaining<=0){khalwaPhase="done";clearInterval(khalwaTimer);khalwaTimer=null;
+  if(navigator.vibrate)navigator.vibrate([80,60,80]);render();return;}
+ var clock=document.getElementById("khalwa-clock"),bar=document.getElementById("khalwa-progress");
+ if(clock){var mm=Math.floor(khalwaRemaining/60),ss=khalwaRemaining%60;
+  clock.textContent=num(mm)+":"+ss.toLocaleString("ar-EG",{minimumIntegerDigits:2});
+  clock.setAttribute("aria-label","المتبقي "+num(mm)+" دقيقة و"+num(ss)+" ثانية");}
+ if(bar&&khalwaTotal>0)bar.innerHTML=progress(Math.round((khalwaTotal-khalwaRemaining)/khalwaTotal*100));
+}
+
+var OPTION_LETTERS=["أ","ب","ج","د"];
+function nawawiCardHTML(hd,read,featured){
+ var h='<article class="card'+(featured?" gold":"")+'" style="margin-top:'+(featured?".5rem":"0")+'">'
+ +'<p class="small" style="color:var(--gold);font-weight:700;margin:0">الحديث '+num(hd.n)+' من الأربعين النووية'+(read?" · قرأته ★":"")+'</p>'
+ +'<h3 style="font-size:1.4rem;margin:.25rem 0 0">'+esc(hd.title)+'</h3>'
+ +'<blockquote style="margin:.75rem 0 0;border-inline-start:2px solid var(--gold);padding-inline-start:.75rem">'
+ +'<p class="quran" style="font-size:1.3rem;line-height:2;margin:0">قال رسول الله ﷺ: «'+esc(hd.text)+'»</p>'
+ +'<footer class="small dim" style="margin-top:.5rem;line-height:1.8">الراوي: '+esc(hd.narrator)+' — '+esc(hd.source)+'</footer></blockquote>'
+ +'<p style="background:var(--surface2);border-radius:12px;padding:.75rem 1rem;line-height:1.8"><b style="color:var(--gold)">تدبر عملي: </b>'+esc(hd.reflection)+'</p>'
+ +'<button class="btn'+(read?" outline":"")+'" data-act="nawawi-toggle" data-v="'+hd.n+'" aria-pressed="'+read+'">'
+ +(read?"قرأته ★ — اضغط للإلغاء":"قرأت الحديث ★ +"+num(POINTS.nawawiRead)+" نقاط")+'</button></article>';
+ return h;
+}
+function libraryHTML(){
+ var lib=state.library;
+ var sections=[["nawawi","الأربعون النووية"],["stories","قصص الأطفال"],["adult","تحديات البالغين"],["watch","شاهد"]];
+ var h=backBar()+'<h1 class="page">مكتبة العائلة</h1>'
+ +'<p class="dim" style="line-height:1.8;margin:0">للبالغين: الأربعون النووية وتحديات متصاعدة. وللأطفال: قصص الأنبياء والصحابة رضوان الله عليهم بلغة بسيطة، مع مصدر كل قصة وحديث.</p>'
+ +'<p style="font-weight:700;color:var(--gold)">★ قرأت '+num(lib.nawawiRead.length)+' من '+num(42)+' حديثاً · أنجزت '+num(lib.storiesDone.length)+' من '+num(KIDS_STORIES.length)+' قصص · حللت '+num(lib.adultSolved.length)+' من '+num(ADULT_CHALLENGES.length)+' تحدياً للبالغين</p>'
+ +'<div class="libtabs" role="tablist" aria-label="أقسام مكتبة العائلة">'
+ +sections.map(function(s){return '<button role="tab" aria-selected="'+(libSection===s[0])+'" class="'+(libSection===s[0]?"on":"")+'" data-act="lib-section" data-v="'+s[0]+'">'+s[1]+'</button>';}).join("")
+ +'</div>';
+ if(libSection==="nawawi"){
+  var today=NAWAWI[(state.ramadanDay-1)%NAWAWI.length];
+  h+='<h2 class="title" style="margin-top:1.25rem">حديث اليوم من الأربعين النووية</h2>'
+  +nawawiCardHTML(today,lib.nawawiRead.indexOf(today.n)>=0,true)
+  +'<div style="margin-top:1rem">'+progress(Math.round(lib.nawawiRead.length/NAWAWI.length*100))
+  +'<p class="small dim">تقدمك في الأربعين: '+num(lib.nawawiRead.length)+' من '+num(NAWAWI.length)+' حديثاً</p></div>'
+  +'<h2 class="title" style="margin-top:1.5rem">كل الأحاديث</h2>';
+  NAWAWI.forEach(function(hd){var read=lib.nawawiRead.indexOf(hd.n)>=0;
+   h+='<details class="nawawi-item"><summary aria-label="الحديث '+num(hd.n)+': '+esc(hd.title)+(read?"، قرأته":"")+'">'
+   +'<span class="numbadge">'+num(hd.n)+'</span><span style="flex:1;min-width:0">'+esc(hd.title)+'</span>'
+   +(read?'<span class="star star-pop" aria-hidden="true">★</span>':"")+'</summary>'
+   +nawawiCardHTML(hd,read,false)+'</details>';});
+  h+='<p class="small dim" style="line-height:1.8">متن «الأربعون النووية» للإمام يحيى بن شرف النووي رحمه الله، مع راوي كل حديث ومن أخرجه. «التدبر العملي» كلمات قصيرة منا للعائلة، وليس شرحاً منسوباً لعالم؛ والشرح المعتمد يُضاف لاحقاً من مصدر موثق ومرخّص.</p>';
+ }else if(libSection==="stories"){
+  var story=KIDS_STORIES.filter(function(s){return s.id===openStory;})[0]||null;
+  if(story){
+   var isDone=lib.storiesDone.indexOf(story.id)>=0;
+   h+='<article class="card gold" style="padding:1.25rem"><button class="resetbtn" data-act="story-back">› كل القصص</button>'
+   +'<p class="small" style="color:var(--gold);font-weight:700;margin:.75rem 0 0">'+esc(story.hero)+' · '+esc(story.age)+(isDone?" · أنجزتها ★":"")+'</p>'
+   +'<h2 style="font-size:1.7rem;margin:.25rem 0 0">'+esc(story.title)+'</h2>'
+   +'<p style="font-size:1.15rem;line-height:2">'+esc(story.story)+'</p>'
+   +'<p style="background:var(--surface2);border-radius:12px;padding:.75rem 1rem;line-height:1.8"><b style="color:var(--gold)">العبرة: </b>'+esc(story.lesson)+'</p>'
+   +'<p class="small dim" style="line-height:1.8">مصدر القصة: '+esc(story.source)+'</p>'
+   +'<h3 style="font-size:1.25rem;margin:1.25rem 0 0">سؤال القصة ★</h3><p style="font-size:1.1rem">'+esc(story.question)+'</p><div class="qopts">';
+   story.options.forEach(function(opt,idx){var wrong=storyWrong.indexOf(idx)>=0,correct=isDone&&idx===story.answer;
+    h+='<button class="qopt'+(correct?" correct":wrong?" wrong":"")+'" data-act="story-answer" data-v="'+idx+'" '+((wrong||isDone)?"disabled":"")
+    +' aria-label="إجابة '+OPTION_LETTERS[idx]+': '+esc(opt)+(wrong?"، إجابة غير صحيحة، جرّب غيرها":correct?"، الإجابة الصحيحة":"")+'">'
+    +'<span class="letter" aria-hidden="true">'+(correct?"★":wrong?"✕":OPTION_LETTERS[idx])+'</span><span>'+esc(opt)+'</span></button>';});
+   h+='</div>';
+   if(storyWrong.length&&!isDone)h+='<p role="status" style="font-weight:700;color:var(--gold)">قريب! فكّر في القصة مرة أخرى وجرّب إجابة أخرى.</p>';
+   if(isDone)h+='<p class="donebanner">ما شاء الله! أنجزت القصة وكسبت '+num(POINTS.storyDone)+' نقاط نجوم ★</p>';
+   h+='</article>';
+  }else{
+   h+='<p class="dim" style="line-height:1.8">عشر قصص أولى من قصص الأنبياء والصحابة، كل قصة قصيرة بلغة بسيطة، وفي نهايتها سؤال ونجمة. اقرؤوها معاً قبل النوم أو بعد الإفطار.</p><div class="story-grid">';
+   KIDS_STORIES.forEach(function(s){var done=lib.storiesDone.indexOf(s.id)>=0;
+    h+='<button class="story-card" data-act="story-open" data-v="'+s.id+'" aria-label="قصة '+esc(s.title)+'، '+esc(s.age)+(done?"، أنجزتها":"")+'">'
+    +'<span style="display:flex;align-items:center;gap:.5rem"><b style="flex:1;min-width:0;font-size:1.15rem">'+esc(s.title)+'</b>'+(done?'<span class="star star-pop" aria-hidden="true" style="font-size:1.3rem">★</span>':"")+'</span>'
+    +'<span class="small dim" style="display:block;margin-top:.25rem">'+esc(s.hero)+' · '+esc(s.age)+'</span></button>';});
+   h+='</div>';
+  }
+ }else if(libSection==="adult"){
+  var questions=ADULT_CHALLENGES.filter(function(q){return q.level===adultLevel;});
+  var idx=Math.min(adultIndex,questions.length-1),q=questions[idx];
+  var solved=lib.adultSolved.indexOf(q.id)>=0;
+  var solvedHere=questions.filter(function(x){return lib.adultSolved.indexOf(x.id)>=0;}).length;
+  h+='<p class="dim" style="line-height:1.8">تحديات للبالغين بمستويين متصاعدين، من الأربعين النووية وجوامع الدين، وكل إجابة معها شرحها ومصدرها. لا أسئلة خلافية هنا.</p>'
+  +'<div class="seg" role="group" aria-label="مستوى تحدي البالغين">'
+  +'<button class="'+(adultLevel==="medium"?"on":"")+'" data-act="adult-level" data-v="medium" aria-pressed="'+(adultLevel==="medium")+'">متوسط · '+num(POINTS.adultMedium)+' نقطة</button>'
+  +'<button class="'+(adultLevel==="advanced"?"on":"")+'" data-act="adult-level" data-v="advanced" aria-pressed="'+(adultLevel==="advanced")+'">متقدم · '+num(POINTS.adultAdvanced)+' نقطة</button></div>'
+  +'<p style="font-weight:700;color:var(--gold)">حللت '+num(solvedHere)+' من '+num(questions.length)+' في هذا المستوى</p>'
+  +'<div class="chips" style="margin-top:0" role="group" aria-label="اختيار سؤال التحدي">';
+  questions.forEach(function(x,i){var s2=lib.adultSolved.indexOf(x.id)>=0;
+   h+='<button class="qpick'+(i===idx?" on":s2?" solved":"")+'" data-act="adult-q" data-v="'+i+'" aria-label="سؤال '+num(i+1)+' عن '+esc(x.topic)+(s2?"، محلول":"")+'"'+(i===idx?' aria-current="true"':"")+'>'+(s2?"★":num(i+1))+'</button>';});
+  h+='</div><article class="card" style="padding:1.25rem">'
+  +'<p class="small" style="color:var(--gold);font-weight:700;margin:0">'+(adultLevel==="medium"?"مستوى متوسط":"مستوى متقدم")+' · '+esc(q.topic)+' · سؤال '+num(idx+1)+' من '+num(questions.length)+'</p>'
+  +'<h2 style="font-size:1.4rem;line-height:1.7;margin:.5rem 0 0">'+esc(q.question)+'</h2><div class="qopts">';
+  q.options.forEach(function(opt,oi){var wrong=adultWrong.indexOf(oi)>=0,correct=solved&&oi===q.answer;
+   h+='<button class="qopt'+(correct?" correct":wrong?" wrong":"")+'" data-act="adult-answer" data-v="'+oi+'" '+((wrong||solved)?"disabled":"")
+   +' aria-label="إجابة '+OPTION_LETTERS[oi]+': '+esc(opt)+(wrong?"، إجابة غير صحيحة":correct?"، الإجابة الصحيحة":"")+'">'
+   +'<span class="letter" aria-hidden="true">'+(correct?"★":wrong?"✕":OPTION_LETTERS[oi])+'</span><span>'+esc(opt)+'</span></button>';});
+  h+='</div>';
+  if(adultWrong.length&&!solved)h+='<p role="status" style="font-weight:700;color:var(--gold)">ليست هذه الإجابة، جرّب مرة أخرى.</p>';
+  if(solved)h+='<div style="background:var(--surface2);border-radius:12px;padding:.75rem 1rem;line-height:1.8;margin-top:1rem"><p style="font-weight:700;margin:0">أحسنت ★ كسبت '+num(adultLevel==="advanced"?POINTS.adultAdvanced:POINTS.adultMedium)+' نقاط</p><p style="margin:.25rem 0 0">'+esc(q.explanation)+'</p><p class="small dim" style="margin:.25rem 0 0">المصدر: '+esc(q.source)+'</p></div>';
+  if(idx<questions.length-1)h+='<button class="btn outline" style="margin-top:1rem" data-act="adult-next">السؤال التالي ‹</button>';
+  h+='</article>';
+ }else{ // watch
+  h+='<section class="card" style="border-style:dashed;text-align:center;padding:2rem 1.25rem">'
+  +'<p style="font-size:3.5rem;margin:0;color:var(--gold)" aria-hidden="true">☾</p>'
+  +'<h2 style="font-size:1.5rem;margin:.5rem 0 0">قناة زادنا على يوتيوب — قريباً</h2>'
+  +'<p class="dim" style="line-height:1.9;max-width:28rem;margin:.5rem auto 0">هنا ستظهر فيديوهات مختارة مرتبطة بالقصص والدروس: قصة قصيرة للأطفال، وحديث من الأربعين النووية للبالغين. القناة لم تُطلق بعد، فلا روابط وهمية هنا؛ وستُربط كل قصة ودرس بفيديوه عند الإطلاق.</p>'
+  +'<p class="dim" style="line-height:1.9;max-width:28rem;margin:.5rem auto 0">ولن تظهر أي فيديوهات أو إعلانات أثناء تلاوة القرآن أو حفظه أو جلسة الخلوة، أبداً.</p>'
+  +'<span class="badge" style="display:inline-block;margin-top:1rem;padding:.4rem 1rem">قريباً بإذن الله</span></section>';
+ }
+ return h;
+}
+
+function familyHTML(){
+ var fam=state.family,inv=state.invite;
+ var assigned={},doneAll={};
+ fam.members.forEach(function(m){m.juz.forEach(function(j){assigned[j]=1;});m.doneJuz.forEach(function(j){doneAll[j]=1;});});
+ var assignedCount=Object.keys(assigned).length,doneCount=Object.keys(doneAll).length;
+ var leaderboard=fam.members.slice().sort(function(a,b){return b.doneJuz.length-a.doneJuz.length;});
+ var h=backBar()+'<h1 class="page">★ العائلة والأصدقاء</h1>'
+ +'<p class="dim" style="line-height:1.8;margin:0">تنافسوا على الخير، وذكّروا بعضكم بلطف، وتقاسموا ختمة كاملة بينكم. لا بحث عام عن أصدقاء ولا محادثات حرة، خاصة للأطفال: دعوات عائلية فقط وبإشراف الأهل.</p>'
+ +'<p class="donebanner" role="status" style="text-align:start">تقدمك ونقاطك محفوظة في هذا المتصفح، ولا ترجع إلى الصفر عند إعادة فتح الصفحة ✓</p>';
+ // Friend invitation: both earn an ad-free week
+ h+='<section class="card gold" aria-label="دعوة صديق" style="border-width:2px;padding:1.25rem">'
+ +'<h2 style="font-size:1.5rem;margin:0">ادعُ صديقاً، واكسبا أسبوعاً بدون إعلانات</h2>'
+ +'<p class="dim" style="line-height:1.9">عندما ينضم صديقك إلى التطبيق ويفعّل رمز دعوتك من حسابه، تحصلان معاً على <b style="color:var(--text)">أسبوع كامل بدون ظهور إعلانات</b> لكل منكما. وكل صديق جديد يضيف لك أسبوعاً آخر.</p>';
+ if(rewardActive())h+='<p class="donebanner" role="status">★ أسبوعك بدون إعلانات يعمل الآن، حتى '+esc(rewardUntilLabel())+'</p>';
+ if(inv.code){
+  h+='<p style="font-weight:700;margin-bottom:.25rem">رمز دعوتك:</p>'
+  +'<p dir="ltr" class="invite-code">'+esc(inv.code)+'</p>'
+  +'<div class="formrow" style="margin-top:.75rem"><button class="btn" data-act="invite-copy" data-v="code">نسخ الرمز</button>'
+  +'<button class="btn outline" data-act="invite-copy" data-v="msg">نسخ رسالة الدعوة</button></div>';
+ }else{
+  h+='<button class="btn goldbtn" style="margin-top:.5rem;padding:.9rem;font-size:1.1rem" data-act="invite-create">أنشئ رمز دعوتي</button>';
+ }
+ if(inviteMsg)h+='<p role="status" style="text-align:center;font-weight:700;color:var(--gold)">'+esc(inviteMsg)+'</p>';
+ h+='<form id="redeem-form" style="border-top:1px solid var(--border);margin-top:1.25rem;padding-top:1rem">'
+ +'<label for="redeem-code" style="font-weight:700;display:block;margin-bottom:.35rem">وصلك رمز من صديق؟ فعّله هنا</label>'
+ +'<div class="kidform"><input id="redeem-code" dir="ltr" placeholder="ZAD-XXXXXX" autocomplete="off" autocapitalize="characters" style="text-align:center;font-weight:700;letter-spacing:.15em">'
+ +'<button type="submit" style="flex-shrink:0;border-radius:999px;background:var(--accent);color:var(--on-accent);padding:.6rem 1.5rem;font-weight:700">تفعيل</button></div>';
+ if(redeemError)h+='<p role="alert" style="color:#c0392b;font-weight:700">'+esc(redeemError)+'</p>';
+ if(redeemDone)h+='<p class="donebanner" role="status">'+esc(redeemDone)+'</p>';
+ h+='<p class="small dim" style="line-height:1.8">كل رمز يعمل لصديق واحد، وأسبوع الترحيب مرة واحدة لكل حساب، والمكافأة المتراكمة لا تتجاوز أربعة أسابيع، حتى تبقى الدعوة للخير لا للتحايل.</p>'
+ +'<p class="small dim" style="line-height:1.8">في نسخة المشاركة هذه يُفعَّل أسبوعك على هذا الجهاز للتجربة؛ وفي النسخة النهائية يرتبط الرمز بحسابين مفعّلين فيحصل الداعي والمدعو على الأسبوع معاً.</p></form></section>';
+ // Group khatma
+ h+='<section class="card" aria-label="الختمة الجماعية" style="padding:1.25rem"><h2 style="font-size:1.5rem;margin:0">ختمة جماعية بينكم</h2>'
+ +'<p class="dim" style="line-height:1.9">أضيفوا أسماء العائلة أو الأصدقاء، ووزّعوا أجزاء القرآن الثلاثين بينكم، وعلّموا كل جزء يُقرأ حتى تكتمل الختمة معاً.</p>'
+ +'<form id="member-form"><label for="member-name" style="font-weight:700;display:block;margin-bottom:.35rem">إضافة عضو</label>'
+ +'<div class="kidform"><input id="member-name" maxlength="40" placeholder="اسم العضو" autocomplete="off">'
+ +'<button type="submit" style="flex-shrink:0;border-radius:999px;background:var(--accent);color:var(--on-accent);padding:.6rem 1.5rem;font-weight:700">إضافة</button></div>'
+ +(memberError?'<p role="alert" style="color:#c0392b;font-weight:700">'+esc(memberError)+'</p>':"")+'</form>';
+ if(fam.members.length===0){
+  h+='<p class="dim" style="border:1px dashed var(--border);border-radius:var(--radius);padding:1.5rem 1rem;text-align:center">لا أعضاء بعد. أضف أول اسم في الأعلى لتبدأ ختمتكم الجماعية.</p>';
+ }else{
+  h+='<button class="btn goldbtn" style="margin-top:1rem;padding:.9rem;font-size:1.1rem" data-act="khatma-distribute">وزّع الأجزاء الثلاثين بيننا بالتساوي</button>'
+  +'<div style="margin-top:1rem">'+progress(Math.round(doneCount/30*100))
+  +'<p class="small dim">اكتمل '+num(doneCount)+' من '+num(30)+' جزءاً'
+  +(assignedCount<30?' · بقي '+num(30-assignedCount)+' جزءاً بلا عضو، اضغط التوزيع':"")
+  +(doneCount===30?' · ما شاء الله، أتممتم الختمة كاملة ★★★':"")+'</p></div>';
+  if(leaderboard.some(function(m){return m.doneJuz.length>0;})){
+   h+='<div style="background:var(--surface2);border-radius:12px;padding:.75rem 1rem;margin-top:1rem"><h3 style="margin:0">منافسة الخير هذا الشهر ★</h3><ol style="margin:.5rem 0;padding:0;list-style:none">';
+   leaderboard.forEach(function(m,i){h+='<li style="display:flex;justify-content:space-between;gap:.75rem;padding:.15rem 0"><span'+(i===0?' style="font-weight:700"':"")+'>'+num(i+1)+'. '+esc(m.name)+(i===0?" ★":"")+'</span><b style="color:var(--gold)">'+num(m.doneJuz.length)+' '+(m.doneJuz.length===1?"جزء":"أجزاء")+'</b></li>';});
+   h+='</ol><p class="small dim" style="margin:0">منافسة على الأجزاء المقروءة فقط، بلا كشف لتفاصيل عبادة أحد.</p></div>';
+  }
+  fam.members.forEach(function(m){
+   h+='<article class="member-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem">'
+   +'<h3 style="font-size:1.25rem;margin:0">'+esc(m.name)+'</h3>'
+   +'<span style="display:flex;align-items:center;gap:.5rem"><b style="color:var(--gold)">★ '+num(m.doneJuz.length)+' من '+num(m.juz.length)+'</b>'
+   +'<button class="resetbtn" data-act="member-del" data-v="'+m.id+'" aria-label="حذف '+esc(m.name)+' من الختمة الجماعية">حذف</button></span></div>';
+   if(m.juz.length===0)h+='<p class="dim">لا أجزاء مسندة بعد، اضغط «وزّع الأجزاء» في الأعلى.</p>';
+   else{h+='<div class="chips" style="margin-top:.75rem">';
+    m.juz.slice().sort(function(a,b){return a-b;}).forEach(function(j){var done=m.doneJuz.indexOf(j)>=0;
+     h+='<button class="chip juzchip'+(done?" on":"")+'" data-act="juz-toggle" data-v="'+m.id+'|'+j+'" aria-pressed="'+done+'" aria-label="الجزء '+num(j)+' لـ'+esc(m.name)+(done?"، قرأه":"، اضغط إذا قرأه")+'">'+(done?"★ ":"")+'الجزء '+num(j)+'</button>';});
+    h+='</div>';}
+   h+='</article>';});
+ }
+ h+='</section>';
+ // Gentle reminders
+ h+='<h2 class="title" style="margin-top:1.5rem">تذكيرات لطيفة</h2><div class="checklist">'
+ +toggleRowHTML("تذكير الورد اليومي","تذكير واحد هادئ بورد القرآن وأذكار اليوم",fam.reminders.wird,"family-toggle","wird")
+ +toggleRowHTML("تذكير صديق بلطف","اقتراح تذكير صديقك بورده إذا غاب، مرة واحدة وبلا إلحاح",fam.reminders.friend,"family-toggle","friend")
+ +toggleRowHTML("تذكير الختمة الجماعية","تذكير بجزئك في ختمة العائلة قبل اكتمالها",fam.reminders.khatma,"family-toggle","khatma")
+ +'</div><div class="chips" style="align-items:center"><b>وقت التذكير:</b>'
+ +'<button class="chip'+(fam.reminders.time==="morning"?" on":"")+'" data-act="remind-time" data-v="morning" aria-pressed="'+(fam.reminders.time==="morning")+'">صباحاً</button>'
+ +'<button class="chip'+(fam.reminders.time==="evening"?" on":"")+'" data-act="remind-time" data-v="evening" aria-pressed="'+(fam.reminders.time==="evening")+'">مساءً</button></div>'
+ +'<button class="btn outline" style="width:auto;margin-top:1rem;padding:.6rem 1.5rem" data-act="family-notif">تفعيل إشعارات هذا الجهاز</button>'
+ +(familyMsg?'<p role="status" style="font-weight:700;color:var(--gold)">'+esc(familyMsg)+'</p>':"")
+ +'<p class="small dim" style="line-height:1.8">اختياراتك محفوظة، وتصل التذكيرات فعلياً من تطبيق الجوال في وقتها. وبلا مواقيت صلاة، كما اتفقنا، حتى لا نختلف على طريقة الحساب.</p>';
+ // Later funded phase
+ h+='<section class="card" aria-label="قادم في مرحلة لاحقة" style="border-style:dashed;padding:1.25rem">'
+ +'<h2 style="font-size:1.25rem;margin:0">قادم لاحقاً بإذن الله</h2>'
+ +'<p class="dim" style="line-height:1.9">الحفظ الذكي بالتسميع، ودروس أحكام التجويد، ومساعد ذكاء اصطناعي يجيب عن الأحكام من مصادر موثقة مذكورة مع كل جواب، لا يؤلف من عنده ولا يفتي من تلقاء نفسه. هذه مرحلة لاحقة تحتاج تمويلاً وخطة مالية، وقد تكون المحادثة والاستفسار ضمن النظام المدفوع حتى تُموَّل كلفتها، مع بقاء القرآن والحفظ بلا أي إعلان أبداً.</p></section>';
+ return h;
+}
+function copyInviteText(text,label){
+ function done(){inviteMsg=label;render();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(done,function(){inviteMsg="انسخ الرمز يدوياً من الشاشة";render();});
+ }else{
+  var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");done();}catch(e){inviteMsg="انسخ الرمز يدوياً من الشاشة";render();}
+  ta.remove();
+ }
+}
+
+
 function render(){
  var app=document.getElementById("app");
  var oldMain=document.getElementById("main"),prevScroll=oldMain?oldMain.scrollTop:0;
@@ -1692,13 +3014,23 @@ function render(){
  else if(tab==="quran")main=quranHTML();
  else if(tab==="kids")main=kidsHTML();
  else if(tab==="challenge")main=challengeHTML();
- var ad=state.adFreePreview
-  ?'<div class="adbar" style="background:var(--surface2)"><div class="adbar-in" style="justify-content:space-between"><span class="small dim">أنت تعاين النسخة بدون إعلانات</span><button class="resetbtn" data-act="show-ads">إظهار الإعلانات</button></div></div>'
-  :'<div class="adbar"><div class="adbar-in"><div class="adslot"><b>مساحة إعلانية</b><span>هنا تظهر الإعلانات في النسخة النهائية</span></div><button data-act="open-ad-sheet" style="flex-shrink:0;border-radius:999px;background:var(--gold);color:#241a02;padding:.5rem 1rem;font-weight:700" class="small">إزالة الإعلانات</button></div></div>';
- var tabs=[["today","اليوم","☾"],["adhkar","الأذكار","☰"],["tasbih","المسبحة","◉"],["quran","القرآن","❦"],["kids","الأطفال","★"]];
- var nav='<nav class="bottom" aria-label="أقسام التطبيق"><div class="in">'+tabs.map(function(t){var on=tab===t[0]||(t[0]==="today"&&(tab==="month"||tab==="deeds"||tab==="prayers"||tab==="challenge"));return '<button data-act="go" data-v="'+t[0]+'" class="'+(on?"on":"")+'" '+(on?'aria-current="page"':"")+'><span class="ic" aria-hidden="true">'+t[2]+'</span>'+t[1]+'</button>';}).join("")+'</div></nav>';
+ else if(tab==="calendar")main=calendarHTML();
+ else if(tab==="qibla")main=qiblaHTML();
+ else if(tab==="khalwa")main=khalwaHTML();
+ else if(tab==="library")main=libraryHTML();
+ else if(tab==="family")main=familyHTML();
+ // Binding rule: no ad bar at all on the Quran or Khalwa screens,
+ // in the free or the paid version — nothing distracts from the Book.
+ var ad="";
+ if(tab!=="quran"&&tab!=="khalwa"){
+  if(rewardActive())ad='<div class="adbar" style="background:var(--surface2)"><div class="adbar-in" style="justify-content:center"><span class="small" style="font-weight:700;color:var(--gold)">★ أسبوعك بدون إعلانات من دعوة صديق، حتى '+esc(rewardUntilLabel())+'</span></div></div>';
+  else if(state.adFreePreview)ad='<div class="adbar" style="background:var(--surface2)"><div class="adbar-in" style="justify-content:space-between"><span class="small dim">أنت تعاين النسخة بدون إعلانات</span><button class="resetbtn" data-act="show-ads">إظهار الإعلانات</button></div></div>';
+  else ad='<div class="adbar"><div class="adbar-in"><div class="adslot"><b>مساحة إعلانية</b><span>هنا تظهر الإعلانات في النسخة النهائية</span></div><button data-act="open-ad-sheet" style="flex-shrink:0;border-radius:999px;background:var(--gold);color:#241a02;padding:.5rem 1rem;font-weight:700" class="small">إزالة الإعلانات</button></div></div>';
+ }
+ var tabs=[["today","اليوم","☾"],["adhkar","الأذكار","☰"],["khalwa","خلوة","☾"],["tasbih","المسبحة","◉"],["quran","القرآن","❦"],["kids","الأطفال","★"]];
+ var nav='<nav class="bottom" aria-label="أقسام التطبيق"><div class="in">'+tabs.map(function(t){var on=tab===t[0]||(t[0]==="today"&&(tab==="month"||tab==="deeds"||tab==="prayers"||tab==="challenge"||tab==="calendar"||tab==="qibla"||tab==="library"||tab==="family"));return '<button data-act="go" data-v="'+t[0]+'" class="'+(on?"on ":"")+(t[0]==="khalwa"?"khalwa-tab":"")+'" '+(on?'aria-current="page"':"")+'><span class="ic" aria-hidden="true">'+t[2]+'</span>'+t[1]+'</button>';}).join("")+'</div></nav>';
  var sheet="";
- if(showAdSheet){sheet='<div class="sheet-wrap" data-act-wrap="close-ad-sheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="إزالة الإعلانات"><h2 style="margin:0 0 .75rem;font-size:1.25rem">☾ إزالة الإعلانات</h2><p class="dim" style="line-height:1.9">التطبيق مجاني للجميع مع إعلانات خفيفة. ومن يرغب بتجربة هادئة بدون أي إعلان، يشترك باشتراك شهري رمزي فيختفي شريط الإعلانات تماماً.</p><p class="dim" style="line-height:1.9">هذه نسخة للمراجعة، فلا يوجد دفع حقيقي هنا — جرّب معاينة النسخة بدون إعلانات:</p><button class="btn" data-act="preview-adfree">معاينة النسخة بدون إعلانات</button><button class="btn outline" style="margin-top:.5rem" data-act="close-ad-sheet">إغلاق</button></div></div>';}
+ if(showAdSheet){sheet='<div class="sheet-wrap" data-act-wrap="close-ad-sheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="إزالة الإعلانات"><h2 style="margin:0 0 .75rem;font-size:1.25rem">☾ إزالة الإعلانات</h2><p class="dim" style="line-height:1.9">التطبيق مجاني للجميع مع إعلانات خفيفة. ومن يرغب بتجربة هادئة بدون أي إعلان، يشترك باشتراك شهري رمزي فيختفي شريط الإعلانات تماماً.</p><p class="dim" style="line-height:1.9">هذه نسخة للمراجعة، فلا يوجد دفع حقيقي هنا — جرّب معاينة النسخة بدون إعلانات:</p><button class="btn goldbtn" data-act="go-family-invite">ادعُ صديقاً واكسبا أسبوعاً بدون إعلانات</button><button class="btn" style="margin-top:.5rem" data-act="preview-adfree">معاينة النسخة بدون إعلانات</button><button class="btn outline" style="margin-top:.5rem" data-act="close-ad-sheet">إغلاق</button></div></div>';}
  var cel="";
  if(celebration){var colors=["#ff6b9d","#ffb703","#00c9a7","#4361ee","#7c3aed","#ff7b54"],shapes=["★","●","♥","✦","☾"],pieces="";
   for(var i=0;i<42;i++){pieces+='<span class="confetti" aria-hidden="true" style="left:'+((i*37+11)%100)+'%;animation-delay:'+(((i*13)%10)/14)+'s;font-size:'+(14+(i*7)%16)+'px;color:'+colors[i%colors.length]+'">'+shapes[i%shapes.length]+'</span>';}
@@ -1707,6 +3039,42 @@ function render(){
  var newMain=document.getElementById("main");if(newMain&&prevScroll)newMain.scrollTop=prevScroll;
  var rs=document.getElementById("read-search");if(rs)rs.addEventListener("input",function(){readFilter=rs.value;var c=document.getElementById("read-list");if(c)c.innerHTML=readListHTML(readFilter);});
  var ms=document.getElementById("memo-search");if(ms)ms.addEventListener("input",function(){memoFilter=ms.value;var c2=document.getElementById("memo-list");if(c2)c2.innerHTML=memoListHTML(memoFilter);});
+ var tform=document.getElementById("task-form");
+ if(tform)tform.addEventListener("submit",function(e){e.preventDefault();
+  var title=document.getElementById("task-title").value.trim();
+  var date=document.getElementById("task-date").value||calSel;
+  if(!title){calError="اكتب اسم المهمة أولاً";render();return;}
+  calError="";
+  state.calendar.tasks.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,8),title:title,date:date,
+   time:document.getElementById("task-time").value||"",repeat:document.getElementById("task-repeat").value,
+   remind:parseInt(document.getElementById("task-remind").value,10),done:[]});
+  calSel=date;var nd=parseISO(date);calCursor={y:nd.getFullYear(),m:nd.getMonth()};
+  save();render();checkReminders();celebrate("أضفت مهمة جديدة إلى التقويم ★");});
+ var citySel=document.getElementById("qibla-city");
+ if(citySel)citySel.addEventListener("change",function(){
+  var c=CITIES.filter(function(x){return x[0]===citySel.value;})[0];
+  if(c){state.qibla={name:c[0],lat:c[1],lon:c[2]};qiblaMsg="";save();render();}});
+ if(tab==="qibla")updateCompassDOM();
+ var redeemForm=document.getElementById("redeem-form");
+ if(redeemForm)redeemForm.addEventListener("submit",function(e){e.preventDefault();
+  var code=document.getElementById("redeem-code").value.trim().toUpperCase();
+  redeemDone="";
+  if(!code){redeemError="اكتب رمز دعوة صديقك أولاً";render();return;}
+  if(state.invite.code&&code===state.invite.code){redeemError="هذا رمز دعوتك أنت، أعطه لصديقك ليُفعّله من حسابه، فتكسبان الأسبوع معاً.";render();return;}
+  if(state.invite.welcomeUsed){redeemError="حسابك حصل على أسبوع الترحيب بدون إعلانات من قبل، وهو مرة واحدة لكل حساب.";render();return;}
+  if(!/^ZAD-[A-Z0-9]{6}$/.test(code)){redeemError="لم نجد هذا الرمز. تأكد من كتابته كما وصلك من صديقك.";render();return;}
+  redeemError="";state.invite.welcomeUsed=true;
+  var base=Math.max(Date.now(),state.invite.rewardUntil||0);
+  state.invite.rewardUntil=Math.min(base+7*24*60*60*1000,Date.now()+28*24*60*60*1000);
+  redeemDone="مبارك! فعّلت دعوة صديقك، وحصلتما معاً على أسبوع كامل بدون إعلانات ★";
+  save();render();celebrate("أسبوع كامل بدون إعلانات لك ولصديقك ★");
+  if(!kidsTheme())showToast("مبارك! أسبوع كامل بدون إعلانات لك ولصديقك ★");});
+ var memberForm=document.getElementById("member-form");
+ if(memberForm)memberForm.addEventListener("submit",function(e){e.preventDefault();
+  var name=document.getElementById("member-name").value.trim();
+  if(!name){memberError="اكتب اسم العضو أولاً";render();return;}
+  memberError="";state.family.members.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,8),name:name,juz:[],doneJuz:[]});
+  save();render();});
  var form=document.getElementById("kid-form");
  if(form)form.addEventListener("submit",function(e){e.preventDefault();var inp=document.getElementById("kid-name"),name=inp.value.trim();
   if(!name){kidError="اكتب اسم الطفل أولاً";render();return;}
@@ -1823,6 +3191,91 @@ document.addEventListener("click",function(e){
     if(act==="kid-remove")state.kids=state.kids.filter(function(k){return k.id!==v;});
     else{var kid=state.kids.filter(function(k){return k.id===v;})[0];if(kid)kid.stars=Math.max(0,kid.stars+(act==="kid-star"?1:-1));save();render();if(act==="kid-star"&&kid)celebrate("نجمة جديدة لـ"+kid.name+"! ★");break;}
     save();render();break;}
+  case "cal-prev":calCursor.m--;if(calCursor.m<0){calCursor.m=11;calCursor.y--;}render();break;
+  case "cal-next":calCursor.m++;if(calCursor.m>11){calCursor.m=0;calCursor.y++;}render();break;
+  case "cal-today":{var td=new Date();calSel=isoOf(td);calCursor={y:td.getFullYear(),m:td.getMonth()};render();break;}
+  case "cal-select":case "cal-jump":{calSel=v;var sd2=parseISO(v);calCursor={y:sd2.getFullYear(),m:sd2.getMonth()};calError="";render();if(act==="cal-jump")scrollToId("cal-selected");break;}
+  case "cal-offset":state.calendar.offset=Math.max(-2,Math.min(2,state.calendar.offset+parseInt(v,10)));save();render();break;
+  case "task-done":{var tp=v.split("|"),tk=state.calendar.tasks.filter(function(x){return x.id===tp[0];})[0];
+    if(tk){if(!Array.isArray(tk.done))tk.done=[];var di=tk.done.indexOf(tp[1]);
+     if(di>=0)tk.done.splice(di,1);else tk.done.push(tp[1]);
+     save();render();if(di<0)celebrate("أنجزت مهمتك ★ بارك الله فيك");}break;}
+  case "task-del":state.calendar.tasks=state.calendar.tasks.filter(function(x){return x.id!==v;});save();render();break;
+  case "notif-perm":
+    if("Notification" in window)Notification.requestPermission().then(function(){render();checkReminders();});
+    break;
+  case "qibla-geo":locateMe();break;
+  case "qibla-compass":enableCompass();break;
+  case "qibla-manual":{var la=parseFloat(document.getElementById("qibla-lat").value),lo=parseFloat(document.getElementById("qibla-lon").value);
+    if(isNaN(la)||isNaN(lo)||la<-90||la>90||lo<-180||lo>180){qiblaMsg="تحقق من الإحداثيات: خط العرض بين ‎-90‎ و‎90‎، وخط الطول بين ‎-180‎ و‎180‎.";render();}
+    else{state.qibla={name:"إحداثيات يدوية",lat:la,lon:lo};qiblaMsg="تم حساب القبلة من إحداثياتك ✓";save();render();}
+    break;}
+  case "khalwa-purpose":{var kp=KHALWA_PURPOSES.filter(function(x){return x.id===v;})[0];
+    if(kp){state.khalwa.purpose=kp.id;state.khalwa.durationMinutes=kp.minutes;save();render();}break;}
+  case "khalwa-duration":state.khalwa.durationMinutes=parseInt(v,10);save();render();break;
+  case "khalwa-adj":state.khalwa.durationMinutes=Math.max(1,Math.min(240,state.khalwa.durationMinutes+parseInt(v,10)));save();render();break;
+  case "khalwa-toggle":state.khalwa[v]=!state.khalwa[v];save();render();break;
+  case "khalwa-start":khalwaTotal=state.khalwa.durationMinutes*60;khalwaRemaining=khalwaTotal;khalwaRecorded=false;
+    khalwaPhase="running";clearInterval(khalwaTimer);khalwaTimer=setInterval(khalwaTick,1000);render();
+    var km=document.getElementById("main");if(km)km.scrollTop=0;break;
+  case "khalwa-pause":khalwaPhase="paused";render();break;
+  case "khalwa-resume":khalwaPhase="running";render();break;
+  case "khalwa-end":case "khalwa-again":khalwaPhase="idle";clearInterval(khalwaTimer);khalwaTimer=null;render();break;
+  case "khalwa-record":if(!khalwaRecorded){khalwaRecorded=true;state.khalwa.sessions+=1;
+    state.khalwa.minutes+=state.khalwa.durationMinutes;save();render();
+    celebrate("أحسنت! أكملت جلسة خلوة هادئة ★");
+    if(!kidsTheme())showToast("تقبل الله! سُجّلت جلستك وكسبت "+num(POINTS.khalwaSession)+" نقاط ★");}break;
+  case "lib-section":libSection=v;render();var lm=document.getElementById("main");if(lm)lm.scrollTop=0;break;
+  case "nawawi-toggle":{var nn=parseInt(v,10),ni=state.library.nawawiRead.indexOf(nn);
+    if(ni>=0)state.library.nawawiRead.splice(ni,1);else state.library.nawawiRead.push(nn);
+    save();render();if(ni<0)celebrate("بارك الله فيك! حديث جديد من الأربعين النووية ★");break;}
+  case "story-open":openStory=v;storyWrong=[];render();var sm=document.getElementById("main");if(sm)sm.scrollTop=0;break;
+  case "story-back":openStory=null;storyWrong=[];render();break;
+  case "story-answer":{var story=KIDS_STORIES.filter(function(x){return x.id===openStory;})[0];if(!story)break;
+    var choice=parseInt(v,10);
+    if(choice!==story.answer){if(storyWrong.indexOf(choice)<0)storyWrong.push(choice);render();break;}
+    if(state.library.storiesDone.indexOf(story.id)<0){state.library.storiesDone.push(story.id);save();render();
+     celebrate("أحسنت يا بطل! أنجزت قصة "+story.hero+" ★");
+     if(!kidsTheme())showToast("ما شاء الله! أنجزت القصة وكسبت "+num(POINTS.storyDone)+" نقاط ★");}
+    break;}
+  case "adult-level":adultLevel=v;adultIndex=0;adultWrong=[];render();break;
+  case "adult-q":adultIndex=parseInt(v,10);adultWrong=[];render();break;
+  case "adult-next":adultIndex+=1;adultWrong=[];render();break;
+  case "adult-answer":{var qs=ADULT_CHALLENGES.filter(function(x){return x.level===adultLevel;});
+    var q=qs[Math.min(adultIndex,qs.length-1)];if(!q)break;
+    var ac=parseInt(v,10);
+    if(ac!==q.answer){if(adultWrong.indexOf(ac)<0)adultWrong.push(ac);render();break;}
+    if(state.library.adultSolved.indexOf(q.id)<0){state.library.adultSolved.push(q.id);save();render();
+     celebrate("أحسنت! إجابة صحيحة ★");}
+    break;}
+  case "invite-create":{var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",code="ZAD-";
+    for(var ci=0;ci<6;ci++)code+=chars[Math.floor(Math.random()*chars.length)];
+    state.invite.code=code;inviteMsg="";save();render();break;}
+  case "invite-copy":
+    if(v==="code")copyInviteText(state.invite.code,"نُسخ رمز الدعوة ✓");
+    else copyInviteText("السلام عليكم! أدعوك لتجربة تطبيق «زادنا في رمضان»: أذكار وورد قرآن وحفظ وتحديات للعائلة. فعّل رمز دعوتي "+state.invite.code+" من قسم «العائلة والأصدقاء» وسنحصل معاً على أسبوع كامل بدون إعلانات.","نُسخت رسالة الدعوة ✓ أرسلها لصديقك");
+    break;
+  case "go-family-invite":showAdSheet=false;go("family");break;
+  case "member-del":state.family.members=state.family.members.filter(function(m){return m.id!==v;});save();render();break;
+  case "khatma-distribute":{var fam=state.family;if(fam.members.length===0)break;
+    var doneSet={};fam.members.forEach(function(m){m.doneJuz.forEach(function(j){doneSet[j]=1;});m.juz=[];});
+    for(var jz=1;jz<=30;jz++)fam.members[(jz-1)%fam.members.length].juz.push(jz);
+    fam.members.forEach(function(m){m.doneJuz=m.juz.filter(function(j){return doneSet[j];});});
+    save();render();celebrate("وُزّعت الأجزاء الثلاثون بينكم ★");break;}
+  case "juz-toggle":{var jp2=v.split("|"),mem=state.family.members.filter(function(m){return m.id===jp2[0];})[0];
+    if(!mem)break;var juz=parseInt(jp2[1],10),ji=mem.doneJuz.indexOf(juz);
+    if(ji>=0)mem.doneJuz.splice(ji,1);else mem.doneJuz.push(juz);
+    save();render();
+    if(ji<0){celebrate("أتمّ "+mem.name+" الجزء "+num(juz)+" من الختمة ★");
+     if(!kidsTheme())showToast("ما شاء الله! أتمّ "+mem.name+" الجزء "+num(juz)+" ★");}break;}
+  case "family-toggle":state.family.reminders[v]=!state.family.reminders[v];save();render();break;
+  case "remind-time":state.family.reminders.time=v;save();render();break;
+  case "family-notif":
+    if(!("Notification" in window)){familyMsg="إشعارات المتصفح غير متاحة هنا؛ ستعمل التذكيرات في تطبيق الجوال.";render();}
+    else Notification.requestPermission().then(function(perm){
+     familyMsg=perm==="granted"?"تم تفعيل الإشعارات على هذا الجهاز ✓":"لم تُفعّل الإشعارات؛ يمكنك تفعيلها لاحقاً من إعدادات جهازك.";
+     render();});
+    break;
   case "open-ad-sheet":showAdSheet=true;render();break;
   case "close-ad-sheet":showAdSheet=false;render();break;
   case "preview-adfree":state.adFreePreview=true;showAdSheet=false;save();render();break;
@@ -1830,6 +3283,8 @@ document.addEventListener("click",function(e){
  }
 });
 render();
+setInterval(checkReminders,20000);
+setTimeout(checkReminders,1200);
 })();
 </script>
 </body>
