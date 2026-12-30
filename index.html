@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>تطبيق رمضان — نسخة للمراجعة</title>
-<meta name="description" content="رفيقك اليومي في رمضان: الصلوات الخمس، الأذكار مع الراوي والسند، المسبحة، ورد القرآن، أعمال الخير ونجوم الأطفال.">
+<meta name="description" content="رفيقك اليومي في رمضان: الصلوات الخمس، الأذكار مع الراوي والسند، المسبحة، ورد القرآن، أعمال الخير، تحدي اليوم ونقاط النجوم.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -160,6 +160,40 @@ nav.bottom .ic{font-size:1.35rem;line-height:1.2}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
 .mascot{display:inline-block;font-size:3.2rem;line-height:1}.backbar .mascot{font-size:1.9rem}.tasbih-circle .mascot{font-size:2.4rem}
 #app[data-theme=kids] .mascot{animation:floaty 3.2s ease-in-out infinite}
+
+.points-head{display:flex;align-items:center;gap:1rem}
+.points-star{position:relative;width:64px;height:64px;flex-shrink:0;border-radius:999px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:2.2rem;color:var(--gold)}
+.points-total{font-size:1.9rem;font-weight:800;line-height:1.2}
+.points-rows{list-style:none;margin:.5rem 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.points-rows li{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
+.challengebtn{display:flex;width:100%;align-items:center;gap:.75rem;margin-top:1.25rem;border-radius:var(--radius);border:2px solid color-mix(in srgb,var(--gold) 60%,transparent);background:var(--surface);padding:1rem 1.25rem;text-align:start;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.challengebtn:active{opacity:.85}
+.challenge-ic{width:56px;height:56px;flex-shrink:0;border-radius:999px;background:var(--gold);color:#241a02;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.challengebtn b{font-size:1.25rem;display:flex;align-items:center;gap:.5rem}
+.challengebtn .sub{font-size:.9rem;color:var(--dim);line-height:1.7;display:block}
+.daygrid{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin-top:1rem}
+.daypick{border-radius:16px;border:2px solid var(--border);background:var(--surface);padding:.5rem .25rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.daypick .st{font-size:.75rem;line-height:1;color:var(--gold)}
+.daypick.solved{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}
+.daypick.on{border-color:var(--gold);background:var(--gold);color:#241a02}
+.daypick.on .st{color:#241a02}
+.qopts{display:flex;flex-direction:column;gap:.75rem;margin-top:1rem}
+.qopt{display:flex;align-items:center;gap:.75rem;border-radius:16px;border:2px solid var(--border);background:var(--surface);padding:.75rem 1rem;text-align:start;font-size:1.1rem;font-weight:600;line-height:1.7;width:100%}
+.qopt:active:not(:disabled){border-color:var(--gold);background:var(--surface2)}
+.qopt .letter{width:36px;height:36px;flex-shrink:0;border-radius:999px;border:2px solid color-mix(in srgb,var(--gold) 60%,transparent);color:var(--gold);font-weight:700;display:flex;align-items:center;justify-content:center}
+.qopt.correct{border-color:var(--gold);background:var(--gold);color:#241a02}
+.qopt.correct .letter{border-color:rgba(36,26,2,.4);color:#241a02}
+.qopt.wrong{border-color:var(--border);background:var(--surface2);color:var(--dim);opacity:.7}
+.qopt.wrong .letter{border-color:var(--border);color:var(--dim)}
+.qopt:disabled{cursor:default}
+#app[data-theme=kids] .qopt{font-size:1.2rem;padding:1rem;border-radius:22px}
+#app[data-theme=kids] .daypick{border-radius:20px;padding:.65rem .25rem}
+@keyframes starpop{0%{transform:scale(.3) rotate(-30deg);opacity:0}60%{transform:scale(1.35) rotate(10deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.star-pop{display:inline-block;animation:starpop .55s ease both}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(14deg)}}
+#app[data-theme=kids] .points-star span{animation:twinkle 2.2s ease-in-out infinite;display:inline-block}
+@keyframes bouncey{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#app[data-theme=kids] .challenge-ic span{animation:bouncey 1.6s ease-in-out infinite;display:inline-block}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -796,17 +830,327 @@ const POST_PRAYER_ADHKAR = [
   },
 ];
 
+
+// «تحدي اليوم»: one simple religious question per Ramadan day, topics
+// suggested by the family (wudu order, rak'ahs, tasbih in ruku'/sujud, food
+// manners, nail trimming, hair care/qaza', duas for home/car/toilet/after
+// wudu...). Every dua/hadith text and attribution verified against
+// dorar.net — narrator + who recorded it with number, nothing invented.
+const DAILY_CHALLENGES = [
+  {
+    topic: "الوضوء",
+    question: "في الوضوء، بعد أن نغسل وجوهنا، ماذا نغسل بعد ذلك؟",
+    options: ["أرجلنا إلى الكعبين", "أيدينا إلى المرفقين", "رؤوسنا بالماء", "وجوهنا مرة أخرى"],
+    answer: 1,
+    explanation:
+      "ترتيب الوضوء: نغسل الوجه، ثم الأيدي إلى المرفقين، ثم نمسح الرأس، ثم نغسل الأرجل إلى الكعبين.",
+    source: "قال الله تعالى: ﴿فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾ — سورة المائدة، الآية ٦",
+  },
+  {
+    topic: "الوضوء",
+    question: "ما آخر عضو نغسله في الوضوء؟",
+    options: ["الوجه", "اليدان إلى المرفقين", "الرجلان إلى الكعبين", "الأذنان"],
+    answer: 2,
+    explanation: "نختم الوضوء بغسل الرجلين إلى الكعبين، بعد مسح الرأس.",
+    source: "سورة المائدة، الآية ٦ — وفيها ترتيب أعضاء الوضوء وآخرها الأرجل إلى الكعبين",
+  },
+  {
+    topic: "الوضوء",
+    question: "كم مرة غسل النبي ﷺ وجهه ويديه ورجليه في وضوئه كما رآه عثمان رضي الله عنه؟",
+    options: ["مرة واحدة فقط", "مرتين", "ثلاث مرات", "خمس مرات"],
+    answer: 2,
+    explanation:
+      "توضأ عثمان رضي الله عنه فغسل كفيه ووجهه ويديه إلى المرفقين ورجليه إلى الكعبين ثلاث مرات، ومسح رأسه، ثم قال: رأيت رسول الله ﷺ توضأ نحو وضوئي هذا.",
+    source: "رواه حمران مولى عثمان عن عثمان بن عفان رضي الله عنه، متفق عليه: أخرجه البخاري (١٥٩) ومسلم (٢٢٦)",
+  },
+  {
+    topic: "دعاء بعد الوضوء",
+    question: "ماذا نقول بعد الانتهاء من الوضوء؟ أكمل الدعاء: «أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله، اللهم اجعلني من…»",
+    options: ["التوابين، واجعلني من المتطهرين", "الأغنياء، واجعلني من المشهورين", "النائمين، واجعلني من المستريحين", "اللاعبين، واجعلني من الفائزين"],
+    answer: 0,
+    explanation:
+      "من توضأ فأحسن الوضوء ثم قال الشهادتين فُتحت له أبواب الجنة الثمانية يدخل من أيها شاء، ونزيد الدعاء: اللهم اجعلني من التوابين واجعلني من المتطهرين.",
+    source:
+      "الشهادتان وفضلها: رواه عقبة بن عامر عن عمر بن الخطاب رضي الله عنهما، أخرجه مسلم (٢٣٤). وزيادة «اللهم اجعلني من التوابين واجعلني من المتطهرين»: أخرجها الترمذي (٥٥) عن عمر بن الخطاب وصححها الألباني، وفي إسنادها كلام عند بعض المحدثين",
+  },
+  {
+    topic: "ركعات الصلاة",
+    question: "كم عدد ركعات صلاة الفجر؟",
+    options: ["ركعة واحدة", "ركعتان", "ثلاث ركعات", "أربع ركعات"],
+    answer: 1,
+    explanation:
+      "الفجر ركعتان، والظهر أربع، والعصر أربع، والمغرب ثلاث، والعشاء أربع. احفظها هكذا: ٢، ٤، ٤، ٣، ٤.",
+    source: "قال النبي ﷺ: «صلّوا كما رأيتموني أصلّي» — رواه مالك بن الحويرث رضي الله عنه، أخرجه البخاري (٦٣١)",
+  },
+  {
+    topic: "ركعات الصلاة",
+    question: "كم عدد ركعات صلاة المغرب؟",
+    options: ["ركعتان", "ثلاث ركعات", "أربع ركعات", "خمس ركعات"],
+    answer: 1,
+    explanation: "صلاة المغرب ثلاث ركعات، وهي الصلاة الوحيدة التي عدد ركعاتها ثلاث.",
+    source: "قال النبي ﷺ: «صلّوا كما رأيتموني أصلّي» — رواه مالك بن الحويرث رضي الله عنه، أخرجه البخاري (٦٣١)",
+  },
+  {
+    topic: "ركعات الصلاة",
+    question: "كم عدد ركعات صلاة الظهر؟",
+    options: ["ركعتان", "ثلاث ركعات", "أربع ركعات", "ست ركعات"],
+    answer: 2,
+    explanation: "الظهر أربع ركعات، ومثلها العصر والعشاء: كل واحدة منها أربع ركعات.",
+    source: "قال النبي ﷺ: «صلّوا كما رأيتموني أصلّي» — رواه مالك بن الحويرث رضي الله عنه، أخرجه البخاري (٦٣١)",
+  },
+  {
+    topic: "أذكار الصلاة",
+    question: "ماذا نقول ونحن راكعون في الصلاة؟",
+    options: ["سبحان ربي الأعلى", "سبحان ربي العظيم", "سمع الله لمن حمده", "رب اغفر لي"],
+    answer: 1,
+    explanation: "في الركوع نقول: سبحان ربي العظيم، ونكررها ثلاث مرات أو أكثر.",
+    source: "رواه حذيفة بن اليمان رضي الله عنه، أخرجه مسلم (٧٧٢) وأبو داود (٨٧١) والترمذي (٢٦٢)",
+  },
+  {
+    topic: "أذكار الصلاة",
+    question: "ماذا نقول ونحن ساجدون في الصلاة؟",
+    options: ["سبحان ربي العظيم", "الله أكبر", "سبحان ربي الأعلى", "الحمد لله"],
+    answer: 2,
+    explanation: "في السجود نقول: سبحان ربي الأعلى، ونكررها ثلاث مرات أو أكثر، وندعو الله بما نحب.",
+    source: "رواه حذيفة بن اليمان رضي الله عنه، أخرجه مسلم (٧٧٢) وأبو داود (٨٧١) والترمذي (٢٦٢)",
+  },
+  {
+    topic: "أذكار الصلاة",
+    question: "عندما نرفع رؤوسنا من الركوع، ماذا نقول؟",
+    options: ["سبحان ربي العظيم", "سمع الله لمن حمده، ربنا ولك الحمد", "سبحان ربي الأعلى", "أستغفر الله"],
+    answer: 1,
+    explanation: "عند الرفع من الركوع نقول: سمع الله لمن حمده، ثم نقول ونحن قائمون: ربنا ولك الحمد.",
+    source: "رواه أبو هريرة رضي الله عنه، متفق عليه: أخرجه البخاري (٨٠٣) ومسلم (٣٩٢)",
+  },
+  {
+    topic: "آداب الطعام",
+    question: "ماذا نقول قبل أن نبدأ الأكل؟",
+    options: ["الحمد لله", "بسم الله", "غفرانك", "سبحان الله"],
+    answer: 1,
+    explanation: "قبل الأكل نقول: بسم الله، ثم نأكل بيدنا اليمنى ومما يلينا من الطعام.",
+    source:
+      "قال النبي ﷺ لعمر بن أبي سلمة وهو صغير: «يا غلام، سمِّ الله، وكُل بيمينك، وكُل مما يليك» — رواه عمر بن أبي سلمة رضي الله عنه، متفق عليه: أخرجه البخاري (٥٣٧٦) ومسلم (٢٠٢٢)",
+  },
+  {
+    topic: "آداب الطعام",
+    question: "بأي يد نأكل طعامنا؟",
+    options: ["باليد اليسرى", "باليد اليمنى", "باليدين معاً دائماً", "لا يهم أبداً"],
+    answer: 1,
+    explanation: "نأكل باليد اليمنى، ونأكل من الطعام الذي أمامنا لا من أمام غيرنا.",
+    source:
+      "قال النبي ﷺ: «يا غلام، سمِّ الله، وكُل بيمينك، وكُل مما يليك» — رواه عمر بن أبي سلمة رضي الله عنه، متفق عليه: أخرجه البخاري (٥٣٧٦) ومسلم (٢٠٢٢)",
+  },
+  {
+    topic: "آداب الطعام",
+    question: "إذا نسينا أن نقول «بسم الله» في أول الأكل وتذكرنا أثناء الأكل، ماذا نقول؟",
+    options: ["بسم الله في أوله وآخره", "الحمد لله الذي أطعمني", "غفرانك", "لا نقول شيئاً"],
+    answer: 0,
+    explanation: "إذا نسينا التسمية في أول الطعام نقول عندما نتذكر: بسم الله في أوله وآخره.",
+    source: "روته عائشة أم المؤمنين رضي الله عنها، أخرجه أبو داود (٣٧٦٧) والترمذي (١٨٥٨) وابن ماجه (٣٢٦٤)",
+  },
+  {
+    topic: "آداب الطعام",
+    question: "ماذا نقول بعد أن ننتهي من الأكل؟ أكمل: «الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا…»",
+    options: ["مال", "قوة", "تعب", "جوع"],
+    answer: 1,
+    explanation:
+      "بعد الأكل نحمد الله قائلين: الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة، فالله هو الذي رزقنا الطعام.",
+    source: "رواه معاذ بن أنس رضي الله عنه، أخرجه أبو داود (٤٠٢٣) والترمذي (٣٤٥٨) وابن ماجه (٣٢٨٥)",
+  },
+  {
+    topic: "النظافة والفطرة",
+    question: "تقليم الأظافر وقصّها حتى لا تطول، من ماذا هو؟",
+    options: ["من الفطرة", "من اللعب", "من العادات السيئة", "لا علاقة له بالإسلام"],
+    answer: 0,
+    explanation:
+      "تقليم الأظفار من الفطرة، أي من سنن النظافة الجميلة التي علّمنا إياها النبي ﷺ، فالمسلم نظيف دائماً.",
+    source:
+      "قال النبي ﷺ: «الفطرة خمس: الختان، والاستحداد، وقص الشارب، وتقليم الأظفار، ونتف الآباط» — رواه أبو هريرة رضي الله عنه، متفق عليه: أخرجه البخاري (٥٨٨٩) ومسلم (٢٥٧)",
+  },
+  {
+    topic: "العناية بالشعر",
+    question: "ما هو «القزع» الذي نهى عنه النبي ﷺ؟",
+    options: [
+      "تمشيط الشعر كل يوم",
+      "حلق بعض الرأس وترك بعض الشعر",
+      "غسل الشعر بالماء",
+      "قص الشعر كله بالتساوي",
+    ],
+    answer: 1,
+    explanation:
+      "القزع أن يُحلق بعض رأس الصبي ويُترك بعض شعره، وقد نهى عنه النبي ﷺ، فإما أن نقصّ الشعر كله بالتساوي أو نتركه كله مرتباً نظيفاً.",
+    source: "رواه عبد الله بن عمر رضي الله عنهما، متفق عليه: أخرجه البخاري (٥٩٢٠) ومسلم (٢١٢٠)",
+  },
+  {
+    topic: "العناية بالشعر",
+    question: "قال النبي ﷺ: «من كان له شعر فليكرمه». ماذا يعني أن نكرم شعرنا؟",
+    options: ["أن نتركه متسخاً ومبعثراً", "أن ننظفه ونمشّطه ونعتني به", "أن نصبغه كل يوم", "أن نخفيه دائماً"],
+    answer: 1,
+    explanation: "إكرام الشعر أن نعتني به: نغسله ونمشّطه ونرتّبه، فلا نتركه مبعثراً متسخاً.",
+    source: "رواه أبو هريرة رضي الله عنه، أخرجه أبو داود (٤١٦٣)",
+  },
+  {
+    topic: "آداب السلام",
+    question: "ما التحية الجميلة التي نلقيها على من نقابلهم من المسلمين؟",
+    options: ["صباح الخير فقط", "السلام عليكم ورحمة الله وبركاته", "مرحباً بالجميع", "أهلاً وسهلاً فقط"],
+    answer: 1,
+    explanation:
+      "نفشي السلام بيننا قائلين: السلام عليكم ورحمة الله وبركاته، فالسلام ينشر المحبة بين الناس.",
+    source:
+      "قال النبي ﷺ: «أفشوا السلام بينكم» — رواه أبو هريرة رضي الله عنه، أخرجه مسلم (٥٤)",
+  },
+  {
+    topic: "دعاء الخروج من المنزل",
+    question: "ماذا نقول عندما نخرج من بيتنا؟",
+    options: [
+      "بسم الله، توكلت على الله، لا حول ولا قوة إلا بالله",
+      "الحمد لله الذي أطعمني هذا",
+      "غفرانك",
+      "سبحان ربي العظيم",
+    ],
+    answer: 0,
+    explanation:
+      "عند الخروج من البيت نقول: بسم الله، توكلت على الله، لا حول ولا قوة إلا بالله، فيُقال لنا: هُديت وكُفيت ووُقيت، ويبتعد عنا الشيطان.",
+    source: "رواه أنس بن مالك رضي الله عنه، أخرجه أبو داود (٥٠٩٥) والترمذي (٣٤٢٦)",
+  },
+  {
+    topic: "دعاء دخول المنزل",
+    question: "ماذا نفعل عندما ندخل بيتنا؟",
+    options: [
+      "ندخل بصمت ولا نقول شيئاً",
+      "نذكر الله قائلين: بسم الله",
+      "نقول: غفرانك",
+      "نقول: سبحان الذي سخّر لنا هذا",
+    ],
+    answer: 1,
+    explanation:
+      "عند دخول البيت نذكر الله قائلين: بسم الله، فيقول الشيطان لأصحابه: لا مبيت لكم ولا عشاء، أي لا مكان لكم في هذا البيت.",
+    source: "رواه جابر بن عبد الله رضي الله عنه، أخرجه مسلم (٢٠١٨)",
+  },
+  {
+    topic: "دعاء ركوب السيارة",
+    question: "عندما نركب السيارة نقول: «سبحان الذي سخّر لنا هذا وما كنا له…» أكمل الآية:",
+    options: ["مقرنين، وإنا إلى ربنا لمنقلبون", "عالمين، وإنا إلى بيتنا لراجعون", "قادرين، وإنا إلى أهلنا لذاهبون", "مالكين، وإنا إلى الطريق لسائرون"],
+    answer: 0,
+    explanation:
+      "نقول عند الركوب: بسم الله، الحمد لله، سبحان الذي سخّر لنا هذا وما كنا له مقرنين، وإنا إلى ربنا لمنقلبون، فالله هو الذي سخّر لنا السيارة لنتنقل بها.",
+    source:
+      "سورة الزخرف، الآيتان ١٣–١٤ — وكان النبي ﷺ يقولها عند الركوب كما روى علي بن ربيعة عن علي بن أبي طالب رضي الله عنه، أخرجه أبو داود (٢٦٠٢) والترمذي (٣٤٤٦)",
+  },
+  {
+    topic: "دعاء دخول الخلاء",
+    question: "ماذا نقول قبل دخول الخلاء (الحمّام)؟",
+    options: [
+      "اللهم افتح لي أبواب رحمتك",
+      "اللهم إني أعوذ بك من الخُبُث والخبائث",
+      "غفرانك",
+      "باسمك اللهم أموت وأحيا",
+    ],
+    answer: 1,
+    explanation: "قبل دخول الخلاء نقول: اللهم إني أعوذ بك من الخُبُث والخبائث، أي نستعيذ بالله من كل شر.",
+    source: "رواه أنس بن مالك رضي الله عنه، متفق عليه: أخرجه البخاري (١٤٢) ومسلم (٣٧٥)",
+  },
+  {
+    topic: "دعاء الخروج من الخلاء",
+    question: "ماذا نقول بعد الخروج من الخلاء (الحمّام)؟",
+    options: ["بسم الله", "الحمد لله الذي أطعمني", "غفرانك", "توكلت على الله"],
+    answer: 2,
+    explanation: "بعد الخروج من الخلاء نقول كلمة واحدة قصيرة: غفرانك، أي نسأل الله أن يغفر لنا.",
+    source: "روته عائشة أم المؤمنين رضي الله عنها، أخرجه أبو داود (٣٠) والترمذي (٧) وابن ماجه (٣٠٠)",
+  },
+  {
+    topic: "دعاء دخول المسجد",
+    question: "ماذا نقول عندما ندخل المسجد؟",
+    options: [
+      "اللهم إني أسألك من فضلك",
+      "اللهم افتح لي أبواب رحمتك",
+      "اللهم إني أعوذ بك من الخبث والخبائث",
+      "غفرانك",
+    ],
+    answer: 1,
+    explanation: "عند دخول المسجد نقول: اللهم افتح لي أبواب رحمتك، فالمسجد بيت الله وموطن الرحمة.",
+    source: "رواه أبو حميد أو أبو أسيد الساعدي رضي الله عنه، أخرجه مسلم (٧١٣)",
+  },
+  {
+    topic: "دعاء الخروج من المسجد",
+    question: "ماذا نقول عندما نخرج من المسجد؟",
+    options: [
+      "اللهم افتح لي أبواب رحمتك",
+      "باسمك اللهم أموت وأحيا",
+      "اللهم إني أسألك من فضلك",
+      "سبحان ربي الأعلى",
+    ],
+    answer: 2,
+    explanation: "عند الخروج من المسجد نقول: اللهم إني أسألك من فضلك، أي نسأل الله من رزقه وفضله الواسع.",
+    source: "رواه أبو حميد أو أبو أسيد الساعدي رضي الله عنه، أخرجه مسلم (٧١٣)",
+  },
+  {
+    topic: "دعاء النوم",
+    question: "ماذا نقول عندما نريد أن ننام؟",
+    options: [
+      "الحمد لله الذي أحيانا بعد ما أماتنا",
+      "باسمك اللهم أموت وأحيا",
+      "غفرانك",
+      "بسم الله، توكلت على الله",
+    ],
+    answer: 1,
+    explanation: "عند النوم نقول: باسمك اللهم أموت وأحيا، فالنوم موتة صغيرة، والله هو الذي يوقظنا.",
+    source: "رواه حذيفة بن اليمان رضي الله عنه، أخرجه البخاري (٦٣٢٤)",
+  },
+  {
+    topic: "دعاء الاستيقاظ",
+    question: "ماذا نقول عندما نستيقظ من النوم؟",
+    options: [
+      "باسمك اللهم أموت وأحيا",
+      "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور",
+      "اللهم افتح لي أبواب رحمتك",
+      "سبحان الذي سخّر لنا هذا",
+    ],
+    answer: 1,
+    explanation:
+      "عند الاستيقاظ نقول: الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور، شكراً لله الذي ردّ إلينا أرواحنا.",
+    source: "رواه حذيفة بن اليمان رضي الله عنه، أخرجه البخاري (٦٣٢٤)",
+  },
+  {
+    topic: "آداب العطاس",
+    question: "إذا عطس أخوك وقال: الحمد لله، ماذا تقول له؟",
+    options: ["غفرانك", "يرحمك الله", "بسم الله", "توكلت على الله"],
+    answer: 1,
+    explanation:
+      "من عطس يقول: الحمد لله، فيقول له أخوه: يرحمك الله، فيرد العاطس: يهديكم الله ويصلح بالكم.",
+    source: "رواه أبو هريرة رضي الله عنه، أخرجه البخاري (٦٢٢٤)",
+  },
+  {
+    topic: "أركان الإسلام",
+    question: "كم عدد أركان الإسلام؟",
+    options: ["ثلاثة", "أربعة", "خمسة", "سبعة"],
+    answer: 2,
+    explanation:
+      "أركان الإسلام خمسة: الشهادتان، وإقام الصلاة، وإيتاء الزكاة، وصوم رمضان، وحج البيت لمن استطاع إليه سبيلاً.",
+    source: "رواه عبد الله بن عمر رضي الله عنهما، متفق عليه: أخرجه البخاري (٨) ومسلم (١٦)",
+  },
+  {
+    topic: "ليلة القدر",
+    question: "ليلة القدر خير من كم شهر؟",
+    options: ["عشرة أشهر", "مئة شهر", "ألف شهر", "شهر واحد"],
+    answer: 2,
+    explanation:
+      "ليلة القدر خير من ألف شهر، لذلك نجتهد في العشر الأواخر من رمضان بالصلاة والدعاء، ونقول: اللهم إنك عفو تحب العفو فاعف عني.",
+    source: "قال الله تعالى: ﴿لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ﴾ — سورة القدر، الآية ٣",
+  },
+];
+
 </script>
 <script>
 (function(){
 "use strict";
 var KEY="ramadan-app-share-v1";
-function emptyDay(){return{adhkarMorning:{},adhkarEvening:{},tasbih:{},wirdPages:0,activityDone:false,activityChoice:null,memorizationDone:false,prayers:{},postPrayerAdhkar:{}};}
+function emptyDay(){return{adhkarMorning:{},adhkarEvening:{},tasbih:{},wirdPages:0,activityDone:false,activityChoice:null,memorizationDone:false,prayers:{},postPrayerAdhkar:{},challengeSolved:false,challengeChoice:null,challengeWrongChoices:[]};}
 function defaultState(){return{ramadanDay:1,theme:"adult",adFreePreview:false,days:{},quran:{pagesRead:0,dailyGoalPages:20,memorized:[]},tasbihTotal:{},kids:[]};}
 var state=defaultState();
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);state=Object.assign(defaultState(),p);state.quran=Object.assign(defaultState().quran,p.quran||{});}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-var tab="today",period="morning",selectedPrayer=null,tasbihSel=TASBIH_DHIKRS[0].id,tasbihTarget=33,openSurah=null,hiddenText={},showAdSheet=false,celebration=null,celeTimer=null,kidError="";
+var tab="today",period="morning",selectedPrayer=null,tasbihSel=TASBIH_DHIKRS[0].id,tasbihTarget=33,openSurah=null,hiddenText={},showAdSheet=false,challengeDay=null,challengeFeedback=false,celebration=null,celeTimer=null,kidError="";
 function num(n){return Number(n).toLocaleString("ar-EG");}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function day(){var k=String(state.ramadanDay);if(!state.days[k])state.days[k]=Object.assign(emptyDay(),state.days[k]||{});var d=state.days[k];var e=emptyDay();for(var key in e)if(d[key]===undefined)d[key]=e[key];return d;}
@@ -819,8 +1163,62 @@ function periodComplete(d,p){return periodDone(d,p)===adhkarFor(p).length;}
 function prayersDone(d){return PRAYERS.filter(function(p){return d.prayers&&d.prayers[p.id];}).length;}
 function postFor(pid){return POST_PRAYER_ADHKAR.filter(function(x){return!x.onlyFor||x.onlyFor.indexOf(pid)>=0;});}
 function postCount(x,pid){return(pid==="fajr"||pid==="maghrib")&&x.countFajrMaghrib?x.countFajrMaghrib:x.count;}
-function dayDeeds(d){var t=Object.values(d.tasbih||{}).reduce(function(a,b){return a+b;},0);return[prayersDone(d)===5,periodComplete(d,"morning"),periodComplete(d,"evening"),d.wirdPages>=state.quran.dailyGoalPages,t>=100,!!d.memorizationDone,!!d.activityDone];}
+function dayDeeds(d){var t=Object.values(d.tasbih||{}).reduce(function(a,b){return a+b;},0);return[prayersDone(d)===5,periodComplete(d,"morning"),periodComplete(d,"evening"),d.wirdPages>=state.quran.dailyGoalPages,t>=100,!!d.memorizationDone,!!d.activityDone,!!d.challengeSolved];}
 function chosenTitle(d,dn){if(!d.activityDone)return null;if(d.activityChoice==="suggested")return DAILY_ACTIVITIES[dn-1].title;var f=GOOD_DEEDS.filter(function(x){return x.id===d.activityChoice;})[0];return f?f.title:"عمل خير";}
+
+// Star points: derived from saved progress (never a stored counter), so
+// toggling a deed off removes its points and nothing double-counts.
+var POINTS={prayer:10,dhikrItem:2,wirdGoal:20,tasbih100:10,memorizationDay:15,memorizedSurah:25,goodDeed:20,challengeFirstTry:30,challengeRetry:20};
+function challengePoints(d){if(!d.challengeSolved)return 0;return (d.challengeWrongChoices&&d.challengeWrongChoices.length)?POINTS.challengeRetry:POINTS.challengeFirstTry;}
+function pointsBreakdown(){
+ var goal=state.quran.dailyGoalPages,out={total:0,prayers:0,adhkar:0,wird:0,tasbih:0,memorization:0,goodDeeds:0,challenges:0,challengesSolved:0};
+ for(var i=1;i<=30;i++){var d=state.days[String(i)];if(!d)continue;
+  out.prayers+=prayersDone(d)*POINTS.prayer;
+  out.adhkar+=(periodDone(d,"morning")+periodDone(d,"evening"))*POINTS.dhikrItem;
+  if(d.wirdPages>=goal)out.wird+=POINTS.wirdGoal;
+  var t=Object.values(d.tasbih||{}).reduce(function(a,b){return a+b;},0);
+  if(t>=100)out.tasbih+=POINTS.tasbih100;
+  if(d.memorizationDone)out.memorization+=POINTS.memorizationDay;
+  if(d.activityDone)out.goodDeeds+=POINTS.goodDeed;
+  out.challenges+=challengePoints(d);
+  if(d.challengeSolved)out.challengesSolved+=1;}
+ out.memorization+=(state.quran.memorized||[]).length*POINTS.memorizedSurah;
+ out.total=out.prayers+out.adhkar+out.wird+out.tasbih+out.memorization+out.goodDeeds+out.challenges;
+ return out;}
+var LEVELS=[{min:0,title:"بداية مباركة"},{min:150,title:"نجم صاعد"},{min:500,title:"محبّ الذكر والقرآن"},{min:1200,title:"بطل الأعمال الصالحة"},{min:2500,title:"نجم رمضان"},{min:4000,title:"سفير الخير"},{min:5500,title:"بطل رمضان الذهبي"}];
+function levelFor(total){var cur=LEVELS[0],next=null;
+ for(var i=0;i<LEVELS.length;i++){if(total>=LEVELS[i].min)cur=LEVELS[i];else{next=LEVELS[i];break;}}
+ var pct=next?Math.min(100,Math.round((total-cur.min)/(next.min-cur.min)*100)):100;
+ return{title:cur.title,next:next,pctToNext:pct};}
+function pointsCardHTML(){
+ var p=pointsBreakdown(),lv=levelFor(p.total);
+ var rows=[
+  ["الصلوات الخمس",p.prayers,num(POINTS.prayer)+" نقاط عن كل صلاة"],
+  ["أذكار الصباح والمساء",p.adhkar,num(POINTS.dhikrItem)+" نقطتان عن كل ذكر مكتمل"],
+  ["ورد القرآن اليومي",p.wird,num(POINTS.wirdGoal)+" نقطة عند إتمام الورد"],
+  ["التسبيح",p.tasbih,num(POINTS.tasbih100)+" نقاط عند "+num(100)+" تسبيحة في اليوم"],
+  ["الحفظ",p.memorization,num(POINTS.memorizationDay)+" نقطة لليوم و"+num(POINTS.memorizedSurah)+" عن كل سورة محفوظة"],
+  ["أعمال الخير",p.goodDeeds,num(POINTS.goodDeed)+" نقطة عن كل يوم"],
+  ["تحدي اليوم",p.challenges,num(POINTS.challengeFirstTry)+" نقطة من أول محاولة، و"+num(POINTS.challengeRetry)+" بعد محاولة أخرى"]];
+ var h='<section class="card gold" aria-label="نقاط النجوم والمستوى"><div class="points-head"><span class="points-star" aria-hidden="true"><span>★</span></span><div style="flex:1;min-width:0">';
+ h+='<p class="small" style="color:var(--gold);font-weight:700;margin:0">نقاط النجوم ★</p>';
+ h+='<p class="points-total" style="margin:0">'+num(p.total)+' <span class="dim" style="font-size:1.1rem;font-weight:600">نقطة</span></p>';
+ h+='<p style="font-weight:600;margin:.15rem 0 0">مستواك: '+esc(lv.title)+(lv.next?" — باقي "+num(lv.next.min-p.total)+" نقطة لتصل إلى «"+esc(lv.next.title)+"»":" — أعلى مستوى، ما شاء الله!")+'</p>';
+ h+='</div></div><div style="margin-top:.75rem">'+progress(lv.pctToNext)+'</div>';
+ h+='<details class="more"><summary aria-label="كيف تجمع نقاط النجوم؟ عرض تفاصيل النقاط">كيف تجمع النقاط؟</summary><ul class="points-rows">';
+ rows.forEach(function(r){h+='<li><span style="min-width:0"><b>'+esc(r[0])+'</b><span class="small dim" style="display:block">'+esc(r[2])+'</span></span><b style="color:var(--gold);flex-shrink:0">★ '+num(r[1])+'</b></li>';});
+ h+='</ul><p class="small dim" style="line-height:1.8;margin:0 0 .5rem">كل عمل تنجزه يضيف نجوماً إلى رصيدك، وكلما جمعت أكثر ارتفع مستواك. واصل، فأنت على الطريق!</p></details></section>';
+ return h;}
+function challengeCardHTML(d){
+ var q=DAILY_CHALLENGES[state.ramadanDay-1]||DAILY_CHALLENGES[0],solved=!!d.challengeSolved;
+ var label=solved?"تحدي اليوم: أجبت عن سؤال "+q.topic+" وكسبت "+num(challengePoints(d))+" نقطة. افتح التحدي لمراجعة الإجابة أو حل تحديات أيام أخرى"
+  :"تحدي اليوم: سؤال ديني بسيط عن "+q.topic+". افتح التحدي واكسب حتى "+num(POINTS.challengeFirstTry)+" نقطة نجوم";
+ var h='<button class="challengebtn" data-act="go" data-v="challenge" aria-label="'+esc(label)+'">';
+ h+='<span class="challenge-ic" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/><path d="M12 14v3"/><path d="M8.5 20h7"/><path d="M10 17h4l.7 3H9.3L10 17z"/><path d="M12 6.2l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3z" fill="currentColor" stroke="none"/></svg></span></span><span style="flex:1;min-width:0">';
+ h+='<b>تحدي اليوم'+(solved?' <span class="star star-pop" aria-hidden="true">★</span>':"")+'</b>';
+ h+='<span class="sub">'+(solved?"أحسنت! أجبت عن سؤال «"+esc(q.topic)+"» وكسبت "+num(challengePoints(d))+" نقطة ★":"سؤال بسيط عن «"+esc(q.topic)+"» — أجب واكسب حتى "+num(POINTS.challengeFirstTry)+" نقطة نجوم ★")+'</span>';
+ h+='</span><span aria-hidden="true" style="font-size:1.5rem;color:var(--gold)">‹</span></button>';
+ return h;}
 function hadithMore(h,title){return '<details class="more"><summary aria-label="المزيد: حديث النبي صلى الله عليه وسلم في '+esc(title)+' مع الراوي والسند">المزيد: حديث النبي ﷺ في هذا العمل</summary><blockquote><p>قال رسول الله ﷺ: «'+esc(h.text)+'»</p><footer>الراوي والسند: '+esc(h.source)+'</footer></blockquote></details>';}
 function progress(pct,thin){return '<div class="progress'+(thin?" thin":"")+'"><i style="width:'+Math.min(100,Math.max(0,pct))+'%"></i></div>';}
 function backBar(){return '<div class="backbar">'+(kidsTheme()?'<span class="mascot" aria-hidden="true"><span style="color:#f59e0b">☾</span></span>':"")+'<button data-act="home" aria-label="رجوع إلى القائمة الرئيسية"><span aria-hidden="true" style="color:var(--gold);font-size:1.25rem">›</span> ⌂ القائمة الرئيسية</button></div>';}
@@ -840,6 +1238,8 @@ function todayHTML(){
  h+='<button class="theme-opt'+(!kidsTheme()?" on-adult":"")+'" data-act="theme" data-v="adult" aria-pressed="'+(!kidsTheme())+'"><span class="big" aria-hidden="true">☾</span><b>ثيم الكبار</b><span class="sub">هادئ وأنيق • +٢٠ سنة</span>'+(!kidsTheme()?'<b>★ الحالي</b>':"")+'</button>';
  h+='<button class="theme-opt kids-opt'+(kidsTheme()?" on-kids":"")+'" data-act="theme" data-v="kids" aria-pressed="'+kidsTheme()+'"><span class="big" aria-hidden="true">⭐<span style="color:#ffd166">☾</span><span style="color:#ff8fab;font-size:.55em;vertical-align:top">★</span></span><b>ثيم الصغار والشباب</b><span class="sub">مرح ومبهج • من ٦ إلى ١٨ سنة</span>'+(kidsTheme()?'<b>★ الحالي</b>':"")+'</button>';
  h+='</div></section>';
+ h+=pointsCardHTML();
+ h+=challengeCardHTML(d);
  h+='<button class="monthbtn" data-act="go" data-v="month" aria-label="أعمال الشهر"><span style="font-size:2rem" aria-hidden="true">▦</span><span style="flex:1"><b>أعمال الشهر</b><span>أيام رمضان الثلاثون واقتراح كل يوم وتقدمك فيها</span></span><span aria-hidden="true" style="font-size:1.5rem">‹</span></button>';
  // daily deed
  h+='<section class="card gold" aria-label="عمل خير اليوم"><p class="small" style="color:var(--gold);font-weight:700;margin:0">اقتراح اليوم لعمل خير</p><h2 style="font-size:1.5rem;margin:.25rem 0">'+esc(act.title)+'</h2><p class="dim" style="font-size:1.1rem;line-height:1.8;margin:0">'+esc(act.detail)+'</p>'+hadithMore(act.hadith,act.title);
@@ -854,6 +1254,7 @@ function todayHTML(){
  h+=checkRow(tasbihToday>=100,"التسبيح","سبّحت "+num(tasbihToday)+" من "+num(100)+" اليوم","go",'data-v="tasbih"');
  h+=checkRow(d.memorizationDone,"حفظ آية أو سورة قصيرة","راجع حفظك أو احفظ جديداً — اضغط الدائرة للتعليم، أو الاسم لفتح القرآن","toggle-memo");
  h+=checkRow(d.activityDone,"عمل خير اليوم",d.activityDone?"أنجزت: "+chosenTitle(d,state.ramadanDay):"اقتراحنا: "+act.title+" — أو اختر عملاً آخر يناسبك","go",'data-v="deeds"');
+ h+=checkRow(!!d.challengeSolved,"تحدي اليوم",d.challengeSolved?"أجبت عن سؤال اليوم وكسبت "+num(challengePoints(d))+" نقطة نجوم ★":"سؤال ديني بسيط عن "+(DAILY_CHALLENGES[state.ramadanDay-1]||DAILY_CHALLENGES[0]).topic+" — اكسب حتى "+num(POINTS.challengeFirstTry)+" نقطة","go",'data-v="challenge"');
  h+='</div><p class="small dim" style="text-align:center">يُحفظ تقدمك تلقائياً في هذا المتصفح ✓</p></section>';
  // social
  h+='<section aria-label="تواصل معنا" style="margin-top:1.5rem"><h2 class="title">تواصل معنا</h2><p class="dim" style="line-height:1.8;margin:0 0 .75rem">تابعنا على منصات التواصل الاجتماعي، وتواصل معنا إن أحببت — يسعدنا سماع رأيك واقتراحاتك.</p><div class="checklist">';
@@ -865,14 +1266,14 @@ function todayHTML(){
 
 function monthHTML(){
  var total=0,doneTotal=0,full=0,acts=0,cards="";
- for(var i=1;i<=30;i++){var d=dayOf(i),deeds=dayDeeds(d),done=deeds.filter(Boolean).length;total+=7;doneTotal+=done;if(done===7)full++;if(d.activityDone)acts++;
-  var chosen=chosenTitle(d,i),status=done===7?"يوم مكتمل ★":done>0?"أنجزت "+num(done)+" من "+num(7)+" أعمال":"لم تبدأ بعد";
-  cards+='<button class="daycard'+(i===state.ramadanDay?" current":"")+'" data-act="open-day" data-v="'+i+'" aria-label="فتح يوم '+num(i)+'"><span style="display:flex;justify-content:space-between;gap:.5rem;align-items:center"><b style="font-size:1.1rem">يوم '+num(i)+'</b>'+(i===state.ramadanDay?'<span class="badge" style="background:var(--gold);color:#241a02">اليوم الحالي</span>':done===7?'<span class="badge">مكتمل ★</span>':"")+'</span><span class="dim" style="display:block;margin-top:.25rem;font-weight:600">'+(chosen?"★ عمل الخير المنجز: "+esc(chosen):"اقتراح اليوم: "+esc(DAILY_ACTIVITIES[i-1].title))+'</span><span class="dots">'+deeds.map(function(x){return '<span class="dot'+(x?" done":"")+'"></span>';}).join("")+'<span class="small dim">'+status+'</span></span><span style="display:block;margin-top:.5rem">'+progress(done/7*100,true)+'</span></button>';}
+ for(var i=1;i<=30;i++){var d=dayOf(i),deeds=dayDeeds(d),done=deeds.filter(Boolean).length;total+=8;doneTotal+=done;if(done===8)full++;if(d.activityDone)acts++;
+  var chosen=chosenTitle(d,i),status=done===8?"يوم مكتمل ★":done>0?"أنجزت "+num(done)+" من "+num(8)+" أعمال":"لم تبدأ بعد";
+  cards+='<button class="daycard'+(i===state.ramadanDay?" current":"")+'" data-act="open-day" data-v="'+i+'" aria-label="فتح يوم '+num(i)+'"><span style="display:flex;justify-content:space-between;gap:.5rem;align-items:center"><b style="font-size:1.1rem">يوم '+num(i)+'</b>'+(i===state.ramadanDay?'<span class="badge" style="background:var(--gold);color:#241a02">اليوم الحالي</span>':done===8?'<span class="badge">مكتمل ★</span>':"")+'</span><span class="dim" style="display:block;margin-top:.25rem;font-weight:600">'+(chosen?"★ عمل الخير المنجز: "+esc(chosen):"اقتراح اليوم: "+esc(DAILY_ACTIVITIES[i-1].title))+'</span><span class="dots">'+deeds.map(function(x){return '<span class="dot'+(x?" done":"")+'"></span>';}).join("")+'<span class="small dim">'+status+'</span></span><span style="display:block;margin-top:.5rem">'+progress(done/8*100,true)+'</span></button>';}
  var pct=Math.round(doneTotal/total*100);
  return backBar()+'<h1 class="page">أعمال الشهر</h1><p class="dim" style="margin:0">أيام رمضان الثلاثون كلها: اقتراح عمل الخير لكل يوم وما أنجزته من أعماله.</p>'
  +'<section class="card gold"><div style="display:flex;justify-content:space-between;align-items:flex-end"><b style="font-size:1.1rem">تقدم الشهر كاملاً</b><b class="quran" style="font-size:1.9rem;color:var(--gold)">'+num(pct)+'٪</b></div>'+progress(pct)
- +'<div class="stats"><div class="stat"><b>'+num(doneTotal)+' / '+num(total)+'</b><span>عملاً منجزاً</span></div><div class="stat"><b>'+num(full)+' / '+num(30)+'</b><span>يوماً مكتملاً</span></div><div class="stat"><b>'+num(acts)+' / '+num(30)+'</b><span>عمل خير منجز</span></div></div>'
- +'<p class="small dim" style="line-height:1.8">النقاط السبع في كل يوم هي أعماله: الصلوات الخمس، أذكار الصباح، أذكار المساء، ورد القرآن، التسبيح، الحفظ، وعمل خير تختاره بنفسك.</p></section>'
+ +'<div class="stats" style="grid-template-columns:repeat(4,1fr)"><div class="stat"><b>'+num(doneTotal)+' / '+num(total)+'</b><span>عملاً منجزاً</span></div><div class="stat"><b>'+num(full)+' / '+num(30)+'</b><span>يوماً مكتملاً</span></div><div class="stat"><b>'+num(acts)+' / '+num(30)+'</b><span>عمل خير منجز</span></div><div class="stat"><b>'+num(pointsBreakdown().challengesSolved)+' / '+num(30)+'</b><span>تحدي يوم محلول</span></div></div>'
+ +'<p class="small dim" style="line-height:1.8">النقاط الثماني في كل يوم هي أعماله: الصلوات الخمس، أذكار الصباح، أذكار المساء، ورد القرآن، التسبيح، الحفظ، عمل خير تختاره بنفسك، وتحدي اليوم.</p></section>'
  +'<div class="monthgrid">'+cards+'</div><p class="small dim" style="text-align:center">اضغط أي يوم لفتحه في القائمة الرئيسية والعمل على أعماله.</p>';
 }
 
@@ -975,6 +1376,43 @@ function kidsHTML(){
  return h;
 }
 
+
+function challengeHTML(){
+ var sel=challengeDay||state.ramadanDay;
+ var q=DAILY_CHALLENGES[sel-1]||DAILY_CHALLENGES[0];
+ var d=dayOf(sel),solved=!!d.challengeSolved,wrong=d.challengeWrongChoices||[];
+ var p=pointsBreakdown(),earned=challengePoints(d);
+ var letters=["أ","ب","ج","د"];
+ var h=backBar()+'<h1 class="page">تحدي اليوم <span aria-hidden="true" style="color:var(--gold);vertical-align:-4px;display:inline-block"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/><path d="M12 14v3"/><path d="M8.5 20h7"/><path d="M10 17h4l.7 3H9.3L10 17z"/><path d="M12 6.2l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3z" fill="currentColor" stroke="none"/></svg></span></h1>';
+ h+='<p class="dim" style="line-height:1.8;margin:0">سؤال ديني بسيط لكل يوم من رمضان. أجب من أول مرة لتكسب '+num(POINTS.challengeFirstTry)+' نقطة نجوم، وإن أخطأت فلا بأس — جرّب مرة أخرى وتكسب '+num(POINTS.challengeRetry)+' نقطة.</p>';
+ h+='<section class="card gold" style="padding:1rem 1.25rem"><div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap"><b>حللت '+num(p.challengesSolved)+' من '+num(30)+' تحدياً</b><b style="color:var(--gold)">★ '+num(p.challenges)+' نقطة من التحديات</b></div><div style="margin-top:.75rem">'+progress(p.challengesSolved/30*100)+'</div></section>';
+ h+='<div class="daygrid" role="group" aria-label="اختيار يوم التحدي">';
+ for(var i=1;i<=30;i++){var ds=!!(state.days[String(i)]&&state.days[String(i)].challengeSolved);
+  h+='<button class="daypick'+(i===sel?" on":ds?" solved":"")+'" data-act="challenge-day" data-v="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="تحدي يوم '+num(i)+(ds?"، محلول":"")+(i===state.ramadanDay?"، وهو اليوم الحالي":"")+'"><span>'+num(i)+'</span><span class="st" aria-hidden="true">'+(ds?"★":"·")+'</span></button>';}
+ h+='</div>';
+ h+='<section class="card" aria-label="سؤال تحدي يوم '+num(sel)+': '+esc(q.topic)+'">';
+ h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="badge" style="font-size:.95rem">'+esc(q.topic)+'</span><span class="small dim" style="font-weight:600">يوم '+num(sel)+' من رمضان'+(sel===state.ramadanDay?" (اليوم)":"")+'</span></div>';
+ if(kidsTheme()&&!solved)h+='<div style="text-align:center;margin-top:.5rem" aria-hidden="true"><span class="mascot"><span style="color:#f59e0b">☾</span><span style="color:#ff8fab;font-size:.55em;vertical-align:top">★</span></span></div>';
+ h+='<h2 style="font-size:1.5rem;line-height:1.8;margin:.75rem 0 0">'+esc(q.question)+'</h2>';
+ h+='<div class="qopts">';
+ q.options.forEach(function(opt,i){
+  var isCorrect=solved&&i===q.answer,isWrong=wrong.indexOf(i)>=0;
+  h+='<button class="qopt'+(isCorrect?" correct":isWrong?" wrong":"")+'" data-act="challenge-answer" data-v="'+i+'" '+((solved||isWrong)?"disabled":"")+' aria-label="الاختيار '+letters[i]+': '+esc(opt)+(isCorrect?"، وهي الإجابة الصحيحة":isWrong?"، محاولة غير صحيحة":"")+'"><span class="letter" aria-hidden="true">'+(isCorrect?"★":isWrong?"✕":letters[i])+'</span><span style="flex:1;min-width:0">'+esc(opt)+'</span></button>';});
+ h+='</div>';
+ if(challengeFeedback&&!solved)h+='<p class="donebanner" role="status">محاولة جميلة! ليست هذه الإجابة، فكّر قليلاً وجرّب مرة أخرى — أنت قريب ★</p>';
+ if(solved){
+  h+='<div class="donebanner" role="status" style="text-align:start"><p style="font-size:1.25rem;font-weight:700;margin:0"><span class="star star-pop" aria-hidden="true">★</span> إجابة صحيحة! كسبت '+num(earned)+' نقطة نجوم'+(wrong.length===0?" من أول محاولة":"")+'</p>';
+  h+='<p style="font-size:1.1rem;line-height:1.9;margin:.5rem 0 0">'+esc(q.explanation)+'</p>';
+  h+='<p class="source"><b>المصدر: </b><span>'+esc(q.source)+'</span></p></div>';
+  var next=null;
+  for(var j=1;j<=30;j++){var nd=((sel+j-1)%30)+1;if(!(state.days[String(nd)]&&state.days[String(nd)].challengeSolved)){next=nd;break;}}
+  if(next!==null)h+='<button class="btn" style="margin-top:1rem" data-act="challenge-day" data-v="'+next+'">إلى تحدي يوم '+num(next)+' التالي ‹</button>';
+  else h+='<p class="donebanner" role="status">ما شاء الله! حللت تحديات الشهر الثلاثين كلها ★★★</p>';
+ }
+ h+='</section>';
+ return h;
+}
+
 function render(){
  var app=document.getElementById("app");
  app.setAttribute("data-theme",state.theme||"adult");
@@ -987,11 +1425,12 @@ function render(){
  else if(tab==="tasbih")main=tasbihHTML();
  else if(tab==="quran")main=quranHTML();
  else if(tab==="kids")main=kidsHTML();
+ else if(tab==="challenge")main=challengeHTML();
  var ad=state.adFreePreview
   ?'<div class="adbar" style="background:var(--surface2)"><div class="adbar-in" style="justify-content:space-between"><span class="small dim">أنت تعاين النسخة بدون إعلانات</span><button class="resetbtn" data-act="show-ads">إظهار الإعلانات</button></div></div>'
   :'<div class="adbar"><div class="adbar-in"><div class="adslot"><b>مساحة إعلانية</b><span>هنا تظهر الإعلانات في النسخة النهائية</span></div><button data-act="open-ad-sheet" style="flex-shrink:0;border-radius:999px;background:var(--gold);color:#241a02;padding:.5rem 1rem;font-weight:700" class="small">إزالة الإعلانات</button></div></div>';
  var tabs=[["today","اليوم","☾"],["adhkar","الأذكار","☰"],["tasbih","المسبحة","◉"],["quran","القرآن","❦"],["kids","الأطفال","★"]];
- var nav='<nav class="bottom" aria-label="أقسام التطبيق"><div class="in">'+tabs.map(function(t){var on=tab===t[0]||(t[0]==="today"&&(tab==="month"||tab==="deeds"||tab==="prayers"));return '<button data-act="go" data-v="'+t[0]+'" class="'+(on?"on":"")+'" '+(on?'aria-current="page"':"")+'><span class="ic" aria-hidden="true">'+t[2]+'</span>'+t[1]+'</button>';}).join("")+'</div></nav>';
+ var nav='<nav class="bottom" aria-label="أقسام التطبيق"><div class="in">'+tabs.map(function(t){var on=tab===t[0]||(t[0]==="today"&&(tab==="month"||tab==="deeds"||tab==="prayers"||tab==="challenge"));return '<button data-act="go" data-v="'+t[0]+'" class="'+(on?"on":"")+'" '+(on?'aria-current="page"':"")+'><span class="ic" aria-hidden="true">'+t[2]+'</span>'+t[1]+'</button>';}).join("")+'</div></nav>';
  var sheet="";
  if(showAdSheet){sheet='<div class="sheet-wrap" data-act-wrap="close-ad-sheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="إزالة الإعلانات"><h2 style="margin:0 0 .75rem;font-size:1.25rem">☾ إزالة الإعلانات</h2><p class="dim" style="line-height:1.9">التطبيق مجاني للجميع مع إعلانات خفيفة. ومن يرغب بتجربة هادئة بدون أي إعلان، يشترك باشتراك شهري رمزي فيختفي شريط الإعلانات تماماً.</p><p class="dim" style="line-height:1.9">هذه نسخة للمراجعة، فلا يوجد دفع حقيقي هنا — جرّب معاينة النسخة بدون إعلانات:</p><button class="btn" data-act="preview-adfree">معاينة النسخة بدون إعلانات</button><button class="btn outline" style="margin-top:.5rem" data-act="close-ad-sheet">إغلاق</button></div></div>';}
  var cel="";
@@ -1014,7 +1453,18 @@ document.addEventListener("click",function(e){
  var act=el.getAttribute("data-act"),v=el.getAttribute("data-v"),d=day();
  switch(act){
   case "home":go("today");break;
-  case "go":go(v);break;
+  case "go":if(v==="challenge"){challengeDay=state.ramadanDay;challengeFeedback=false;}go(v);break;
+  case "challenge-day":challengeDay=parseInt(v,10);challengeFeedback=false;render();var cm=document.getElementById("main");if(cm)cm.scrollTop=0;break;
+  case "challenge-answer":{var sel=challengeDay||state.ramadanDay,q=DAILY_CHALLENGES[sel-1]||DAILY_CHALLENGES[0],choice=parseInt(v,10);
+    if(!state.days[String(sel)])state.days[String(sel)]=emptyDay();
+    var cd=state.days[String(sel)];
+    if(!cd.challengeWrongChoices)cd.challengeWrongChoices=[];
+    if(cd.challengeSolved||cd.challengeWrongChoices.indexOf(choice)>=0)break;
+    if(choice===q.answer){var firstTry=cd.challengeWrongChoices.length===0;
+      cd.challengeSolved=true;cd.challengeChoice=choice;challengeFeedback=false;save();render();
+      celebrate(firstTry?"إجابة صحيحة من أول مرة يا بطل! +"+num(POINTS.challengeFirstTry)+" نقطة ★":"إجابة صحيحة يا بطل! +"+num(POINTS.challengeRetry)+" نقطة ★");}
+    else{cd.challengeWrongChoices.push(choice);challengeFeedback=true;save();render();}
+    break;}
   case "go-adhkar":period=v;go("adhkar");break;
   case "day-prev":state.ramadanDay=Math.max(1,state.ramadanDay-1);selectedPrayer=null;save();render();break;
   case "day-next":state.ramadanDay=Math.min(30,state.ramadanDay+1);selectedPrayer=null;save();render();break;
